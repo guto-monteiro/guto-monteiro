@@ -16,7 +16,7 @@ window.siteSearchItems = [
   {% endfor %}
   { title: "News", url: {{ '/news/' | relative_url | jsonify }}, section: "Pages" },
   {% for item in site.projects %}
-    { title: {{ item.title | jsonify }}, url: {{ item.url | relative_url | jsonify }}, section: "Projects" },
+    { title: {{ item.title | jsonify }}, url: {{ item.url | relative_url | jsonify }}, section: "Projects", keywords: {{ item.keywords | default: "" | jsonify }} },
   {% endfor %}
   {% for item in site.posts %}
     { title: {{ item.title | jsonify }}, url: {{ item.url | relative_url | jsonify }}, section: "Blog", keywords: {{ item.tags | join: ' ' | jsonify }} },

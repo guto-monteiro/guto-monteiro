@@ -1,3 +1,4 @@
+import { checkProjects } from "./projects.mjs";
 import { chromium } from "playwright-core";
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
@@ -118,6 +119,7 @@ try {
     galleries++;
   }
   assert(galleries >= 6);
+  await checkProjects(page, visit);
   console.log("Extra author controls, four viewport widths and CV PDF rendering passed.");
   assert.deepEqual(errors, []);
   console.log("Search, filtering, theme, print control, mobile navigation and", galleries, "galleries passed.");

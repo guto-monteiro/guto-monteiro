@@ -1,0 +1,20 @@
+{% comment %}Coordinates and scale match the equirectangular Natural Earth state outlines.{% endcomment %}
+{% assign marker_x = page.map.longitude | plus: 54 | times: 5.35 | plus: 149 | round: 1 %}
+{% assign marker_y = 5 | minus: page.map.latitude | times: 5.35 | plus: 19 | round: 1 %}
+{% capture osm %}https://www.openstreetmap.org/#map=8/{{ page.map.latitude }}/{{ page.map.longitude }}{% endcapture %}
+<figure>
+  <a href="{{ osm }}" aria-label="View {{ page.map.label | escape }} on OpenStreetMap">
+    <svg role="img" aria-label="{{ page.map.label | escape }}, Brazil" viewBox="0 0 342 223" class="locator" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(0 -14)" fill="#c6dbce" stroke="#fcfffd" stroke-linejoin="round" stroke-width=".84">
+        {% include brazil-states.svg %}
+      </g>
+      <text class="countrytext" x="143" y="125">BRAZIL</text>
+      <text class="ocean" x="279" y="146" text-anchor="middle">Atlantic Ocean</text>
+      <path class="leader" d="M{{ marker_x }} {{ marker_y }} l17 -24 H235"/>
+      <circle class="pin" cx="{{ marker_x }}" cy="{{ marker_y }}" r="5"/>
+      <text x="241" y="{{ marker_y | minus: 20 }}" class="placetext">{{ page.map.label | escape }}</text>
+      <text x="331" y="213" text-anchor="end" class="map-source">Natural Earth</text>
+    </svg>
+  </a>
+  <figcaption>{{ page.map.note | escape }} <a href="{{ osm }}">View on OpenStreetMap</a></figcaption>
+</figure>

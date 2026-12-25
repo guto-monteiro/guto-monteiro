@@ -1,0 +1,101 @@
+---
+layout: default
+---
+<article class="post detail" aria-labelledby="project-title">
+  <header class="post-header">
+    <nav aria-label="Breadcrumb" class="project-type">
+      <a href="{{ '/projects/' | relative_url }}">projects</a> &nbsp;/&nbsp; {{ page.subtitle | escape }}
+    </nav>
+    <h1 class="post-title" id="project-title">{{ page.title | escape }}</h1>
+    <p class="post-description">
+      {{ page.role | escape }} &nbsp;·&nbsp; {{ page.place | escape }}
+      {% if page.period %} &nbsp;·&nbsp; {{ page.period | escape }}{% endif %}
+    </p>
+  </header>
+
+  <div class="intro">
+    <div class="intro-text">
+      <h2>Overview</h2>
+      {{ content }}
+      <h2>Research questions</h2>
+      <ul>
+        {% for question in page.questions %}
+          <li>{{ question | escape }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% include project-photo.liquid photo=page.cover eager=true %}
+  </div>
+
+  <section class="area">
+    <div>
+      <h2>{{ page.area_title | default: 'Study area' | escape }}</h2>
+      <p>{{ page.area | escape }}</p>
+    </div>
+    {% include project-map.liquid %}
+  </section>
+  {% if page.sampling %}
+    <details class="sampling">
+      <summary>{{ page.sampling.summary | escape }}</summary>
+      {% include project-photo.liquid photo=page.sampling %}
+    </details>
+  {% endif %}
+
+  <h2>Experimental approach</h2>
+  <p>{{ page.approach | escape }}</p>
+  {% if page.photos %}
+    <div class="photos{% if page.photos.size == 1 %} single{% endif %}">
+      {% for photo in page.photos %}
+        {% include project-photo.liquid photo=photo %}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <h2>Research outputs</h2>
+  <ul class="references">
+    {% for output in page.outputs %}
+      <li><span>{{ output.type | escape }}</span><a href="{{ output.url | escape }}">{{ output.title | escape }}</a></li>
+    {% endfor %}
+  </ul>
+
+  <h2>Collaborators and funding</h2>
+  {{ page.team | markdownify }}
+  {% if page.grants %}
+    <ol class="funds">
+      {% for grant in page.grants %}
+        <li><a href="{{ grant.url | escape }}">{{ grant.number | escape }}</a> · {{ grant.description }}</li>
+      {% endfor %}
+    </ol>
+  {% endif %}
+
+  {% if page.related_posts %}
+    <h2>Related blog posts</h2>
+    <ul class="related">
+      {% for entry in page.related_posts %}
+        <li><span>{{ entry.month | escape }}</span><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% assign projects = site.projects | sort: 'importance' %}
+  {% for item in projects %}
+    {% if item.url == page.url %}
+      {% assign next_index = forloop.index | modulo: projects.size %}
+      {% assign following = projects[next_index] %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+  <nav class="endnav" aria-label="Other projects">
+    <a href="{{ '/projects/' | relative_url }}">All projects</a>
+    {% if following %}<a href="{{ following.url | relative_url }}">Next project · {{ following.title | escape }}</a>{% endif %}
+  </nav>
+</article>
+
+<dialog id="lightbox" aria-labelledby="big-caption">
+  <img alt="">
+  <div class="lightfoot">
+    <div id="big-caption"></div>
+    <button class="btn btn-outline-secondary btn-sm" type="button" autofocus>Close</button>
+  </div>
+</dialog>
+<script defer src="{{ '/assets/js/project-photos.js' | relative_url | bust_file_cache }}"></script>

@@ -1,0 +1,15 @@
+<figure>
+  <a class="photo" href="{{ include.photo.src | relative_url }}" aria-label="Enlarge image. {{ include.photo.alt | escape }}">
+    <img class="z-depth-1" src="{{ include.photo.src | relative_url }}" alt="{{ include.photo.alt | escape }}"
+      {% unless include.eager %}loading="lazy"{% endunless %} decoding="async">
+  </a>
+  <figcaption>
+    {{ include.photo.caption | escape }}
+    {% if include.photo.credit %}
+      <a href="{{ include.photo.source | escape }}">{{ include.photo.credit | escape }}</a>
+    {% endif %}
+    {% if include.photo.license %}
+      · <a href="{{ include.photo.license_url | escape }}">{{ include.photo.license | escape }}</a>
+    {% endif %}
+  </figcaption>
+</figure>
