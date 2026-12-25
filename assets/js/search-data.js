@@ -55,6 +55,8 @@ window.siteSearchItems = [
     
       
       
+      
+      
       { title: "Blog", url: "/blog/", section: "Pages" },
     
   
@@ -63,10 +65,14 @@ window.siteSearchItems = [
     
       
       
+      
+      
       { title: "Publications", url: "/publications/", section: "Pages" },
     
   
     
+      
+      
       
       
       { title: "Projects", url: "/projects/", section: "Pages" },
@@ -75,7 +81,9 @@ window.siteSearchItems = [
     
       
       
-      { title: "Cv", url: "/cv/", section: "Pages" },
+      
+      
+      { title: "CV", url: "/cv/", section: "Pages" },
     
   
   { title: "News", url: "/news/", section: "Pages" },
