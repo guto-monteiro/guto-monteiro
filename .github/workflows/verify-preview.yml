@@ -1,0 +1,37 @@
+name: Check local preview
+on:
+  push:
+    branches: ['repair/site-health-20261225']
+    paths: ['.github/workflows/verify-preview.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 8c274ba2897e9a5f254ad2e4ea59e5f9c4f72b05
+          persist-credentials: false
+      - name: Test Docker preview of released source
+        run: |
+          set -euo pipefail
+          docker compose config --quiet
+          docker compose -f docker-compose-slim.yml config --quiet
+          docker compose build
+          trap 'docker compose down' EXIT
+          docker compose up --detach
+          for n in {1..75}; do
+            if curl -fs --max-time 4 http://127.0.0.1:8080/cv/ > /tmp/preview-cv.html; then
+              grep -q 'id="print-cv"' /tmp/preview-cv.html
+              test "$(docker compose exec -T jekyll id -u)" != 0
+              git diff --exit-code --quiet -- Gemfile.lock
+              echo "Local preview served the CV without changing the lockfile."
+              exit 0
+            fi
+            if [ -z "$(docker compose ps -q --status running jekyll)" ]; then break; fi
+            sleep 2
+          done
+          docker compose logs --tail=35 jekyll
+          exit 1
