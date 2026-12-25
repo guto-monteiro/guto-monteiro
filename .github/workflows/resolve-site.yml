@@ -1,0 +1,24 @@
+name: Resolve site dependencies
+on:
+  push:
+    branches: [repair/site-health-20261225]
+permissions:
+  contents: read
+jobs:
+  lock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e
+        with:
+          bundler: '2.6.9'
+      - run: |
+          bundle lock --update
+          bundle lock --add-platform x86_64-linux arm64-darwin x86_64-darwin aarch64-linux
+          bundle lock --add-checksums
+          echo BEGIN_SITE_LOCK
+          cat Gemfile.lock
+          echo END_SITE_LOCK
