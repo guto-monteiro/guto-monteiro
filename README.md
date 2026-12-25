@@ -11,7 +11,7 @@
 | Public CV | `assets/json/resume.json` |
 | Research projects | `_projects/` |
 | News and blog | `_news/`, `_posts/` |
-| Site search | `_scripts/search.liquid.js` |
+| Site search | `_scripts/search-data.liquid` |
 
 Keep the full private CV and referees' details outside this public repository. The public CV page supports printing and saving as a PDF. When adding a paper, check its DOI, journal and publication date in both the bibliography and the CV. Preserve established post URLs when updating content.
 
