@@ -2,22 +2,16 @@
 layout: about
 title: about
 permalink: /
-subtitle: #
+subtitle: Soil microbial ecology and biogeochemistry
 profile:
   align: right
   image: prof_pic.jpg
-  image_circular: true # crops the image to make it circular
-  more_info: >
-  
+  image_circular: true
+  alt: Fieldwork above the Amazon forest canopy # crops the image to make it circular
 news: true # includes a list of news items
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 ---
-![visitors](https://visitor-badge.laobi.icu/badge?page_id=guto-monteiro.guto-monteiro)
-![decription](https://img.shields.io/badge/Language-Python-green)
-![decription](https://img.shields.io/badge/Language-R-blue)
-![description](https://img.shields.io/badge/Soil-Microbiology-labelColor=%235fa54b)
-![description](https://img.shields.io/badge/Microbial-Ecology-blue)
 
 My name is Gabriel Monteiro, and I am a PhD student at the International Max Planck Research School for Global Biogeochemical Cycles and the Max Planck Institute for Biogeochemistry, under the supervision of apl. Prof. Gerd Gleixner.
 
@@ -25,14 +19,13 @@ My research focuses on tropical soil biogeochemistry, microbial ecology, and dis
 
 Currently, I work primarily at the Amazon Tall Tower Observatory (ATTO) and on research related to AmazonFACE, combining field sampling, molecular analyses, and computational approaches to better understand how Amazonian soils respond to seasonal water stress, drought, and future atmospheric change.
 
-Research interests
-======
+## Research interests
 
 <p style="text-align: center;"><em>"Essentially, all life depends upon the soil. There can be no life without soil and no soil without life. They have evolved together."</em><br> C. Kellogg</p>
 
 I am a soil microbial and chemical ecologist fascinated by plant–soil–microbe interactions. My broader goal is to understand how belowground microbial and molecular processes regulate carbon and nutrient cycling in tropical ecosystems, especially in the context of climate change.
 
-I'm researching:
+My research interests include
 
 - Soil microbial ecology and biogeochemistry
 - Dissolved organic matter molecular composition
@@ -42,8 +35,7 @@ I'm researching:
 - Metagenomics, metabolomics, and high-resolution mass spectrometry
 - Seasonal dynamics of soil water, carbon, and microbial processes
 
-Current work
-======
+## Current work
 
 My PhD research explores how Amazonian soils function as dynamic interfaces between plants, microbes, minerals, and water. I am particularly interested in how seasonal changes in soil moisture influence microbial metabolism and the molecular composition of dissolved organic matter.
 
