@@ -4,8 +4,7 @@ permalink: /cv/
 title: cv
 nav: true
 nav_order: 5
-cv_pdf: example_pdf.pdf # you can also use external links here
-description: 
+description: Gabriel Monteiro’s academic experience, education, publications and research projects.
 toc:
   sidebar: left
 ---

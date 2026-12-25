@@ -1,4 +1,9 @@
 {% if site.bib_search %}
-  <script src="{{ '/assets/js/bibsearch.js' | relative_url | bust_file_cache }}" type="module"></script>
-  <input type="text" id="bibsearch" spellcheck="false" autocomplete="off" class="search bibsearch-form-input" placeholder="Type to filter">
+  <div id="bibsearch-controls" hidden>
+    <label class="d-block" for="bibsearch">Filter publications</label>
+    <input type="search" id="bibsearch" spellcheck="false" autocomplete="off" class="search bibsearch-form-input"
+           placeholder="Title, author, journal, year or DOI" aria-controls="publication-list">
+    <p class="mt-2 mb-0" role="status" id="bibsearch-status"></p>
+  </div>
+  <script defer src="{{ '/assets/js/bibsearch.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}

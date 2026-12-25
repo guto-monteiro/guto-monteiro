@@ -3,67 +3,42 @@
   contents:
     - name: Full Name
       value: Gabriel Gustavo Tavares Nunes Monteiro
-    - name: Date of Birth
-      value: 6th January 2000
     - name: Languages
       value: English, Portuguese
 
 - title: Education
   type: time_table
   contents:
-  
+
     - title: PhD - International Max Planck Research School for Global Biogeochemical Cycles (IMPRS-gBGC)
       institution: Max Planck Institute for Biogeochemistry
-      year: 2025 - now
-      description:
-
-        
+      year: 2025 - present
     - title: M.Sc in Sciences (Biology in Agriculture and Environment)
-      institution: University of Sao Paulo, Piracicaba, Brazil
+      institution: University of São Paulo, Piracicaba, Brazil
       year: 2022-2025
       description:
-        - title: Agroforestry systems as an alternative for the restoration of the biological potential of Amazonian soils
-        - Description 2.
-        
+        - Agroforestry systems as an alternative for the restoration of the biological potential of Amazonian soils
+
     - title: B.Sc
       institution: Federal Rural University of the Amazon (UFRA), Belém, Brazil
       year: 2017-2022
       description:
-        - title: Molecular evidence of stimulated methane oxidation by ammonia-oxidizing communities in Amazonian floodplain soils
-        - Description 2.
-        - title: Description 3.
-          contents:
-            - Sub-description 1.
-            - Sub-description 2.
-            
+        - Molecular evidence of stimulated methane oxidation by ammonia-oxidizing communities in Amazonian floodplain soils
+
 - title: Experience
   type: time_table
   contents:
-    - title: Scientific Initiation 
+    - title: Scientific Initiation
       institution: Institute of Agricultural Sciences, Federal Rural University of the Amazon (UFRA), Belém, Brazil
       year: 2019 - 2021
-      description:
-        - Description 1.
-        - Description 2.
-        - title: Description 3.
-        
+
     - title: Scientific Initiation
       institution: Institute of Biological Sciences, Federal University of Pará (UFPA), Belém, Brazil
       year: 2021 - 2022
-      description:
-        - Description 1.
-        - Description 2.
 
-    - title: Guest Researcher  
+    - title: Guest Researcher
       institution: Department of Biogeochemical Processes, Max Planck Institute for Biogeochemistry (MPI-BGC), Jena, Germany
-      year: 2024 - 2024
-      description:
-        - Description 1.
-        - Description 2.
-        - title: Description 3.
-          contents:
-            - Sub-description 1.
-            - Sub-description 2.
+      year: 2024
 
 - title: Honors and Awards
   type: time_table
@@ -74,20 +49,3 @@
     - year: 2023
       items:
         - Best Poster in Soil Microbiology - XXXII Brazilian Congress of Microbiology (CBM)
-
-- title: Academic Interests
-  type: nested_list
-  contents:
-    - title: Topic 1.
-      items:
-        - Description 1.
-        - Description 2.
-    - title: Topic 2.
-      items:
-        - Description 1.
-        - Description 2.
-
-- title: Other Interests
-  type: list
-  contents:
-    - <u>Hobbies:</u> Hobby 1, Hobby 2, etc.
