@@ -9,7 +9,9 @@ window.siteSearchItems = [
     {% if item.nav and item.autogen == null %}
       {% assign destination = item.permalink | remove: 'index.html' %}
       {% if destination contains '/blog/' %}{% assign destination = '/blog/' %}{% endif %}
-      { title: {{ item.title | capitalize | jsonify }}, url: {{ destination | relative_url | jsonify }}, section: "Pages" },
+      {% assign entry_title = item.title | capitalize %}
+      {% if destination == '/cv/' %}{% assign entry_title = 'CV' %}{% endif %}
+      { title: {{ entry_title | jsonify }}, url: {{ destination | relative_url | jsonify }}, section: "Pages" },
     {% endif %}
   {% endfor %}
   { title: "News", url: {{ '/news/' | relative_url | jsonify }}, section: "Pages" },

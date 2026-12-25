@@ -31,7 +31,7 @@
       const term = normalize(field.value.trim());
       const matches = items.filter((item) => normalize([item.title, item.keywords].join(" ")).includes(term));
       results.replaceChildren();
-      status.textContent = matches.length + " results";
+      status.textContent = matches.length === 1 ? "1 result" : matches.length + " results";
       for (const match of matches) {
         const li = document.createElement("li");
         const link = document.createElement("a");

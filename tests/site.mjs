@@ -29,6 +29,9 @@ try {
   }
   console.log("Checked", destinations.length, "search entries for local destinations.");
   await page.keyboard.press("Control+k");
+  await page.locator("#site-query").fill("cv");
+  assert.equal(await page.locator("#search-status").textContent(), "1 result");
+  assert.equal(await page.locator("#search-results a").first().getAttribute("href"), "/cv/");
   await page.locator("#site-query").fill("publications");
   await page.locator("#search-results a[href='/publications/']").waitFor();
   await page.keyboard.press("Enter");
