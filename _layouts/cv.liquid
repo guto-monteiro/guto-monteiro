@@ -14,7 +14,7 @@ layout: default
       {% unless site.data.resume %}
         {% for entry in site.data.cv %}
           <div class="card mt-3 p-3">
-            <h2 class="h4 card-title fw-medium" id="{{ entry.title | slugify }}">{{ entry.title }}</h2>
+            <h2 class="h3 card-title" id="{{ entry.title | slugify }}">{{ entry.title }}</h2>
             <div>
               {% if entry.type == 'list' %}
                 {% include cv/list.liquid %}
@@ -41,7 +41,7 @@ layout: default
           {% endif %}
           {% if data[0] == 'meta' or data[0] == 'references' or data[1].size == 0 %} {% continue %} {% endif %}
           <div class="card mt-3 p-3">
-            <h2 class="h4 card-title fw-medium" id="{{ data[0] }}">{{ data[0] | capitalize }}</h2>
+            <h2 class="h3 card-title" id="{{ data[0] }}">{{ data[0] | capitalize }}</h2>
             <div>
               {% case data[0] %}
                 {% when 'basics' %}

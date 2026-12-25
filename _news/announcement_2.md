@@ -6,7 +6,6 @@ inline: false
 related_posts: false
 ---
 
-
----
+[Read about my six months with the Molecular Biogeochemistry group in Jena]({{ '/blog/2024/blog-post-6/' | relative_url }}).
 
 

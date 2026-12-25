@@ -1,7 +1,7 @@
 <header>
   <a class="visually-hidden-focusable skip-link" href="#main-content">Skip to content</a>
   <!-- Nav Bar -->
-  <nav id="navbar" class="navbar navbar-light navbar-expand-md {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
       {% if page.permalink != '/' %}
         <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
@@ -58,7 +58,7 @@
             <!-- Search -->
             <li class="nav-item">
               <button id="search-toggle" type="button" aria-label="Search site" aria-haspopup="dialog" title="Search">
-                <span class="nav-link"><span id="search-shortcut">Ctrl K</span> <i class="ti ti-search"></i></span>
+                <span class="nav-link"><span id="search-shortcut">ctrl k</span> <i class="ti ti-search"></i></span>
               </button>
             </li>
           {% endif %}
