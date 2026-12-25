@@ -1,4 +1,4 @@
-FROM ruby:3.3.14-slim-trixie@sha256:235852a5d3529a82660db16a96a8fb0360674bda461c2a031ade70a390da2039
+FROM ruby:4.0.9-slim-trixie@sha256:d8cb2c0714bdaba0f318af897a01d2dbde3cfa8e62d47e99cea55feb13c0e90d
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends build-essential git imagemagick libssl-dev pkg-config zlib1g-dev \
