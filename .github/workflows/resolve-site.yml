@@ -12,13 +12,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          bundler: '2.6.9'
+          node-version: '24'
       - run: |
-          bundle lock --update
-          bundle lock --add-platform x86_64-linux arm64-darwin x86_64-darwin aarch64-linux
-          bundle lock --add-checksums
-          echo BEGIN_SITE_LOCK
-          cat Gemfile.lock
-          echo END_SITE_LOCK
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact playwright-core@1 prettier@3 @shopify/prettier-plugin-liquid@1
+          npm audit --audit-level=high
+          echo BEGIN_SITE_PACKAGE
+          cat package.json
+          echo END_SITE_PACKAGE
+          echo BEGIN_NPM_LOCK
+          cat package-lock.json
+          echo END_NPM_LOCK
