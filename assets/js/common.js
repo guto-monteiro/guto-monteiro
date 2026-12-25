@@ -25,7 +25,7 @@
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase();
-    if (/Mac|iPhone|iPad/.test(navigator.platform)) document.getElementById("search-shortcut").textContent = "⌘ K";
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) document.getElementById("search-shortcut").textContent = "⌘ k";
 
     function update() {
       const term = normalize(field.value.trim());
@@ -95,27 +95,43 @@
     gallery.setAttribute("role", "region");
     gallery.setAttribute("aria-label", "Photo gallery");
     gallery.tabIndex = 0;
+    const frame = document.createElement("div");
+    frame.className = "gallery-frame";
+    gallery.before(frame);
     const controls = document.createElement("div");
     controls.className = "photo-controls";
     const count = document.createElement("output");
-    const button = (text, step) => {
-      const node = document.createElement("button");
-      node.type = "button";
-      node.className = "btn btn-sm btn-outline-secondary";
-      node.textContent = text;
-      node.addEventListener("click", () => move(step));
-      return node;
-    };
+    count.className = "visually-hidden";
     const position = () => Math.round(gallery.scrollLeft / gallery.clientWidth);
-    function move(step) {
-      const index = (position() + step + photos.length) % photos.length;
+    function show(index) {
       gallery.scrollTo({ left: index * gallery.clientWidth });
     }
-    function announce() {
-      count.textContent = position() + 1 + " / " + photos.length;
+    function move(step) {
+      show((position() + step + photos.length) % photos.length);
     }
-    controls.append(button("Previous", -1), count, button("Next", 1));
-    gallery.after(controls);
+    function button(label, className, action) {
+      const node = document.createElement("button");
+      node.type = "button";
+      node.className = className;
+      node.setAttribute("aria-label", label);
+      node.addEventListener("click", action);
+      return node;
+    }
+    const dots = document.createElement("div");
+    dots.className = "photo-dots";
+    photos.forEach((photo, i) => dots.append(button("Show photo " + (i + 1), "photo-dot", () => show(i))));
+    controls.append(
+      button("Previous photo", "photo-prev", () => move(-1)),
+      count,
+      dots,
+      button("Next photo", "photo-next", () => move(1))
+    );
+    frame.append(gallery, controls);
+    function announce() {
+      const active = position();
+      count.textContent = active + 1 + " / " + photos.length;
+      Array.from(dots.children).forEach((dot, i) => dot.setAttribute("aria-current", String(i === active)));
+    }
     gallery.addEventListener("scroll", announce, { passive: true });
     gallery.addEventListener("keydown", (event) => {
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
