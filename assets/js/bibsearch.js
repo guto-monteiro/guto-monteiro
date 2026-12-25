@@ -4,7 +4,13 @@
   if (!input || !list) return;
 
   // Include collapsed authors and DOI links, and match accented names without their diacritics.
-  const normalize = (value) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+  const normalize = (value) =>
+    value
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
   const groups = Array.from(list.querySelectorAll("ol.bibliography"), (group) => {
     const heading = group.previousElementSibling;
     const items = Array.from(group.children, (item) => {

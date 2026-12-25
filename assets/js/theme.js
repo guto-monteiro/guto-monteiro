@@ -37,9 +37,13 @@
       }
     });
   });
-  document.addEventListener("error", (event) => {
-    if (event.target instanceof HTMLImageElement) {
-      event.target.closest("picture")?.querySelector("source.responsive-img-srcset")?.remove();
-    }
-  }, true);
+  document.addEventListener(
+    "error",
+    (event) => {
+      if (event.target instanceof HTMLImageElement) {
+        event.target.closest("picture")?.querySelector("source.responsive-img-srcset")?.remove();
+      }
+    },
+    true
+  );
 })();

@@ -20,10 +20,7 @@
       "startDate": "2025-09-01",
       "endDate": "Ongoing",
       "summary": "I study interactions between plants, soil microbes and organic matter in tropical forests.",
-      "highlights": [
-        "Microbial Ecology",
-        "Metabolomics"
-      ]
+      "highlights": ["Microbial Ecology", "Metabolomics"]
     }
   ],
   "education": [
@@ -146,9 +143,7 @@
       "name": "Field sampling",
       "level": "Master",
       "icon": "fa-solid fa-hashtag",
-      "keywords": [
-        "Soil, water, and gas sampling (floodplains, rivers, and land)."
-      ]
+      "keywords": ["Soil, water, and gas sampling (floodplains, rivers, and land)."]
     },
     {
       "name": "Biogeochemistry",
@@ -234,10 +229,7 @@
     {
       "name": "Agroforestry systems as an alternative for the restoration of the biological potential of Amazonian soils",
       "summary": "How can agroforests improve soil quality in the Amazon?",
-      "highlights": [
-        "Agroforests",
-        "Amazon Rainforest"
-      ],
+      "highlights": ["Agroforests", "Amazon Rainforest"],
       "startDate": "2022-11-24",
       "endDate": "2025-06-24",
       "url": "https://bv.fapesp.br/en/bolsas/213409/agroforestry-systems-as-an-alternative-for-the-restoration-of-the-biological-potential-of-amazonian-/"
@@ -245,10 +237,7 @@
     {
       "name": "Trees, microbes, and molecules: Understanding the role of tree biodiversity in the microbial carbon fluxes of Amazonian agroforest soils",
       "summary": "What are the molecules behind the above-belowground interactions?",
-      "highlights": [
-        "Agroforests",
-        "Amazon Rainforest"
-      ],
+      "highlights": ["Agroforests", "Amazon Rainforest"],
       "startDate": "2024-06-01",
       "endDate": "2024-12-01",
       "url": "https://bv.fapesp.br/en/bolsas/217103/trees-microbes-and-molecules-understanding-the-role-of-tree-biodiversity-in-the-microbial-carbon-flu/"

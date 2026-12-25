@@ -7,7 +7,7 @@ profile:
   align: right
   image: prof_pic.jpg
   image_circular: true
-  alt: Fieldwork above the Amazon forest canopy # crops the image to make it circular
+  alt: Fieldwork above the Amazon forest canopy
 news: true # includes a list of news items
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
@@ -25,7 +25,7 @@ Currently, I work primarily at the Amazon Tall Tower Observatory (ATTO) and on r
 
 I am a soil microbial and chemical ecologist fascinated by plant–soil–microbe interactions. My broader goal is to understand how belowground microbial and molecular processes regulate carbon and nutrient cycling in tropical ecosystems, especially in the context of climate change.
 
-My research interests include
+My work spans several related areas.
 
 - Soil microbial ecology and biogeochemistry
 - Dissolved organic matter molecular composition

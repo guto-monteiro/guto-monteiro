@@ -20,7 +20,11 @@
     const results = document.getElementById("search-results");
     const status = document.getElementById("search-status");
     const items = window.siteSearchItems || [];
-    const normalize = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const normalize = (s) =>
+      s
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
     if (/Mac|iPhone|iPad/.test(navigator.platform)) document.getElementById("search-shortcut").textContent = "⌘ K";
 
     function update() {
@@ -67,6 +71,11 @@
       }
     });
     dialog.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        dialog.close();
+        return;
+      }
       if (event.key === "Enter" && event.target === field) {
         event.preventDefault();
         results.querySelector("a")?.click();
@@ -157,10 +166,11 @@
       progress.value = Math.max(0, window.scrollY);
     }
   }
-  if (progress) new ResizeObserver(() => {
-    progress.style.top = document.getElementById("navbar").offsetHeight + "px";
-    scrollProgress();
-  }).observe(document.getElementById("navbar"));
+  if (progress)
+    new ResizeObserver(() => {
+      progress.style.top = document.getElementById("navbar").offsetHeight + "px";
+      scrollProgress();
+    }).observe(document.getElementById("navbar"));
   window.addEventListener("scroll", scrollProgress, { passive: true });
   window.addEventListener("resize", scrollProgress);
   window.addEventListener("load", scrollProgress);

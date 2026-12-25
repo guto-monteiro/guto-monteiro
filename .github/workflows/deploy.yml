@@ -51,13 +51,8 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           node tests/site.mjs
-      - name: Inspect formatting
-        if: ${{ !cancelled() }}
-        run: |
-          npx --no-install prettier --write assets/js/{common,bibsearch,theme}.js assets/json/resume.json _sass/_base.scss tests/site.mjs package.json
-          echo BEGIN_FORMAT_DIFF
-          git diff -U1 -- assets/js/{common,bibsearch,theme}.js assets/json/resume.json _sass/_base.scss tests/site.mjs package.json
-          echo END_FORMAT_DIFF
+      - name: Check formatting
+        run: npx --no-install prettier --check assets/js/{common,bibsearch,theme}.js assets/json/resume.json _sass/_base.scss tests/site.mjs package.json
       - name: Preserve the tested output
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

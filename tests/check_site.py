@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Read-only post-build checks for the root-hosted Jekyll site guto-monteiro.com.
 
-Run with Python 3.9+ from the repository root after building and purging CSS:
-    python3 check_site.py _site
+Run with Python 3.9+ from the repository root after building:
+    python3 tests/check_site.py _site
 No network, package installs or writes. Exits 1 for failed checks, 2 for bad input.
 Checks the site's own HTML pages, not third-party demos under assets/.
 """
 from collections import Counter, defaultdict
+from datetime import date
+import json
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -81,7 +83,7 @@ def check(root, host):
             if '//' in urlsplit(c).path or c.rstrip('/') != (base + page).rstrip('/'):
                 fail['Malformed or mismatched canonical'].append(page)
         if doc.images_without_alt:
-            warnings['Images without alt'].extend([page] * doc.images_without_alt)
+            fail['Images without alt'].extend([page] * doc.images_without_alt)
         if any(n > 1 for n in doc.ids.values()):
             fail['Duplicate HTML id'].append(page)
         for tag, attr, ref in doc.refs:
@@ -124,6 +126,18 @@ def check(root, host):
                 fail['Unexpected sitemap origin'].append(name)
             if url.hostname == host and (url.scheme != 'https' or '//' in url.path):
                 fail['Malformed first-party URLs in ' + name].append(name)
+    if 'assets/pdf/example_pdf.pdf' in files:
+        fail['Obsolete CV published'].append('/assets/pdf/example_pdf.pdf')
+    try:
+        resume = json.loads((root / 'assets/json/resume.json').read_text(encoding='utf-8'))
+        basics = resume['basics']
+        if ('references' in resume or {'phone', 'birthDate', 'birthdate'} & basics.keys()
+                or {'address', 'postalCode'} & basics.get('location', {}).keys()):
+            fail['Private CV fields published'].append('/assets/json/resume.json')
+        for paper in resume['publications']:
+            date.fromisoformat(paper['releaseDate'])
+    except (OSError, KeyError, TypeError, ValueError):
+        fail['Invalid CV data or publication date'].append('/assets/json/resume.json')
     robots = root / 'robots.txt'
     lines = robots.read_text(encoding='utf-8').splitlines() if 'robots.txt' in files else []
     if not (any(re.fullmatch(r'User-agent:\s*\*', s.strip(), re.I) for s in lines)
