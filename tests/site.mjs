@@ -21,6 +21,13 @@ async function visit(path) {
 }
 try {
   await visit("/");
+  const destinations = await page.evaluate(() => window.siteSearchItems.map((item) => item.url));
+  for (const url of destinations.filter((item) => item.startsWith("/"))) {
+    assert.equal(new URL(url, origin).origin, origin);
+    const response = await page.request.get(url, { maxRedirects: 0 });
+    assert.equal(response.status(), 200, "Search result " + url);
+  }
+  console.log("Checked", destinations.length, "search entries for local destinations.");
   await page.keyboard.press("Control+k");
   await page.locator("#site-query").fill("publications");
   await page.locator("#search-results a[href='/publications/']").waitFor();
@@ -29,6 +36,10 @@ try {
   const articles = page.locator("#publication-list ol.bibliography > li:visible");
   const count = await articles.count();
   assert(count > 1);
+  const authors = page.locator("details.more-authors").first();
+  await authors.locator("summary").press("Enter");
+  await authors.locator("span").waitFor();
+  await authors.locator("summary").press("Enter");
   await page.locator("#bibsearch").fill("Land-use intensification");
   assert.equal(await articles.count(), 1);
   await page.locator("#bibsearch").fill("");
@@ -42,7 +53,7 @@ try {
   assert.equal(await page.locator("html").getAttribute("data-theme-setting"), "light");
   await page.locator("#light-toggle").click();
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
-  for (const width of [390, 1280]) {
+  for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 850 });
     for (const path of ["/", "/blog/", "/blog/page/2/", "/publications/", "/projects/", "/cv/"]) {
       await visit(path);
@@ -56,6 +67,13 @@ try {
       await page.waitForURL("**/projects/");
     }
   }
+  await page.emulateMedia({ media: "print" });
+  assert(await page.locator("#print-cv").isHidden());
+  assert(await page.locator("#navbar").isHidden());
+  assert(await page.locator(".cv #publications").isVisible());
+  const pdf = await page.pdf({ format: "A4" });
+  assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
+  await page.emulateMedia({ media: "screen" });
   let galleries = 0;
   for (const path of readdirSync("_site/blog", { recursive: true })) {
     if (!path.endsWith("index.html") || !readFileSync("_site/blog/" + path, "utf8").includes('class="photo-gallery"')) continue;
@@ -70,6 +88,7 @@ try {
     galleries++;
   }
   assert(galleries >= 6);
+  console.log("Extra author controls, four viewport widths and CV PDF rendering passed.");
   assert.deepEqual(errors, []);
   console.log("Search, filtering, theme, print control, mobile navigation and", galleries, "galleries passed.");
 } finally {
