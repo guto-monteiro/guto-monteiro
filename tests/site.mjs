@@ -17,6 +17,25 @@ await page.route("**/*", (route) => (new URL(route.request().url()).origin === o
 async function visit(path) {
   const res = await page.goto(path, { waitUntil: "load" });
   assert.equal(res.status(), 200, path);
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  const typography = await page.evaluate(() => {
+    const body = getComputedStyle(document.body);
+    const heading = document.querySelector("h1");
+    return {
+      family: body.fontFamily.split(",")[0],
+      loaded: Array.from(document.fonts).some((font) => font.family === "Roboto" && font.status === "loaded"),
+      weight: body.fontWeight,
+      size: body.fontSize,
+      line: body.lineHeight,
+      title: heading && getComputedStyle(heading).fontWeight,
+    };
+  });
+  assert.equal(typography.family, "Roboto", path);
+  assert(typography.loaded, "Roboto did not load at " + path);
+  assert.equal(typography.weight, "300", path);
+  assert.equal(typography.size, "16px", path);
+  assert.equal(typography.line, "24px", path);
+  if (typography.title) assert.equal(typography.title, "300", path);
   console.log("Loaded", path);
 }
 try {
@@ -64,12 +83,18 @@ try {
     }
     await page.locator("#print-cv").waitFor();
     assert((await page.locator(".cv h2").count()) >= 4);
+    await visit("/blog/2024/blog-post-6/");
+    const intro = page.locator("#markdown-content > p").first();
+    assert.match(await intro.innerText(), /Jena, Germany/);
+    assert.equal(await page.locator("#markdown-content table").count(), 0);
+    assert.equal(await page.locator(".post-title").evaluate((h) => getComputedStyle(h).fontSize), "40px");
     if (width === 390) {
       await page.locator(".navbar-toggler").click();
       await page.locator("#navbarNav a[href='/projects/']").click();
       await page.waitForURL("**/projects/");
     }
   }
+  await visit("/cv/");
   await page.emulateMedia({ media: "print" });
   assert(await page.locator("#print-cv").isHidden());
   assert(await page.locator("#navbar").isHidden());
@@ -88,6 +113,8 @@ try {
     await page.getByText("2 / " + total, { exact: true }).waitFor();
     await gallery.press("ArrowLeft");
     await page.getByText("1 / " + total, { exact: true }).waitFor();
+    await page.locator(".photo-dot").last().click();
+    await page.getByText(total + " / " + total, { exact: true }).waitFor();
     galleries++;
   }
   assert(galleries >= 6);

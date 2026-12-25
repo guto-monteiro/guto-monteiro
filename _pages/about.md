@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: Soil microbial ecology and biogeochemistry
+subtitle:
 profile:
   align: right
   image: prof_pic.jpg
@@ -12,6 +12,13 @@ news: true # includes a list of news items
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 ---
+
+<p class="profile-badges">
+  <span>Language <b>Python</b></span>
+  <span>Language <b>R</b></span>
+  <span>Soil <b>Microbiology</b></span>
+  <span>Microbial <b>Ecology</b></span>
+</p>
 
 My name is Gabriel Monteiro, and I am a PhD student at the International Max Planck Research School for Global Biogeochemical Cycles and the Max Planck Institute for Biogeochemistry, under the supervision of apl. Prof. Gerd Gleixner.
 

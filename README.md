@@ -17,6 +17,10 @@ Keep the full private CV and referees' details outside this public repository. T
 
 For a new gallery, use the markup in the June 2024 NIOO post. Include meaningful descriptions for photos. Use a YAML array for multiword tags so Jekyll makes one archive for the whole phrase.
 
+## Typography
+
+The site uses the original Roboto typeface at weight 300 for body text and headings. The locally hosted WOFF2 comes from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/roboto), version 3.015, with normal width and variable weights. The license is in `assets/fonts/Roboto-OFL.txt`. The theme rules live in `_sass/_typography.scss`. In blog paragraphs, escape a literal vertical bar or use punctuation so Markdown does not interpret it as a table.
+
 ## Preview
 
 Run `docker compose up --build` and open [the local preview](http://127.0.0.1:8080/). The container reads the checkout and writes the generated site to a temporary directory. Restart it after editing the configuration.
