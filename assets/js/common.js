@@ -120,7 +120,12 @@
     const dots = document.createElement("div");
     dots.className = "photo-dots";
     photos.forEach((photo, i) => dots.append(button("Show photo " + (i + 1), "photo-dot", () => show(i))));
-    controls.append(button("Previous photo", "photo-prev", () => move(-1)), count, dots, button("Next photo", "photo-next", () => move(1)));
+    controls.append(
+      button("Previous photo", "photo-prev", () => move(-1)),
+      count,
+      dots,
+      button("Next photo", "photo-next", () => move(1))
+    );
     frame.append(gallery, controls);
     function announce() {
       const active = position();

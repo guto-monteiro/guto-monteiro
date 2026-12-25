@@ -1,20 +1,85 @@
-name: Format theme files
+name: Build and publish
 on:
   push:
-    branches: ['repair/site-health-20261225']
+    branches: [main, 'repair/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  style:
+  build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 4
+    timeout-minutes: 18
+    env:
+      JEKYLL_ENV: production
+      BUNDLE_FROZEN: "true"
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: |
+      - uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e # v1.351.0
+        with:
+          bundler-cache: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: Install build and test dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends imagemagick
           npm ci --ignore-scripts
-          npx --no-install prettier --write assets/js/common.js _sass/_typography.scss
-          echo BEGIN_FORMAT_DIFF
-          git diff -U1 -- assets/js/common.js _sass/_typography.scss
-          echo END_FORMAT_DIFF
+      - name: Build once
+        run: |
+          bundle exec jekyll build --trace
+          touch _site/.nojekyll
+          grep -Fxq 'guto-monteiro.com' _site/CNAME
+      - name: Check published files
+        run: |
+          node --check _site/assets/js/search-data.js
+          python3 tests/check_site.py _site
+      - name: Test the site in Chrome
+        if: ${{ !cancelled() && hashFiles('_site/index.html') != '' }}
+        run: |
+          python3 -m http.server 4000 --bind 127.0.0.1 --directory _site > /dev/null 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          node tests/site.mjs
+      - name: Check formatting
+        run: npx --no-install prettier --check assets/js/{common,bibsearch,theme}.js assets/json/resume.json _sass/_base.scss tests/site.mjs package.json
+      - name: Preserve the tested output
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verified-site
+          path: _site/
+          include-hidden-files: true
+          retention-days: 2
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: verified-site
+          path: _site/
+      - uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
+        with:
+          folder: _site
+          branch: gh-pages
+          clean: true
+          force: false
