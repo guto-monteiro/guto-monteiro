@@ -53,6 +53,10 @@ window.siteSearchItems = [
     
   
     
+  
+    
+  
+    
       
       
       
@@ -88,9 +92,23 @@ window.siteSearchItems = [
   
   { title: "News", url: "/news/", section: "Pages" },
   
-    { title: "Soil recovery in Amazonian agroforests", url: "/projects/1_project/", section: "Projects" },
+    { title: "Amazonian agroforestry", url: "/projects/agroforestry/", section: "Projects", keywords: "Soil recovery in cacao agroforests, Tomé-Açu, Pará, Siu Mui Tsai, Gerd Gleixner, CENA/USP, AGROBIOFOR, JST, FAPESP, BEPE, 2022/13186-4, 2023/07080-1, 2024/02443-1, Trees microbes and molecules, carbon, cacao" },
   
-    { title: "Trees, microbes and molecules", url: "/projects/4_project/", section: "Projects" },
+    { title: "AmazonFACE", url: "/projects/amazonface/", section: "Projects", keywords: "Free-Air CO₂ Enrichment, ZF-2, Amazonas, CO2, CO₂, soil water, nutrients, dissolved organic matter, isotopes, INPA, UNICAMP" },
+  
+    { title: "ATTO", url: "/projects/atto/", section: "Projects", keywords: "Amazon Tall Tower Observatory, Uatumã, Amazonas, soil moisture, porewater, microbes, dissolved organic matter, metagenomics, Gerd Gleixner, MPI-BGC, drought" },
+  
+    { title: "Cowpea physiology", url: "/projects/cowpea/", section: "Projects", keywords: "Photosynthesis under water stress, Belém, Pará, Cândido Ferreira de Oliveira Neto, UFRA, CNPq, Vigna unguiculata, drought, water stress, brassinosteroids" },
+  
+    { title: "Amazonian floodplains", url: "/projects/floodplains/", section: "Projects", keywords: "Microbial ecology of seasonally flooded soils, Amazonas and Pará, Acácio Aparecido Navarrete, Vânia Neu, FAPESP, JP, 2016/16687-3, methane, wetland, Tocantins, Baião, PRJNA732086" },
+  
+    { title: "Maize and drought", url: "/projects/maize/", section: "Projects", keywords: "Beneficial bacteria and plant hormones, Belém, Pará, Cândido Ferreira de Oliveira Neto, UFRA, CNPq, Azospirillum brasilense, brassinosteroids, nitrogen, maize" },
+  
+    { title: "INCT–MRFor", url: "/projects/mrfor/", section: "Projects", keywords: "Forensic metrology and traceability, Brazil, Luiz Antonio Martinelli, CENA/USP, CNPq, 406637/2022-9, stable isotopes, ZF-2, timber" },
+  
+    { title: "Pará River estuary", url: "/projects/para-estuary/", section: "Projects", keywords: "Carbon and nitrogen in tidal waters, Pará, Vânia Neu, hydrodynamics, nitrogen, carbon, river, Fundação Guamá, UFRA" },
+  
+    { title: "Peperomia volatiles", url: "/projects/peperomia/", section: "Projects", keywords: "Root bacteria and volatile compounds, Belém, Pará, Joyce Kelly do Rosário da Silva, UFPA, CNPq, Peperomia rotundifolia, plant-microbe interactions, volatile compounds, Piperaceae" },
   
   
     { title: "Master's thesis now available!", url: "/blog/2025/blog-post-9/", section: "Blog", keywords: "Microbial Ecology Amazon Rainforest Agroforestry" },
