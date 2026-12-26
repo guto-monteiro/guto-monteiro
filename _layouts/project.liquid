@@ -74,7 +74,7 @@ layout: default
   {% endif %}
 
   {% if page.related_posts %}
-    <h2>Related blog posts</h2>
+    <h2>Related journal entries</h2>
     <ul class="related">
       {% for entry in page.related_posts %}
         <li><span>{{ entry.month | escape }}</span><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></li>

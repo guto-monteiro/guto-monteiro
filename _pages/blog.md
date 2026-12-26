@@ -1,10 +1,12 @@
 ---
 layout: default
 permalink: /blog/
-title: blog
+title: Journal
 description: Questions from the lab, fieldwork in the Amazon and life between Brazil and Germany.
 nav: true
-nav_order: 1
+nav_order: 3
+nav_label: Journal
+nav_keywords: "blog research notes field notes academic life"
 pagination:
   enabled: true
   collection: posts

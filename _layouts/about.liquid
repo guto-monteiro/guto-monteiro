@@ -14,8 +14,8 @@ layout: default
     </div>
   </section>
 
-  <section class="home-band">
-    <div class="sectionline"><h2>research themes</h2></div>
+  <section class="home-band" id="research" aria-labelledby="research-title" tabindex="-1">
+    <div class="sectionline"><h2 id="research-title">research themes</h2><a href="{{ '/projects/' | relative_url }}">All projects →</a></div>
     <div class="theme-grid">
       <article>
         <span class="theme-number">01.</span>
@@ -50,7 +50,7 @@ layout: default
   </section>
 
   <section class="home-band">
-    <div class="sectionline"><h2>current research</h2><a href="{{ '/projects/' | relative_url }}">All projects →</a></div>
+    <div class="sectionline"><h2>current research</h2></div>
     <div class="featured">
       {% assign project_slugs = 'atto,amazonface' | split: ',' %}
       {% for slug in project_slugs %}
@@ -112,7 +112,7 @@ layout: default
 
   <div class="home-band home-pair">
     <section>
-      <div class="sectionline"><h2>notes</h2><a href="{{ '/blog/' | relative_url }}">All posts →</a></div>
+      <div class="sectionline"><h2>journal</h2><a href="{{ '/blog/' | relative_url }}">All entries →</a></div>
       <ul>
         {% assign topics = 'Research notes,Field notes,Academic life' | split: ',' %}
         {% for topic in topics %}

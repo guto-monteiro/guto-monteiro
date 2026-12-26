@@ -1,13 +1,13 @@
 {% assign current_page = paginator.page | default: 1 | plus: 0 %}
 <div class="page-head">
-  <h1>blog</h1>
+  <h1>{{ site.blog_name | downcase | escape }}</h1>
   <p>{{ page.description | escape }}</p>
 </div>
 
 {% if current_page == 1 %}
   {% assign notes = site.notes | sort: 'index_order' %}
   {% assign categories = 'All,Research notes,Field notes,Academic life' | split: ',' %}
-  <div class="blog-tabs" role="group" aria-label="Filter blog entries" hidden>
+  <div class="blog-tabs" role="group" aria-label="Filter journal entries" hidden>
     {% for category in categories %}
       <button type="button" data-category="{{ category }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ category }} <small></small></button>
     {% endfor %}
@@ -15,7 +15,7 @@
   <div class="visually-hidden" aria-live="polite" id="blog-count"></div>
   {% assign entries = notes | concat: site.posts %}
 {% else %}
-  <a href="{{ '/blog/' | relative_url }}">All posts →</a>
+  <a href="{{ '/blog/' | relative_url }}">All journal entries →</a>
   {% assign entries = paginator.posts %}
 {% endif %}
 <div class="blog-list">
@@ -58,7 +58,7 @@
 {% else %}
   {% include pagination.liquid %}
 {% endif %}
-<nav aria-label="Blog archives" class="micro my-3">
+<nav aria-label="Journal archives" class="micro my-3">
   {% for tag in site.display_tags %}
     {% if site.tags[tag] %}
       <a class="mr-2" href="{{ tag | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}">#{{ tag | escape }}</a>

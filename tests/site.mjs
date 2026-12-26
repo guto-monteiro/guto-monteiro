@@ -97,6 +97,15 @@ async function checkMetrics(expected) {
 
 try {
   await visit("/");
+  const navigation = page.locator("#navbarNav a");
+  assert.deepEqual(await navigation.allTextContents(), ["Research", "Publications", "Journal", "CV"]);
+  assert.deepEqual(await navigation.evaluateAll((links) => links.map((a) => a.getAttribute("href"))), [
+    "/#research",
+    "/publications/",
+    "/blog/",
+    "/cv/",
+  ]);
+  assert.equal(await page.locator(".navbar-brand").getAttribute("href"), "/");
   const homeMetrics = await checkMetrics(1 + (await page.locator(".pubrow").count()));
   assert.equal(homeMetrics[0].doi, "10.1016/j.rhisph.2024.100905");
   const background = () => page.locator("body").evaluate((body) => getComputedStyle(body).backgroundColor);
@@ -116,6 +125,10 @@ try {
   }
   console.log("Checked", destinations.length, "search entries for local destinations.");
   await page.keyboard.press("Control+k");
+  for (const query of ["journal", "blog", "notes"]) {
+    await page.locator("#site-query").fill(query);
+    await page.locator('#search-results a[href="/blog/"]').waitFor();
+  }
   await page.locator("#site-query").fill("cv");
   assert.equal(await page.locator("#search-status").textContent(), "1 result");
   assert.equal(await page.locator("#search-results a").first().getAttribute("href"), "/cv/");
@@ -258,6 +271,8 @@ try {
   }
   await page.unroute(metricsRoute);
   await visit("/blog/");
+  assert.equal(await page.locator("h1").innerText(), "journal");
+  assert.equal(await page.locator("#navbarNav a[aria-current=page]").textContent(), "Journal");
   for (const [category, minimum] of [
     ["Research notes", 1],
     ["Field notes", 2],
@@ -335,8 +350,14 @@ try {
     assert.equal(await page.locator("#markdown-content table").count(), 0);
     assert.equal(await page.locator(".post-title").evaluate((h) => getComputedStyle(h).fontSize), "40px");
     if (width === 390) {
+      assert(await page.locator("#search-toggle").isVisible());
       await page.locator(".navbar-toggler").click();
-      await page.locator("#navbarNav a[href='/projects/']").click();
+      assert.equal(await page.locator("#navbarNav a[aria-current=location]").textContent(), "Journal");
+      await page.locator("#navbarNav a[href='/#research']").click();
+      await page.waitForURL("**/#research");
+      await page.locator("#navbarNav a[href='/#research'][aria-current=location]").waitFor({ state: "attached" });
+      assert(await page.locator("#navbarNav").isHidden());
+      await page.locator("#research a[href='/projects/']").click();
       await page.waitForURL("**/projects/");
     }
   }
