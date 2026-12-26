@@ -125,6 +125,11 @@ try {
       assert.match(row.text, /as of \d+ \w+ \d{4}/i);
     } else assert.doesNotMatch(row.text, /\d+ citation/);
   }
+  // The citation date belongs to the metric, not the paper's publication year.
+  await page.locator("#bibsearch").fill("2026");
+  assert(await page.locator(".article-link[href='/publications/phosphorus-amazonian-soils/']").isVisible());
+  assert(await page.locator(".article-link[href='/publications/pgpg-finder/']").isHidden());
+  await page.locator("#reset").click();
   await page.locator("#kind").selectOption("mastersthesis");
   assert.equal(await articles.count(), 1);
   await page.locator("#reset").click();
