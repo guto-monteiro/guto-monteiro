@@ -40,74 +40,74 @@
   },
   "work": [
     {
-      "name": "Max Planck Institute for Biogeochemistry, Jena, Germany",
-      "position": "Doctoral researcher in biogeochemistry",
+      "name": "Max Planck Institute for Biogeochemistry (MPI-BGC), Jena, Germany",
+      "position": "Doctoral researcher · Molecular Biogeochemistry Group",
       "url": "https://www.bgc-jena.mpg.de/person/137723/4777761",
       "startDate": "2025-09",
-      "summary": "I work with Gerd Gleixner’s Molecular Biogeochemistry group. At ATTO I link changes in soil moisture to dissolved organic matter and microbial communities. At AmazonFACE I study the movement of carbon and nutrients in soil water."
+      "summary": "At ATTO, I study how seasonal changes in soil moisture affect microbial communities and dissolved organic matter. At AmazonFACE, I trace carbon and nutrients in soil water under elevated CO₂."
     },
     {
-      "name": "Max Planck Institute for Biogeochemistry, Jena, Germany",
-      "position": "Visiting researcher in molecular biogeochemistry",
+      "name": "Molecular Biogeochemistry Group, MPI-BGC, Jena, Germany",
+      "position": "Guest researcher at the Max Planck Institute for Biogeochemistry",
       "url": "https://guto-monteiro.com/blog/2024/blog-post-6/",
       "startDate": "2024-06",
       "endDate": "2024-12",
-      "summary": "Used Orbitrap mass spectrometry to characterize dissolved organic matter from litter and soil in Tomé-Açu agroforests with Gerd Gleixner."
+      "summary": "With Gerd Gleixner, I used Orbitrap mass spectrometry to study dissolved organic matter in litter and soil from Tomé-Açu."
     },
     {
-      "name": "Netherlands Institute of Ecology (NIOO-KNAW), Wageningen, Netherlands",
-      "position": "Research visit on plant–soil feedbacks",
-      "url": "https://guto-monteiro.com/blog/2024/blog-post-3/",
-      "startDate": "2024-06",
-      "endDate": "2024-06",
-      "summary": "Joined a Brazilian–Dutch exchange on soil communities and forest restoration hosted by Wim van der Putten."
+      "name": "Center for Nuclear Energy in Agriculture, University of São Paulo (CENA/USP), Piracicaba, Brazil",
+      "position": "MSc researcher · Soil microbial ecology",
+      "url": "https://guto-monteiro.com/projects/agroforestry/",
+      "startDate": "2022-11",
+      "endDate": "2025-07",
+      "summary": "I compared cacao agroforests of different ages with pasture and primary forest in Tomé-Açu to assess how soil carbon and microbial activity recover with depth."
     },
     {
-      "name": "Federal University of Pará, Belém, Brazil",
-      "position": "Undergraduate researcher in plant chemistry",
+      "name": "Federal University of Pará (UFPA), Belém, Brazil",
+      "position": "PIBIC undergraduate researcher · Plant chemistry",
       "url": "https://guto-monteiro.com/projects/peperomia/",
       "startDate": "2021",
       "endDate": "2022",
-      "summary": "Studied how root-associated bacteria affect volatile compounds in Peperomia with Joyce Kelly do Rosário da Silva."
+      "summary": "“Production of secondary metabolites in Piperaceae species associated with symbiotic rhizospheric microorganisms.” Advisor · Joyce Kelly do Rosário da Silva."
     },
     {
-      "name": "Federal Rural University of the Amazon, Belém, Brazil",
-      "position": "Undergraduate researcher in plant physiology",
+      "name": "Federal Rural University of the Amazon (UFRA), Belém, Brazil",
+      "position": "PIBIC undergraduate researcher · Plant physiology",
       "url": "https://guto-monteiro.com/projects/cowpea/",
       "startDate": "2019",
       "endDate": "2021",
-      "summary": "Measured leaf gas exchange under water stress with Cândido Ferreira de Oliveira Neto."
+      "summary": "“Use of brassinosteroids and different rhizobacteria for mitigating water stress in cowpea.” Advisor · Cândido Ferreira de Oliveira Neto."
     }
   ],
   "education": [
     {
-      "institution": "International Max Planck Research School for Global Biogeochemical Cycles, Jena, Germany",
+      "institution": "Friedrich Schiller University Jena and International Max Planck Research School for Global Biogeochemical Cycles, Jena, Germany",
       "location": "Jena, Germany",
       "url": "https://guto-monteiro.com/projects/atto/",
       "area": "Biogeochemistry",
       "studyType": "PhD research in progress",
-      "startDate": "2025",
-      "summary": "Seasonal changes in soil microbial communities and dissolved organic matter in the Amazon critical zone."
+      "startDate": "2025-09",
+      "summary": "Doctoral advisor · Gerd Gleixner. University advisor · Kirsten Küsel."
     },
     {
-      "institution": "Center for Nuclear Energy in Agriculture, University of São Paulo, Piracicaba, Brazil",
+      "institution": "Center for Nuclear Energy in Agriculture, University of São Paulo (CENA/USP), Piracicaba, Brazil",
       "location": "Piracicaba, Brazil",
       "url": "https://doi.org/10.11606/D.64.2025.tde-09122025-102309",
       "area": "Biology in Agriculture and Environment",
       "studyType": "MSc in Sciences",
       "startDate": "2022-11",
       "endDate": "2025-07",
-      "summary": "Specialization in Biology in Agriculture and Environment. Defended a thesis on soil recovery in Amazonian agroforestry systems on 31 July 2025 under Siu Mui Tsai."
+      "summary": "“Agroforestry systems as an alternative for the restoration of the biological potential of Amazonian soils.” Advisor · Siu Mui Tsai. Defended 31 July 2025."
     },
     {
-      "institution": "Federal Rural University of the Amazon, Belém, Brazil",
+      "institution": "Federal Rural University of the Amazon (UFRA), Belém, Brazil",
       "location": "Belém, Brazil",
       "url": "https://bdta.ufra.edu.br/jspui/handle/123456789/2580",
       "area": "Agronomy",
       "studyType": "BSc",
       "startDate": "2017",
       "endDate": "2022",
-      "summary": "Studied methane oxidation in Amazonian floodplain soils with Vânia Neu and Acácio Aparecido Navarrete."
+      "summary": "“Molecular evidence that ammonia-oxidizing communities stimulate methane oxidation in Amazonian floodplain soils.” Advisor · Vânia Neu. Co-advisor · Acácio Aparecido Navarrete."
     }
   ],
   "projects": [
@@ -195,36 +195,40 @@
   ],
   "grants": [
     {
-      "title": "FAPESP research internship abroad (BEPE) · 2024/02443-1",
+      "title": "FAPESP · Research Internship Abroad (BEPE) 2024/02443-1",
       "organization": "Max Planck Institute for Biogeochemistry",
       "startDate": "2024-06",
       "endDate": "2024-12",
       "url": "https://bv.fapesp.br/en/bolsas/217103/trees-microbes-and-molecules-understanding-the-role-of-tree-biodiversity-in-the-microbial-carbon-flu/",
-      "summary": "Trees, microbes and molecules. Research stay within the master’s project on Amazonian agroforestry."
+      "summary": "Trees, microbes, and molecules: Understanding the role of tree biodiversity in the microbial carbon fluxes of Amazonian agroforest soils. International research stay during the MSc."
     },
     {
-      "title": "FAPESP master’s scholarship · 2023/07080-1",
+      "title": "FAPESP · MSc scholarship 2023/07080-1",
       "organization": "CENA, University of São Paulo",
       "startDate": "2023-11",
       "endDate": "2025-05",
       "url": "https://bv.fapesp.br/en/bolsas/213409/agroforestry-systems-as-an-alternative-for-the-restoration-of-the-biological-potential-of-amazonian-/",
-      "summary": "Soil recovery in Amazonian agroforests within Siu Mui Tsai’s FAPESP–JST collaboration AGROBIOFOR (2022/13186-4)."
+      "summary": "Amazonian agroforestry and soil recovery · Part of Siu Mui Tsai’s FAPESP–JST project AGROBIOFOR (2022/13186-4)."
     },
     {
-      "title": "CNPq undergraduate research scholarship",
+      "title": "CNPq · MSc scholarship 167188/2022-4",
+      "organization": "CENA, University of São Paulo",
+      "startDate": "2022-11",
+      "endDate": "2023-10",
+      "url": "https://guto-monteiro.com/assets/pdf/monteiro_2025.pdf#page=6",
+      "summary": "Amazonian agroforestry and soil recovery · First phase of the MSc."
+    },
+    {
+      "title": "CNPq · PIBIC undergraduate research scholarship",
       "organization": "Federal University of Pará",
-      "startDate": "2021",
-      "endDate": "2022",
       "url": "https://guto-monteiro.com/projects/peperomia/",
-      "summary": "Secondary metabolites in the pepper family and interactions with root microorganisms."
+      "summary": "Production of secondary metabolites in Piperaceae species associated with symbiotic rhizospheric microorganisms."
     },
     {
-      "title": "CNPq undergraduate research scholarship",
+      "title": "CNPq · PIBIC undergraduate research scholarship",
       "organization": "Federal Rural University of the Amazon",
-      "startDate": "2019",
-      "endDate": "2021",
       "url": "https://guto-monteiro.com/projects/cowpea/",
-      "summary": "Plant hormones and root bacteria in cowpea responses to water stress."
+      "summary": "Use of brassinosteroids and different rhizobacteria for mitigating water stress in cowpea."
     }
   ],
   "publications": [
@@ -474,6 +478,13 @@
       "summary": "Practical training in ¹³C labelling and tracing microbial carbon assimilation with researchers from École Centrale de Lyon."
     },
     {
+      "name": "Student exchange · NIOO-KNAW",
+      "organization": "Netherlands Institute of Ecology (NIOO-KNAW), Wageningen, Netherlands",
+      "period": "Jun 2024",
+      "url": "https://guto-monteiro.com/blog/2024/blog-post-3/",
+      "summary": "Before the 5th Plant Microbiome Symposium (PMS 2024), I joined students from Brazil and the Netherlands to discuss plant–soil interactions and forest restoration with Wim van der Putten."
+    },
+    {
       "name": "8th EBAME Workshop on Microbial Ecogenomics",
       "organization": "Brest, France",
       "period": "Oct 2023",
@@ -538,6 +549,14 @@
     {
       "language": "English",
       "fluency": "Full professional proficiency"
+    },
+    {
+      "language": "French",
+      "fluency": "Basic proficiency"
+    },
+    {
+      "language": "German",
+      "fluency": "Basic proficiency"
     }
   ],
   "interests": [
