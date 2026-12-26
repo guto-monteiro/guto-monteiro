@@ -111,6 +111,9 @@ try {
   const background = () => page.locator("body").evaluate((body) => getComputedStyle(body).backgroundColor);
   const checkLogo = page.locator('link[rel="icon"]');
   assert.match(await checkLogo.getAttribute("href"), /monteiro\.svg/);
+  const headerIcon = page.locator(".navbar-brand img");
+  assert.match(await headerIcon.getAttribute("src"), /monteiro-header\.svg/);
+  await headerIcon.evaluate((img) => img.decode());
   assert.equal(await background(), "rgb(248, 243, 231)");
   assert.equal(await page.locator(".spotlight h2 a").getAttribute("href"), "/publications/pgpg-finder/");
   assert.match(await page.locator(".spotlight").innerText(), /PGPg_finder/);
@@ -369,6 +372,12 @@ try {
     }
   }
   await visit("/cv/");
+  assert.equal(await page.locator(".cvnav a").first().getAttribute("href"), "#cv-education");
+  assert.match(await page.locator("#mpi-stay h3").innerText(), /Guest researcher at the Max Planck Institute/);
+  assert.match(await page.locator("#nioo h3").innerText(), /Student exchange/);
+  assert.equal(await page.locator("#cv-positions .cv-project").count(), 2);
+  assert.deepEqual(await page.locator("#cv-grants .grant-number").allInnerTexts(), ["2024/02443-1", "2023/07080-1", "167188/2022-4"]);
+  assert.deepEqual(await page.locator("#cv-languages h3").allInnerTexts(), ["Portuguese", "English", "French", "German"]);
   await page.emulateMedia({ media: "print" });
   assert(await page.locator("#print-cv").isHidden());
   assert(await page.locator("#navbar").isHidden());

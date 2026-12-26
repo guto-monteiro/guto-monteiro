@@ -20,7 +20,7 @@ Keep the full private CV and referees' details outside this public repository. T
 
 Each record in `_papers/` supplies the web CV, publications index, search and individual page. The author index in `me` starts at zero. Keep the published byline, preserve citation keys, and update the static files in `assets/bib/` and `_bibliography/papers.bib` alongside the record. Use a year and month in `released` when a journal supplies only a month. The homepage selects records marked `selected: true`.
 
-The locally hosted Oswald variable font sets page and section headings. Roboto sets body copy and the paper lists. Font licenses are under `assets/fonts/`. Light mode uses warm paper and dark mode follows the system on first visit. Use the header button to switch and Shift-click to restore the system setting. The favicon and header share the file specified by `icon` in `_config.yml`.
+The locally hosted Oswald variable font sets page and section headings. Roboto sets body copy and the paper lists. Font licenses are under `assets/fonts/`. Light mode uses warm paper and dark mode follows the system on first visit. Use the header button to switch and Shift-click to restore the system setting. The circular genome map uses a simplified favicon (`icon`) and a detailed navigation image (`header_icon`). Both filenames in `_config.yml` resolve under `assets/img/`.
 
 For a new note, set `section` to Research notes, Field notes or Academic life. Use a unique `position` for publication links and `index_order` for the blog. Set `published: false` to hold a draft. The blog lists all current entries, while the older archive URLs continue to work.
 

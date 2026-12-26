@@ -55,7 +55,12 @@ summary:focus-visible {
   font-weight: 300 !important;
   margin: 0;
 }
+/* Let the SVG follow the page theme even when it overrides the system preference. */
+html[data-theme="dark"] #navbar .navbar-brand img {
+  color-scheme: dark;
+}
 #navbar .navbar-brand img {
+  color-scheme: light;
   display: block;
   width: 29px;
   height: 29px;
@@ -756,15 +761,16 @@ a.dl.main-action:hover {
 }
 .cvg article {
   display: grid;
-  grid-template-columns: 153px minmax(0, 1fr);
+  grid-template-columns: 161px minmax(0, 1fr);
   gap: 16px;
   margin: 1.05rem 0;
+  scroll-margin-top: 85px;
   break-inside: avoid;
 }
 .cvg article h3 {
   font-size: 1.02rem;
   line-height: 1.48;
-  font-weight: 400;
+  font-weight: 490;
   margin: 0;
 }
 .cvg article h3 a {
@@ -776,6 +782,76 @@ a.dl.main-action:hover {
 .cvg article p {
   margin: 0;
   font-size: 0.96rem;
+  line-height: 1.52;
+  text-wrap: pretty;
+}
+.cvg article p.quiet {
+  margin: 0.06rem 0 0.24rem;
+}
+.cvg article .advisors {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.32rem;
+  color: var(--tone);
+  font-size: 0.925rem;
+}
+.cvg .advisors b {
+  color: var(--ink);
+  font-weight: 450;
+}
+.cvg .cv-label {
+  margin-right: 5px;
+  color: var(--deep);
+  font-size: 0.84rem;
+  font-weight: 480;
+}
+.cvg .cv-project {
+  color: var(--ink);
+  font-weight: 350;
+  font-style: italic;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.cvg .cv-project:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+.cvg h3 a.grant-number {
+  display: inline-block;
+  margin-left: 0.28rem;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--tint);
+  color: var(--deep);
+  font-size: 0.88rem;
+  font-weight: 510;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cvg h3 a.grant-number:hover {
+  text-decoration: underline;
+}
+@media screen {
+  .cvg article:target {
+    background: var(--tint);
+    box-shadow: 0 0 0 0.46rem var(--tint);
+    border-radius: 2px;
+  }
+  :is(#cv-education, #cv-positions, #cv-international) article {
+    margin-block: 1.35rem;
+  }
+  #cv-languages {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem 1rem;
+  }
+  #cv-languages h2 {
+    grid-column: 1 / -1;
+  }
+  #cv-languages article {
+    margin: 0;
+  }
 }
 .cvg article .dateline {
   color: var(--tone);
@@ -972,8 +1048,20 @@ dialog::backdrop {
     flex: 1;
     min-width: 0;
   }
+  #cv-languages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .cvg article {
     display: block;
+    margin: 1.3rem 0;
+  }
+  .cvg article .dateline {
+    color: var(--deep);
+    font-size: 0.86rem;
+    font-weight: 450;
+  }
+  .cvg h3 a.grant-number {
+    margin: 0.2rem 0;
   }
   .timed li {
     display: block;

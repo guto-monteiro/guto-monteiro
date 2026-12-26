@@ -2,85 +2,141 @@
 name: Gabriel Gustavo Tavares Nunes Monteiro
 identity: Biogeochemistry and complex environmental integration
 sections:
-  - key: positions
-    title: Academic positions
-    anchor: work
-    entries:
-      - date: Sep 2025–present
-        title: Doctoral researcher in biogeochemistry
-        org: Max Planck Institute for Biogeochemistry, Jena, Germany
-        detail: I work with Gerd Gleixner’s Molecular Biogeochemistry group. At ATTO I link changes in soil moisture to dissolved
-          organic matter and microbial communities. At AmazonFACE I study the movement of carbon and nutrients in soil water.
-        url: https://www.bgc-jena.mpg.de/person/137723/4777761
-      - date: 2021–2022
-        title: Undergraduate researcher in plant chemistry
-        org: Federal University of Pará, Belém, Brazil
-        detail: Studied how root-associated bacteria affect volatile compounds in Peperomia with Joyce Kelly do Rosário da
-          Silva.
-        url: /projects/peperomia/
-      - date: 2019–2021
-        title: Undergraduate researcher in plant physiology
-        org: Federal Rural University of the Amazon, Belém, Brazil
-        detail: Measured leaf gas exchange under water stress with Cândido Ferreira de Oliveira Neto.
-        url: /projects/cowpea/
   - key: education
     title: Education
     entries:
-      - date: 2025–present
-        title: PhD research in biogeochemistry
-        org: International Max Planck Research School for Global Biogeochemical Cycles, Jena, Germany
-        detail: Seasonal changes in soil microbial communities and dissolved organic matter in the Amazon critical zone.
-        url: /projects/atto/
-      - date: Nov 2022–Jul 2025
-        title: MSc in Sciences
-        org: Center for Nuclear Energy in Agriculture, University of São Paulo, Piracicaba, Brazil
-        detail: Specialization in Biology in Agriculture and Environment. Defended a thesis on soil recovery in Amazonian
-          agroforestry systems on 31 July 2025 under Siu Mui Tsai.
-        url: https://doi.org/10.11606/D.64.2025.tde-09122025-102309
-      - date: 2017–2022
+      - anchor: degree-phd
+        date: Sep 2025–present
+        title: PhD in Biogeochemistry · in progress
+        org: Friedrich Schiller University Jena and IMPRS for Global Biogeochemical Cycles · Jena, Germany
+        advisors:
+          - role: Doctoral advisor
+            name: Gerd Gleixner
+          - role: University advisor
+            name: Kirsten Küsel
+      - anchor: degree-msc
+        date: Nov 2022–Jul 2025
+        title: MSc in Sciences · Biology in Agriculture and Environment
+        org: Center for Nuclear Energy in Agriculture, University of São Paulo (CENA/USP) · Piracicaba, Brazil
+        project:
+          label: Master’s thesis
+          title: Agroforestry systems as an alternative for the restoration of the biological potential of Amazonian soils
+          url: https://doi.org/10.11606/D.64.2025.tde-09122025-102309
+        advisors:
+          - role: Advisor
+            name: Siu Mui Tsai
+        defense: Defended 31 July 2025
+      - anchor: degree-bsc
+        date: 2017–2022
         title: BSc in Agronomy
-        org: Federal Rural University of the Amazon, Belém, Brazil
-        detail: Studied methane oxidation in Amazonian floodplain soils with Vânia Neu and Acácio Aparecido Navarrete.
-        url: https://bdta.ufra.edu.br/jspui/handle/123456789/2580
-  - key: international
-    title: International research experience
+        org: Federal Rural University of the Amazon (UFRA) · Belém, Brazil
+        project:
+          label: Undergraduate thesis
+          title: Molecular evidence that ammonia-oxidizing communities stimulate methane oxidation in Amazonian floodplain soils
+          url: https://bdta.ufra.edu.br/jspui/handle/123456789/2580
+        advisors:
+          - role: Advisor
+            name: Vânia Neu
+          - role: Co-advisor
+            name: Acácio Aparecido Navarrete
+  - key: positions
+    title: Research experience
+    anchor: work
     entries:
-      - date: Jun–Dec 2024
-        title: Visiting researcher in molecular biogeochemistry
-        org: Max Planck Institute for Biogeochemistry, Jena, Germany
-        detail: Used Orbitrap mass spectrometry to characterize dissolved organic matter from litter and soil in Tomé-Açu
-          agroforests with Gerd Gleixner.
+      - anchor: doctoral
+        date: Sep 2025–present
+        title: Doctoral researcher · Molecular Biogeochemistry Group
+        url: https://www.bgc-jena.mpg.de/person/137723/4777761
+        org: Max Planck Institute for Biogeochemistry (MPI-BGC) · Jena, Germany
+        detail_markdown: At [ATTO](/projects/atto/), I study how seasonal changes in soil moisture affect microbial communities
+          and dissolved organic matter. At [AmazonFACE](/projects/amazonface/), I trace carbon and nutrients in soil water under
+          elevated CO₂.
+      - anchor: masters
+        date: Nov 2022–Jul 2025
+        title: MSc researcher · Soil microbial ecology
+        url: /projects/agroforestry/
+        org: Center for Nuclear Energy in Agriculture, University of São Paulo (CENA/USP) · Piracicaba, Brazil
+        detail_markdown: I compared cacao agroforests of different ages with pasture and primary forest in Tomé-Açu to assess
+          how soil carbon and microbial activity recover with depth. [Thesis](#degree-msc) · [Research stay](#mpi-stay) · [Grants](#cv-grants)
+      - anchor: pibic-ufpa
+        date: 2021–2022
+        title: PIBIC undergraduate researcher · Plant chemistry
+        org: Federal University of Pará (UFPA) · Belém, Brazil
+        project:
+          label: Project
+          title: Production of secondary metabolites in Piperaceae species associated with symbiotic rhizospheric microorganisms
+          url: /projects/peperomia/
+        advisors:
+          - role: Advisor
+            name: Joyce Kelly do Rosário da Silva
+      - anchor: pibic-ufra
+        date: 2019–2021
+        title: PIBIC undergraduate researcher · Plant physiology
+        org: Federal Rural University of the Amazon (UFRA) · Belém, Brazil
+        project:
+          label: Project
+          title: Use of brassinosteroids and different rhizobacteria for mitigating water stress in cowpea
+          url: /projects/cowpea/
+        advisors:
+          - role: Advisor
+            name: Cândido Ferreira de Oliveira Neto
+  - key: international
+    title: International experience
+    entries:
+      - anchor: mpi-stay
+        date: Jun–Dec 2024
+        title: Guest researcher at the Max Planck Institute for Biogeochemistry
         url: /blog/2024/blog-post-6/
-      - date: Jun 2024
-        title: Research visit on plant–soil feedbacks
-        org: Netherlands Institute of Ecology (NIOO-KNAW), Wageningen, Netherlands
-        detail: Joined a Brazilian–Dutch exchange on soil communities and forest restoration hosted by Wim van der Putten.
+        org: Molecular Biogeochemistry Group · MPI-BGC · Jena, Germany
+        project:
+          label: BEPE project
+          title: 'Trees, microbes, and molecules: Understanding the role of tree biodiversity in the microbial carbon fluxes
+            of Amazonian agroforest soils'
+          url: https://bv.fapesp.br/en/bolsas/217103/trees-microbes-and-molecules-understanding-the-role-of-tree-biodiversity-in-the-microbial-carbon-flu/
+        detail: With Gerd Gleixner, I used Orbitrap mass spectrometry to study dissolved organic matter in litter and soil from
+          Tomé-Açu.
+      - anchor: nioo
+        date: Jun 2024
+        title: Student exchange · NIOO-KNAW
         url: /blog/2024/blog-post-3/
+        org: Netherlands Institute of Ecology (NIOO-KNAW) · Wageningen, Netherlands
+        detail: Before the 5th Plant Microbiome Symposium (PMS 2024), I joined students from Brazil and the Netherlands to discuss
+          plant–soil interactions and forest restoration with Wim van der Putten.
+  - key: grants
+    title: Grants
+    entries:
+      - anchor: bepe-grant
+        date: Jun–Dec 2024
+        title: FAPESP · Research Internship Abroad (BEPE)
+        grant_number: 2024/02443-1
+        grant_url: https://bv.fapesp.br/en/bolsas/217103/trees-microbes-and-molecules-understanding-the-role-of-tree-biodiversity-in-the-microbial-carbon-flu/
+        org: MPI-BGC · Jena, Germany
+        detail_markdown: '[Trees, microbes, and molecules](#mpi-stay) · International research stay during the MSc.'
+      - anchor: fapesp-msc
+        date: Nov 2023–May 2025
+        title: FAPESP · MSc scholarship
+        grant_number: 2023/07080-1
+        grant_url: https://bv.fapesp.br/en/bolsas/213409/agroforestry-systems-as-an-alternative-for-the-restoration-of-the-biological-potential-of-amazonian-/
+        org: CENA/USP · Piracicaba, Brazil
+        detail_markdown: '[Amazonian agroforestry and soil recovery](#degree-msc) · Part of Siu Mui Tsai’s FAPESP–JST project
+          [AGROBIOFOR (2022/13186-4)](https://bv.fapesp.br/pt/auxilios/111921/vinculando-a-saude-do-solo-a-qualidade-dos-alimentos-abordando-o-valor-dos-sistemas-agroflorestais-d/).'
+      - anchor: cnpq-msc
+        date: Nov 2022–Oct 2023
+        title: CNPq · MSc scholarship
+        grant_number: 167188/2022-4
+        grant_url: /assets/pdf/monteiro_2025.pdf#page=6
+        org: CENA/USP · Piracicaba, Brazil
+        detail_markdown: '[Amazonian agroforestry and soil recovery](#degree-msc) · First phase of the MSc.'
+      - anchor: grant-ufpa
+        role: UFPA
+        title: CNPq · PIBIC undergraduate research scholarship
+        detail_markdown: '[Plant chemistry · Secondary metabolites in Piperaceae](#pibic-ufpa)'
+      - anchor: grant-ufra
+        role: UFRA
+        title: CNPq · PIBIC undergraduate research scholarship
+        detail_markdown: '[Plant physiology · Water stress in cowpea](#pibic-ufra)'
   - key: projects
     title: Research projects
-  - key: grants
-    title: Grants and scholarships
-    entries:
-      - date: Jun–Dec 2024
-        title: FAPESP research internship abroad (BEPE) · 2024/02443-1
-        org: Max Planck Institute for Biogeochemistry
-        detail: Trees, microbes and molecules. Research stay within the master’s project on Amazonian agroforestry.
-        url: https://bv.fapesp.br/en/bolsas/217103/trees-microbes-and-molecules-understanding-the-role-of-tree-biodiversity-in-the-microbial-carbon-flu/
-      - date: Nov 2023–May 2025
-        title: FAPESP master’s scholarship · 2023/07080-1
-        org: CENA, University of São Paulo
-        detail: Soil recovery in Amazonian agroforests within Siu Mui Tsai’s FAPESP–JST collaboration AGROBIOFOR (2022/13186-4).
-        url: https://bv.fapesp.br/en/bolsas/213409/agroforestry-systems-as-an-alternative-for-the-restoration-of-the-biological-potential-of-amazonian-/
-      - date: 2021–2022
-        title: CNPq undergraduate research scholarship
-        org: Federal University of Pará
-        detail: Secondary metabolites in the pepper family and interactions with root microorganisms.
-        url: /projects/peperomia/
-      - date: 2019–2021
-        title: CNPq undergraduate research scholarship
-        org: Federal Rural University of the Amazon
-        detail: Plant hormones and root bacteria in cowpea responses to water stress.
-        url: /projects/cowpea/
   - key: publications
     title: Publications
   - key: presentations
@@ -188,3 +244,7 @@ sections:
         detail: Native
       - title: English
         detail: Full professional proficiency
+      - title: French
+        detail: Basic proficiency
+      - title: German
+        detail: Basic proficiency
