@@ -10,6 +10,7 @@
         Google Scholar
         {% if scholar_record and scholar_record.count != nil %}
           <strong>{{ scholar_record.count }} {% if scholar_record.count == 1 %}citation{% else %}citations{% endif %}</strong>
+          <time datetime="{{ scholar_record.as_of }}">as of {{ scholar_record.as_of | date: "%-d %b %Y" }}</time>
         {% else %}
           <span aria-hidden="true">↗</span>
         {% endif %}

@@ -25,25 +25,11 @@ module Jekyll
       papers = site.collections.fetch('papers').docs.map(&:data)
       result = { 'profile' => profile, 'records' => {} }
       site.data['scholar_metrics'] = result
+      restore(result, site.data['scholar_archive'], papers)
       return unless Jekyll.env == 'production' && ENV['GITHUB_ACTIONS'] == 'true'
-      return if ENV['GITHUB_EVENT_NAME'] == 'pull_request'
+      return unless ENV['GITHUB_REF'] == 'refs/heads/main' && ENV['GITHUB_EVENT_NAME'] != 'pull_request'
 
-      # Reuse the last verified values on a failed or partial refresh. Only
-      # copy known identifiers, numeric fields and dates for this profile.
-      previous = previous_release(profile)
-      if previous
-        result['summary'] = previous['summary'] if valid_summary?(previous['summary'])
-        papers.each do |paper|
-          key = paper.fetch('doi')
-          saved = previous.fetch('records', {})[key]
-          next unless saved.is_a?(Hash) && ID.match?(saved['id'].to_s)
-          next if paper['google_scholar_id'] && saved['id'] != paper['google_scholar_id']
-          next unless valid_date?(saved['as_of']) && valid_count?(saved['count'])
-
-          result['records'][key] = saved.slice('id', 'count', 'as_of')
-        end
-      end
-
+      restore(result, previous_release, papers)
       html = request('scholar.google.com', "/citations?user=#{profile}&hl=en&pagesize=100")
       fresh = html ? parse_profile(html, profile, papers) : nil
       if fresh
@@ -85,14 +71,33 @@ module Jekyll
       nil
     end
 
-    def previous_release(profile)
+    # The archive seeds a clean checkout. A later dated production snapshot
+    # takes precedence. A missing count never overwrites an observed count.
+    def restore(result, source, papers)
+      return unless source.is_a?(Hash) && source['profile'] == result['profile']
+
+      summary = source['summary']
+      if valid_summary?(summary) && summary['as_of'] >= result.dig('summary', 'as_of').to_s
+        result['summary'] = summary.slice('citations', 'h_index', 'i10_index', 'as_of')
+      end
+      return unless source['records'].is_a?(Hash)
+
+      papers.each do |paper|
+        key = paper.fetch('doi')
+        saved = source['records'][key]
+        next unless saved.is_a?(Hash) && ID.match?(saved['id'].to_s)
+        next if paper['google_scholar_id'] && saved['id'] != paper['google_scholar_id']
+        next unless valid_date?(saved['as_of']) && (saved['count'].nil? || valid_count?(saved['count']))
+        next if saved['as_of'] < result.dig('records', key, 'as_of').to_s
+        next if saved['count'].nil? && result.dig('records', key, 'count')
+
+        result['records'][key] = saved.slice('id', 'count', 'as_of')
+      end
+    end
+
+    def previous_release
       body = request('raw.githubusercontent.com', '/guto-monteiro/guto-monteiro/gh-pages/assets/json/google-scholar.json')
-      return unless body
-
-      previous = JSON.parse(body)
-      return unless previous.is_a?(Hash) && previous['profile'] == profile && previous['records'].is_a?(Hash)
-
-      previous
+      JSON.parse(body) if body
     rescue JSON::ParserError
       nil
     end

@@ -53,6 +53,7 @@ async function checkMetrics(expected) {
       details: group.querySelector(".dimensions-link").href,
       scholar: group.querySelector(".scholar-link").href,
       text: group.innerText,
+      date: group.querySelector(".scholar-link time")?.dateTime,
     }))
   );
   for (const link of links) {
@@ -100,6 +101,12 @@ try {
   assert.equal(await page.locator(".scholar-summary a").count(), 1);
   const snapshot = await (await page.request.get("/assets/json/google-scholar.json")).json();
   assert.equal(snapshot.profile, "bzC-S7MAAAAJ");
+  for (const [doi, archived] of Object.entries({ "10.1016/j.rhisph.2024.100905": 42, "10.1093/ismeco/ycag027": 1 })) {
+    const record = snapshot.records[doi];
+    assert(record.as_of >= "2026-06-26");
+    assert(Number.isInteger(record.count));
+    if (record.as_of === "2026-06-26") assert.equal(record.count, archived);
+  }
   for (const [doi, id] of Object.entries({
     "10.1093/ismeco/ycag027": "-f6ydRqryjwC",
     "10.11606/D.64.2025.tde-09122025-102309": "IWHjjKOFINEC",
@@ -114,6 +121,8 @@ try {
     if (citations != null) {
       assert(Number.isInteger(citations) && citations >= 0);
       assert(row.text.includes(citations + " citation"));
+      assert.equal(row.date, snapshot.records[row.doi].as_of);
+      assert.match(row.text, /as of \d+ \w+ \d{4}/i);
     } else assert.doesNotMatch(row.text, /\d+ citation/);
   }
   await page.locator("#kind").selectOption("mastersthesis");

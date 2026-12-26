@@ -28,7 +28,7 @@ For a new gallery, use the markup in the June 2024 NIOO post. Include meaningful
 
 The homepage, publications list and paper pages share a citation row. The official Dimensions badge uses the paper DOI and falls back to a details link. The site's content security policy allows the badge script only on these pages.
 
-For Google Scholar, set the author profile in `_data/socials.yml`. Add a verified `google_scholar_id` to a paper when its title differs from the profile. Production builds on GitHub Actions read the public author page once, match unique titles or curated IDs and publish dated counts to `/assets/json/google-scholar.json`. If a refresh fails, the build reuses verified counts from the previous release. Papers without a count link to their Scholar record or a title search. Local builds and pull requests skip the remote lookups.
+For Google Scholar, set the author profile in `_data/socials.yml`. Add a verified `google_scholar_id` to a paper when its title differs from the profile. Production builds on the main branch read the public author page once, match unique titles or curated IDs and publish dated counts to `/assets/json/google-scholar.json`. If a refresh fails, the build reuses the most recent dated counts from the previous release or _data/scholar_archive.yml. That file preserves citation counts recovered from the June 2026 deployment. Keep its source reference, paper IDs and dates with any manually verified updates. Papers without a count link to their Scholar record or a title search. Local builds and pull requests skip the remote lookups.
 
 ## Typography
 

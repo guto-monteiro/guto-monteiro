@@ -1,0 +1,13 @@
+# Published badges from 26 June 2026 UTC, also present in releases 632f3be and c9f37d8.
+# https://github.com/guto-monteiro/guto-monteiro/blob/16ad0af6818cfdc24efdb432188d0b208eab9951/publications/index.html
+# The old parser defaulted to zero on missing metadata. Omit those values.
+profile: "bzC-S7MAAAAJ"
+records:
+  "10.1016/j.rhisph.2024.100905":
+    id: "hFOr9nPyWt4C"
+    count: 42
+    as_of: "2026-06-26"
+  "10.1093/ismeco/ycag027":
+    id: "-f6ydRqryjwC"
+    count: 1
+    as_of: "2026-06-26"
