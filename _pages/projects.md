@@ -4,7 +4,9 @@ title: projects
 permalink: /projects/
 description: I study how water, plants and microorganisms shape carbon and nutrient cycling in Amazonian forests, agroforests and floodplains.
 nav: true
-nav_order: 3
+nav_order: 1
+nav_label: Research
+nav_target: "/#research"
 groups:
   - main research projects
   - research collaborations

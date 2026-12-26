@@ -11,7 +11,10 @@ window.siteSearchItems = [
       {% if destination contains '/blog/' %}{% assign destination = '/blog/' %}{% endif %}
       {% assign entry_title = item.title | capitalize %}
       {% if destination == '/cv/' %}{% assign entry_title = 'CV' %}{% endif %}
-      { title: {{ entry_title | jsonify }}, url: {{ destination | relative_url | jsonify }}, section: "Pages" },
+      {% if item.nav_target %}
+        { title: {{ item.nav_label | jsonify }}, url: {{ item.nav_target | relative_url | jsonify }}, section: "Pages" },
+      {% endif %}
+      { title: {{ entry_title | jsonify }}, url: {{ destination | relative_url | jsonify }}, section: "Pages", keywords: {{ item.nav_keywords | default: "" | jsonify }} },
     {% endif %}
   {% endfor %}
   { title: "News", url: {{ '/news/' | relative_url | jsonify }}, section: "Pages" },
@@ -27,7 +30,7 @@ window.siteSearchItems = [
     { title: {{ item.title | jsonify }}, url: {{ item.url | relative_url | jsonify }}, section: "Publications", keywords: {{ item.authors | join: ' ' | append: ' ' | append: item.venue | append: ' ' | append: item.doi | append: ' ' | append: item.concept | append: ' ' | append: item.year | jsonify }} },
   {% endfor %}
   {% for item in site.posts %}
-    { title: {{ item.title | jsonify }}, url: {{ item.url | relative_url | jsonify }}, section: "Blog", keywords: {{ item.tags | join: ' ' | jsonify }} },
+    { title: {{ item.title | jsonify }}, url: {{ item.url | relative_url | jsonify }}, section: "Journal", keywords: {{ item.tags | join: ' ' | jsonify }} },
   {% endfor %}
   {% for item in site.news %}
     {% unless item.inline %}

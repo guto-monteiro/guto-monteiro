@@ -1,70 +1,51 @@
 <header>
   <a class="visually-hidden-focusable skip-link" href="#main-content">Skip to content</a>
-  <!-- Nav Bar -->
-  <nav id="navbar" class="navbar navbar-light navbar-expand-md {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
+  <nav id="navbar" class="navbar navbar-light navbar-expand-md {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" aria-label="Main">
     <div class="container">
-      <a class="navbar-brand title font-weight-lighter" href="{{ '/' | relative_url }}">
+      <a class="navbar-brand title font-weight-lighter" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} home"{% if page.url == '/' %} aria-current="page"{% endif %}>
         <img src="{{ site.icon | prepend: '/assets/img/' | relative_url | bust_file_cache }}" width="29" height="29" alt="">
         {{ site.title | escape }}
       </a>
-          {% if site.enable_darkmode %}
-            <!-- Toggle theme mode -->
-            <div class="toggle-container theme-switch">
-              <button id="light-toggle" type="button" aria-label="Change theme" title="Change theme">
-                <i class="ti ti-sun-moon" id="light-toggle-system"></i>
-                <i class="ti ti-moon-filled" id="light-toggle-dark"></i>
-                <i class="ti ti-sun-filled" id="light-toggle-light"></i>
-              </button>
-            </div>
-          {% endif %}
-      <!-- Navbar Toggle -->
-      <button
-        class="navbar-toggler collapsed"
-        type="button"
-        aria-controls="navbarNav"
-        aria-expanded="false"
-        aria-label="Toggle navigation"
-      >
-        <span class="visually-hidden">Toggle navigation</span>
-        <span class="icon-bar top-bar"></span>
-        <span class="icon-bar middle-bar"></span>
-        <span class="icon-bar bottom-bar"></span>
-      </button>
-
-      <div class="collapse navbar-collapse text-end" id="navbarNav">
+      <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-auto flex-nowrap">
-          <li class="nav-item{% if page.url == '/' %} active{% endif %}">
-            <a class="nav-link" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>about</a>
-          </li>
+          {% assign current = page.url | remove: 'index.html' %}
           {% assign sorted_pages = site.pages | sort: 'nav_order' %}
           {% for item in sorted_pages %}
             {% if item.nav and item.autogen == null %}
               {% assign destination = item.permalink | remove: 'index.html' %}
               {% if destination contains '/blog/' %}{% assign destination = '/blog/' %}{% endif %}
-              <li class="nav-item{% if page.url contains destination %} active{% endif %}">
-                <a class="nav-link" href="{{ destination | relative_url }}"{% if page.url == destination %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
+              {% assign target = item.nav_target | default: destination %}
+              <li class="nav-item">
+                <a class="nav-link" href="{{ target | relative_url }}"{% if current == target %} aria-current="page"{% elsif current contains destination %} aria-current="location"{% endif %}>{{ item.nav_label | default: item.title | escape }}</a>
               </li>
             {% endif %}
           {% endfor %}
-          {% if site.search_enabled %}
-            <!-- Search -->
-            <li class="nav-item">
-              <button id="search-toggle" type="button" aria-label="Search site" aria-haspopup="dialog" title="Search">
-                <span class="nav-link"><span id="search-shortcut">ctrl k</span> <i class="ti ti-search"></i></span>
-              </button>
-            </li>
-          {% endif %}
-
         </ul>
+      </div>
+      <div class="nav-tools">
+        {% if site.search_enabled %}
+          <button id="search-toggle" type="button" aria-label="Search site" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="Search site">
+            <i class="ti ti-search" aria-hidden="true"></i>
+          </button>
+        {% endif %}
+        {% if site.enable_darkmode %}
+          <button id="light-toggle" type="button" aria-label="Change theme" title="Change theme">
+            <i class="ti ti-sun-moon" id="light-toggle-system" aria-hidden="true"></i>
+            <i class="ti ti-moon-filled" id="light-toggle-dark" aria-hidden="true"></i>
+            <i class="ti ti-sun-filled" id="light-toggle-light" aria-hidden="true"></i>
+          </button>
+        {% endif %}
+        <button class="navbar-toggler collapsed" type="button" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="icon-bar top-bar"></span>
+          <span class="icon-bar middle-bar"></span>
+          <span class="icon-bar bottom-bar"></span>
+        </button>
       </div>
     </div>
   </nav>
   {% if site.enable_progressbar %}
-    <!-- Scrolling Progress Bar -->
     <progress id="progress" aria-label="Reading progress" value="0">
-      <div class="progress-container">
-        <span class="progress-bar"></span>
-      </div>
+      <div class="progress-container"><span class="progress-bar"></span></div>
     </progress>
   {% endif %}
 </header>
