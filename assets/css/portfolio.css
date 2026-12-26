@@ -88,7 +88,8 @@
 .research-home .sectionline {
   margin-bottom: 21px;
 }
-.research-home h2 {
+.research-home h2,
+.research-home .theme-number {
   font-size: 1.92rem;
   line-height: 1.22;
 }
@@ -125,21 +126,8 @@
   line-height: 1.48;
 }
 .theme-number {
-  display: flex;
-  align-items: center;
-  gap: 11px;
   margin-bottom: 9px;
   color: var(--deep);
-  font-size: 0.82rem;
-  font-weight: 530;
-  letter-spacing: 0.085em;
-}
-.theme-number:after {
-  content: "";
-  height: 1px;
-  width: 31px;
-  background: currentColor;
-  opacity: 0.5;
 }
 .theme-links {
   display: flex;
@@ -402,7 +390,8 @@
     grid-column: 2;
     aspect-ratio: 0.92;
   }
-  .research-home h2 {
+  .research-home h2,
+  .research-home .theme-number {
     font-size: 1.5rem;
   }
   .research-home .home-band {
@@ -426,15 +415,12 @@
   .theme-grid article:last-child {
     position: relative;
     border: 0;
-    padding: 0 0 0 33px;
+    padding: 0 0 0 2.5rem;
   }
   .theme-number {
     position: absolute;
-    top: 1px;
+    top: -0.15rem;
     left: 0;
-  }
-  .theme-number:after {
-    display: none;
   }
   .theme-grid p {
     margin: 5px 0 7px;
@@ -526,7 +512,8 @@
   line-height: 1.22;
 }
 #main-content h2,
-#main-content .sectionline h2 {
+#main-content .sectionline h2,
+#main-content .theme-number {
   font-family: Oswald, Roboto, sans-serif;
   font-weight: 380;
   letter-spacing: 0;
