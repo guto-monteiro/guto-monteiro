@@ -23,7 +23,8 @@ layout: default
         <p>Which organic molecules travel through the soil, and which stay behind?</p>
         <div class="theme-links">
           <a href="{{ '/projects/atto/' | relative_url }}">ATTO</a>
-          <a href="{{ '/blog/fieldwork-at-atto/' | relative_url }}">Field note</a>
+          {% assign field_note = site.notes | where: 'slug', 'fieldwork-at-atto' | first %}
+          {% if field_note %}<a href="{{ field_note.url | relative_url }}">Field note</a>{% endif %}
           <a href="{{ '/publications/amazonian-agroforestry/' | relative_url }}">Thesis</a>
         </div>
       </article>
@@ -42,7 +43,8 @@ layout: default
         <p>How do water, nutrients and microbial activity change together across a landscape?</p>
         <div class="theme-links">
           <a href="{{ '/projects/amazonface/' | relative_url }}">AmazonFACE</a>
-          <a href="{{ '/blog/amazonface-belowground/' | relative_url }}">Field note</a>
+          {% assign field_note = site.notes | where: 'slug', 'amazonface-belowground' | first %}
+          {% if field_note %}<a href="{{ field_note.url | relative_url }}">Field note</a>{% endif %}
           <a href="{{ '/publications/phosphorus-amazonian-soils/' | relative_url }}">Paper</a>
         </div>
       </article>

@@ -273,12 +273,18 @@ try {
   await visit("/blog/");
   assert.equal(await page.locator("h1").innerText(), "journal");
   assert.equal(await page.locator("#navbarNav a[aria-current=page]").textContent(), "Journal");
+  const fieldNotePaths = await page.locator('.blog-entry[data-section="Field notes"] h2 a').evaluateAll((links) => links.map((a) => a.pathname));
   for (const [category, minimum] of [
     ["Research notes", 1],
-    ["Field notes", 2],
+    ["Field notes", fieldNotePaths.length],
     ["Academic life", 10],
   ]) {
-    await page.locator('.blog-tabs [data-category="' + category + '"]').click();
+    const tab = page.locator('.blog-tabs [data-category="' + category + '"]');
+    if (minimum === 0) {
+      assert.equal(await tab.count(), 0, "Empty field notes tab");
+      continue;
+    }
+    await tab.click();
     assert((await page.locator(".blog-entry:visible").count()) >= minimum);
     assert.equal(await page.locator(".blog-entry:visible:not([data-section='" + category + "'])").count(), 0);
   }
@@ -301,7 +307,8 @@ try {
       "/publications/",
       "/projects/",
       "/publications/pgpg-finder/",
-      "/blog/amazonface-belowground/",
+      ...fieldNotePaths,
+      "/blog/starting-my-phd/",
       "/blog/pgpg-finder/",
       "/cv/",
     ]) {
