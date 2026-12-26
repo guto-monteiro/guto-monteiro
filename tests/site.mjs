@@ -47,6 +47,7 @@ async function checkMetrics(expected) {
   assert((await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content")).includes(badgeScript));
   assert.equal(await groups.locator("a.scholar-link:visible").count(), expected);
   assert.equal(await groups.locator("a.dimensions-link:visible").count(), expected);
+  assert.equal(await groups.locator(".dimensions-name").count(), 0);
   const links = await groups.evaluateAll((items) =>
     items.map((group) => ({
       doi: group.querySelector(".__dimensions_badge_embed__").dataset.doi,
@@ -171,8 +172,9 @@ try {
     link.append(legend);
     slot.append(link);
   });
-  assert(await page.locator(".dimensions-name").isVisible());
+  assert(await page.locator(".__dimensions_badge_embed__ a").isVisible());
   assert(await page.locator(".dimensions-link").isHidden());
+  assert.equal((await page.locator(".dimensions-metric").innerText()).trim(), "Total citations");
   assert.equal(await page.locator(".__dimensions_Badge_Legend span").evaluate((span) => getComputedStyle(span).color), "rgb(34, 34, 34)");
   const bib = await page.request.get("/assets/bib/pgpg-finder.bib");
   assert.match(await bib.text(), /@article\{pellegrinetti2024pgpg_finder/);
