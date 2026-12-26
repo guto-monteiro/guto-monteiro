@@ -20,30 +20,31 @@ async function visit(path) {
   assert.equal(res.status(), 200, path);
   await page.evaluate(() => document.fonts.ready.then(() => true));
   const typography = await page.evaluate(() => {
+    const firstFamily = (el) => getComputedStyle(el).fontFamily.split(",")[0].replace(/["']/g, "");
     const body = getComputedStyle(document.body);
     const heading = document.querySelector("h1");
     return {
-      family: body.fontFamily.split(",")[0],
-      loaded: Array.from(document.fonts).some((font) => font.family === "Roboto" && font.status === "loaded"),
+      family: firstFamily(document.body),
+      loaded: Array.from(document.fonts).some((font) => font.family === "Advent Pro" && font.status === "loaded"),
       weight: body.fontWeight,
       size: body.fontSize,
       line: body.lineHeight,
       title: heading && getComputedStyle(heading).fontWeight,
-      headingFamily: heading && getComputedStyle(heading).fontFamily.split(",")[0],
-      paperTitles: Array.from(document.querySelectorAll(".pubrow h3, .article-link"), (n) => getComputedStyle(n).fontFamily.split(",")[0]),
+      headingFamily: heading && firstFamily(heading),
+      paperTitles: Array.from(document.querySelectorAll(".pubrow h3, .article-link"), firstFamily),
     };
   });
-  assert.equal(typography.family, "Roboto", path);
-  assert(typography.loaded, "Roboto did not load at " + path);
-  assert.equal(typography.weight, "300", path);
-  assert.equal(typography.size, "16px", path);
-  assert.equal(typography.line, "24px", path);
+  assert.equal(typography.family, "Advent Pro", path);
+  assert(typography.loaded, "Advent Pro did not load at " + path);
+  assert.equal(typography.weight, "410", path);
+  assert.equal(typography.size, "18px", path);
+  assert.equal(typography.line, "27.36px", path);
   if (typography.title) {
     assert.equal(typography.title, "355", path);
     assert.equal(typography.headingFamily, "Oswald", path);
   }
   assert(
-    typography.paperTitles.every((font) => font === "Roboto"),
+    typography.paperTitles.every((font) => font === "Advent Pro"),
     path
   );
   console.log("Loaded", path);
@@ -301,6 +302,7 @@ try {
     assert(!(await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content")).includes(metricsHost));
     const intro = page.locator("#markdown-content > p").first();
     assert.match(await intro.innerText(), /Jena, Germany/);
+    assert.match(await intro.evaluate((p) => getComputedStyle(p).fontFamily), /^"?Advent Pro"?,/);
     assert.equal(await page.locator("#markdown-content table").count(), 0);
     assert.equal(await page.locator(".post-title").evaluate((h) => getComputedStyle(h).fontSize), "40px");
     if (width === 390) {

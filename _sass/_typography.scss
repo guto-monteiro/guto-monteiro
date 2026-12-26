@@ -1,4 +1,4 @@
-// The original al-folio typography and spacing, independent of the old UI libraries.
+// Keep Roboto available for scientific symbols missing from Advent Pro.
 @font-face {
   font-family: "Roboto";
   src: url("../fonts/roboto-v3.015.woff2") format("woff2");
@@ -8,18 +8,19 @@
 }
 
 :root {
-  --bs-body-font-family: "Roboto", sans-serif;
-  --bs-body-font-weight: 300;
-  --bs-body-font-size: 1rem;
-  --bs-body-line-height: 1.5;
+  --bs-body-font-family: "Advent Pro", "Roboto", sans-serif;
+  --bs-body-font-weight: 410;
+  --bs-body-font-size: 1.125rem;
+  --bs-body-line-height: 1.52;
   --bs-border-radius: 0.25rem;
   --bs-border-radius-sm: 0.125rem;
 }
 body,
 .navbar {
-  font-family: "Roboto", sans-serif;
-  font-weight: 300;
-  line-height: 1.5;
+  font-family: var(--bs-body-font-family);
+  font-weight: var(--bs-body-font-weight);
+  font-size: var(--bs-body-font-size);
+  line-height: var(--bs-body-line-height);
 }
 h1,
 h2,
