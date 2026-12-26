@@ -62,5 +62,5 @@
 }
 /* The widget has a light legend in both themes. Use its own text colour. */
 .citation-metrics .__dimensions_Badge_Legend span {
-  color: inherit;
+  color: #222;
 }
