@@ -111,6 +111,7 @@
 
 
 <!-- Local styles and icons -->
+<link rel="preload" href="/assets/fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/roboto-v3.015.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/bootstrap.min.css?v=9caac977a0af0c22">
 <link rel="stylesheet" href="/assets/css/academicons.min.css?v=8f2c7568c2d73a0f">
@@ -121,12 +122,14 @@
 
   <link rel="icon" type="image/svg+xml" href="/assets/img/monteiro.svg?v=08d1a20aa610b14a">
 
-<link rel="stylesheet" href="/assets/css/main.css?v=a4ae2c80a0249da6">
+<link rel="stylesheet" href="/assets/css/main.css?v=9e27efe701770a60">
 
 <link rel="stylesheet" href="/assets/css/research.css?v=08596292fb265ca2">
 
   <link rel="stylesheet" href="/assets/css/citations.css?v=7c5a4fe75ad5a380">
 
+
+<link rel="stylesheet" href="/assets/css/portfolio.css?v=7ecdd1c164ddfc7a">
 <link rel="canonical" href="https://guto-monteiro.com/publications/flooding-rice-soils/">
 
 <!-- Dark Mode -->
@@ -176,6 +179,8 @@
             <a class="nav-link" href="/">about</a>
           </li>
           
+          
+            
           
             
           
@@ -330,7 +335,7 @@
     
     
     
-    <a class="citation-badge scholar scholar-link" href="https://scholar.google.com/scholar?hl=en&amp;q=Bacterial+Resilience+and+Community+Shifts+Under+11+Draining-Flooding+Cycles+in+Rice+Soils" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar, Search by title · Count unavailable">
+    <a class="citation-badge scholar scholar-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=bzC-S7MAAAAJ&amp;citation_for_view=bzC-S7MAAAAJ:qxL8FJ1GzNcC" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar, 19 citations as of 26 Dec 2026">
       <span class="source">
         <svg viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M1.3 8.3 12 2.35l10.7 5.96L12 14.35z" fill="currentColor"></path>
@@ -340,15 +345,15 @@
         </svg>
         <span>Scholar</span>
       </span>
-      <span class="value"><svg viewbox="0 0 16 16" aria-hidden="true">
-  <path d="M3 13 13 3M4.6 3H13v8.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
-</svg>
-</span>
-      <span class="badge-hint" aria-hidden="true"><b>Google Scholar</b>Search by title · Count unavailable</span>
+      <span class="value">19</span>
+      <span class="badge-hint" aria-hidden="true"><b>Google Scholar</b>19 citations as of <time datetime="2026-12-26">26 Dec 2026</time></span>
     </a>
   
   
-    <a class="citation-badge dimensions dimensions-link" data-doi="10.1007/s00248-024-02468-y" href="https://badge.dimensions.ai/details/doi/10.1007/s00248-024-02468-y" target="_blank" rel="noopener noreferrer" aria-label="Dimensions, open citation details">
+    
+    
+    
+    <a class="citation-badge dimensions dimensions-link" data-doi="10.1007/s00248-024-02468-y" href="https://badge.dimensions.ai/details/doi/10.1007/s00248-024-02468-y" target="_blank" rel="noopener noreferrer" aria-label="Dimensions, 21 citations as of 26 Dec 2026">
       <span class="source">
         <svg viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="m12 1 9.5 5.45L12 12 2.5 6.45Z" fill="#2c8051"></path>
@@ -360,11 +365,8 @@
         </svg>
         <span>Dimensions</span>
       </span>
-      <span class="value"><svg viewbox="0 0 16 16" aria-hidden="true">
-  <path d="M3 13 13 3M4.6 3H13v8.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
-</svg>
-</span>
-      <span class="badge-hint" aria-hidden="true"><b>Dimensions</b><span>Open citation details</span></span>
+      <span class="value">21</span>
+      <span class="badge-hint" aria-hidden="true"><b>Dimensions</b><span>21 citations as of 26 Dec 2026</span></span>
     </a>
   
 </div>
@@ -416,15 +418,13 @@
   </details>
   
   
+  
     <aside class="nextread">
       <h2>Related research</h2>
       
         
         <a href="/projects/floodplains/">Amazonian floodplains</a>
       
-      
-        
-        <a href="/blog/microbes-and-molecules/">Which microbes are using this carbon?</a>
       
       
     </aside>
@@ -435,10 +435,15 @@
     </div>
 
     <!-- Footer -->
-    <footer class="fixed-bottom" role="contentinfo">
+    <footer class="site-footer" role="contentinfo">
   <div class="container">
     <span>© 2026 Gabriel G. Monteiro</span>
-    <a href="/feed.xml">RSS</a>
+    <div>
+      <a href="mailto:gtavares@bgc-jena.mpg.de">Email</a>
+      <a href="https://orcid.org/0000-0003-0572-1731" rel="external nofollow noopener" target="_blank">ORCID</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="#main-content">Back to top ↑</a>
+    </div>
   </div>
 </footer>
 
@@ -455,17 +460,19 @@
     <p id="search-status" role="status" class="visually-hidden"></p>
     <ul class="list-unstyled" id="search-results"></ul>
   </dialog>
-  <script defer src="/assets/js/search-data.js?v=1798289036"></script>
+  <script defer src="/assets/js/search-data.js?v=1798299091"></script>
 
 
   <a id="back-to-top" href="#main-content" aria-label="Back to top" hidden>↑</a>
 
 <script defer src="/assets/js/common.js?v=2c80e6725169520f"></script>
 
-  <script defer src="/assets/js/bibsearch.js?v=1af64a2caf20545b"></script>
+  <script defer src="/assets/js/bibsearch.js?v=fdf4d183e4e17480"></script>
   
     <script defer src="/assets/js/dimensions.js?v=b9da2f425acd5d78"></script>
   
+
+
 
 
   </body>

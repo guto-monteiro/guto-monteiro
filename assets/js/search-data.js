@@ -59,6 +59,8 @@ window.siteSearchItems = [
     
   
     
+  
+    
       
       
       
@@ -114,17 +116,13 @@ window.siteSearchItems = [
   
   
   
-    { title: "Back in Jena for my PhD", url: "/blog/starting-my-phd/", section: "Field notes", keywords: "atto agroforestry" },
+    { title: "Back in Jena for my PhD", url: "/blog/starting-my-phd/", section: "Academic life", keywords: "atto agroforestry" },
   
     { title: "When did the rain reach the soil at ATTO?", url: "/blog/fieldwork-at-atto/", section: "Field notes", keywords: "atto" },
   
     { title: "Looking at AmazonFACE from belowground", url: "/blog/amazonface-belowground/", section: "Field notes", keywords: "amazonface" },
   
-    { title: "What’s dissolved in a drop of forest water?", url: "/blog/dissolved-organic-matter/", section: "Field notes", keywords: "atto agroforestry amazonface" },
-  
-    { title: "How do Amazonian soils make phosphorus available?", url: "/blog/phosphorus-in-amazonian-soils/", section: "Field notes", keywords: "agroforestry" },
-  
-    { title: "Which microbes are using this carbon?", url: "/blog/microbes-and-molecules/", section: "Field notes", keywords: "floodplains atto" },
+    { title: "What can PGPg_finder tell us about soil microbes?", url: "/blog/pgpg-finder/", section: "Research notes", keywords: "maize" },
   
   
   

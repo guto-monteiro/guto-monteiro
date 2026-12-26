@@ -85,6 +85,7 @@
 
 
 <!-- Local styles and icons -->
+<link rel="preload" href="/assets/fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/roboto-v3.015.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/bootstrap.min.css?v=9caac977a0af0c22">
 <link rel="stylesheet" href="/assets/css/academicons.min.css?v=8f2c7568c2d73a0f">
@@ -95,12 +96,14 @@
 
   <link rel="icon" type="image/svg+xml" href="/assets/img/monteiro.svg?v=08d1a20aa610b14a">
 
-<link rel="stylesheet" href="/assets/css/main.css?v=a4ae2c80a0249da6">
+<link rel="stylesheet" href="/assets/css/main.css?v=9e27efe701770a60">
 
 <link rel="stylesheet" href="/assets/css/research.css?v=08596292fb265ca2">
 
   <link rel="stylesheet" href="/assets/css/citations.css?v=7c5a4fe75ad5a380">
 
+
+<link rel="stylesheet" href="/assets/css/portfolio.css?v=7ecdd1c164ddfc7a">
 <link rel="canonical" href="https://guto-monteiro.com/">
 
 <!-- Dark Mode -->
@@ -150,6 +153,8 @@
             <a class="nav-link" href="/" aria-current="page">about</a>
           </li>
           
+          
+            
           
             
           
@@ -268,20 +273,21 @@
     <!-- Content -->
     <div class="container" role="main" id="main-content" tabindex="-1">
       
-        <section class="idblock">
-  <img class="portrait" src="/assets/img/prof_pic-800.webp" alt="Gabriel G. Monteiro above the forest canopy in the Amazon" width="225" height="225">
-  <div>
-    <h1>Gabriel G. Monteiro</h1>
-    <div class="identity">Biogeochemistry and complex environmental integration</div>
-    <p>I’m a doctoral researcher in Gerd Gleixner’s group at the <a href="https://www.bgc-jena.mpg.de/person/137723/4777761" rel="external nofollow noopener" target="_blank">Max Planck Institute for Biogeochemistry</a> in Jena, Germany.</p>
+        <div class="research-home">
+  <section class="idblock">
+    <div class="nameplate">
+      <h1>Gabriel G. Monteiro</h1>
+      <div class="identity">Biogeochemistry and complex environmental integration</div>
+    </div>
+    <img class="portrait" src="/assets/img/prof_pic-800.webp" alt="Gabriel G. Monteiro above the forest canopy in the Amazon" fetchpriority="high">
+    <div class="bio">
+      <p>I’m a doctoral researcher in Gerd Gleixner’s group at the <a href="https://www.bgc-jena.mpg.de/person/137723/4777761" rel="external nofollow noopener" target="_blank">Max Planck Institute for Biogeochemistry</a> in Jena, Germany.</p>
 
 <p>When rain falls on an Amazonian forest, which carbon compounds travel through the soil with the water? Which ones do microbes use?</p>
 
-<p>I bring together field measurements, molecular chemistry, stable isotopes and microbial ecology to trace these processes across soil depths, seasons and land uses.</p>
+<p>I combine field measurements, molecular chemistry, stable isotopes and microbial ecology to follow carbon through soils across seasons, depths and land uses.</p>
 
-  </div>
-</section>
-<div class="profiles">
+      <div class="profiles">
   <a href="mailto:gtavares@bgc-jena.mpg.de">Email</a>
   <a href="https://orcid.org/0000-0003-0572-1731" rel="external nofollow noopener" target="_blank">ORCID</a>
   <a href="https://scholar.google.com/citations?user=bzC-S7MAAAAJ" rel="external nofollow noopener" target="_blank">Google Scholar</a>
@@ -290,19 +296,92 @@
   <a href="https://bsky.app/profile/guto-monteiro.bsky.social" rel="external nofollow noopener" target="_blank">Bluesky</a>
 </div>
 
-
-<section class="spotlight" aria-labelledby="spotlight-title">
-  <div class="spot-copy">
-    <h2 id="spotlight-title">
-<span>Spotlight</span> <a href="/publications/pgpg-finder/">PGPg_finder</a>
-</h2>
-    <p>Which microbial genes could help plants acquire nutrients or cope with stress? We developed PGPg_finder to identify these genes in bacterial genomes and metagenomes, then compared their distribution in Amazonian forest and pasture soils.</p>
-    <div class="spot-links">
-      <a href="/publications/pgpg-finder/">Read the paper</a>
-      <a href="https://github.com/tpellegrinetti/PGPg_finder" rel="external nofollow noopener" target="_blank">Source code</a>
-      <a href="https://github.com/tpellegrinetti/PGPg_finder/blob/main/Tutorial.md" rel="external nofollow noopener" target="_blank">Tutorial</a>
     </div>
-    
+  </section>
+
+  <section class="home-band">
+    <div class="sectionline"><h2>research themes</h2></div>
+    <div class="theme-grid">
+      <article>
+        <span class="theme-number">01</span>
+        <h3>Molecular biogeochemistry</h3>
+        <p>Which organic molecules travel through the soil, and which stay behind?</p>
+        <div class="theme-links">
+          <a href="/projects/atto/">ATTO</a>
+          <a href="/blog/fieldwork-at-atto/">Field note</a>
+          <a href="/publications/amazonian-agroforestry/">Thesis</a>
+        </div>
+      </article>
+      <article>
+        <span class="theme-number">02</span>
+        <h3>Microbial ecology</h3>
+        <p>How do microbial communities respond to flooding and influence methane cycling?</p>
+        <div class="theme-links">
+          <a href="/projects/floodplains/">Amazonian floodplains</a>
+          <a href="/publications/methane-oxidation-floodplains/">Paper</a>
+        </div>
+      </article>
+      <article>
+        <span class="theme-number">03</span>
+        <h3>Environmental integration</h3>
+        <p>How do water, nutrients and microbial activity change together across a landscape?</p>
+        <div class="theme-links">
+          <a href="/projects/amazonface/">AmazonFACE</a>
+          <a href="/blog/amazonface-belowground/">Field note</a>
+          <a href="/publications/phosphorus-amazonian-soils/">Paper</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="home-band">
+    <div class="sectionline">
+<h2>current research</h2>
+<a href="/projects/">All projects →</a>
+</div>
+    <div class="featured">
+      
+      
+        
+        
+        <article>
+          <a href="/projects/atto/">
+            <img src="/assets/projects/atto.jpg" alt="A red and white instrument tower rising above the Amazon rainforest." decoding="async">
+            <h3>ATTO<span aria-hidden="true">→</span>
+</h3>
+          </a>
+          <p>How do wet and dry seasons change the molecules and microbes in Amazonian soils?</p>
+          <small class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Amazon_Tall_Tower_Observatory.jpg" rel="external nofollow noopener" target="_blank">Jorge Saturno</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="external nofollow noopener" target="_blank">CC BY-SA 4.0</a></small>
+        </article>
+      
+        
+        
+        <article>
+          <a href="/projects/amazonface/">
+            <img src="/assets/projects/amazonface-rosa.webp" alt="Two tower cranes and the AmazonFACE rings rise through the morning haze above the rainforest canopy." decoding="async">
+            <h3>AmazonFACE<span aria-hidden="true">→</span>
+</h3>
+          </a>
+          <p>What can soil water tell us about the forest’s response to rising atmospheric CO₂?</p>
+          <small class="photo-credit"><a href="https://amazonface.unicamp.br/fotos/" rel="external nofollow noopener" target="_blank">João M. Rosa/AmazonFACE</a></small>
+        </article>
+      
+    </div>
+  </section>
+
+  
+  <section class="spotlight" aria-labelledby="spotlight-title">
+    <div class="spot-copy">
+      <span class="section-label">Software spotlight</span>
+      <h2 id="spotlight-title"><a href="/publications/pgpg-finder/">PGPg_finder</a></h2>
+      <p>Which microbial genes could help plants acquire nutrients or cope with stress? We developed PGPg_finder to find these genes in bacterial genomes and metagenomes. We then compared their abundance in Amazonian forest and pasture soils.</p>
+      <div class="spot-links">
+        <a href="/blog/pgpg-finder/">Research note →</a>
+        <a href="/publications/pgpg-finder/">Paper</a>
+        <a href="https://github.com/tpellegrinetti/PGPg_finder" rel="external nofollow noopener" target="_blank">Source code</a>
+        <a href="https://github.com/tpellegrinetti/PGPg_finder/blob/main/Tutorial.md" rel="external nofollow noopener" target="_blank">Tutorial</a>
+      </div>
+      
 <div class="citation-metrics" role="group" aria-label="Citation metrics for PGPg_finder: A comprehensive and user-friendly pipeline for identifying plant growth-promoting genes in genomic and metagenomic data">
   
     
@@ -310,7 +389,7 @@
     
     
     
-    <a class="citation-badge scholar scholar-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=bzC-S7MAAAAJ&amp;citation_for_view=bzC-S7MAAAAJ:hFOr9nPyWt4C" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar, 42 citations as of 26 Jun 2026">
+    <a class="citation-badge scholar scholar-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=bzC-S7MAAAAJ&amp;citation_for_view=bzC-S7MAAAAJ:hFOr9nPyWt4C" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar, 69 citations as of 26 Dec 2026">
       <span class="source">
         <svg viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M1.3 8.3 12 2.35l10.7 5.96L12 14.35z" fill="currentColor"></path>
@@ -320,12 +399,15 @@
         </svg>
         <span>Scholar</span>
       </span>
-      <span class="value">42</span>
-      <span class="badge-hint" aria-hidden="true"><b>Google Scholar</b>42 citations as of <time datetime="2026-06-26">26 Jun 2026</time></span>
+      <span class="value">69</span>
+      <span class="badge-hint" aria-hidden="true"><b>Google Scholar</b>69 citations as of <time datetime="2026-12-26">26 Dec 2026</time></span>
     </a>
   
   
-    <a class="citation-badge dimensions dimensions-link" data-doi="10.1016/j.rhisph.2024.100905" href="https://badge.dimensions.ai/details/doi/10.1016/j.rhisph.2024.100905" target="_blank" rel="noopener noreferrer" aria-label="Dimensions, open citation details">
+    
+    
+    
+    <a class="citation-badge dimensions dimensions-link" data-doi="10.1016/j.rhisph.2024.100905" href="https://badge.dimensions.ai/details/doi/10.1016/j.rhisph.2024.100905" target="_blank" rel="noopener noreferrer" aria-label="Dimensions, 74 citations as of 26 Dec 2026">
       <span class="source">
         <svg viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="m12 1 9.5 5.45L12 12 2.5 6.45Z" fill="#2c8051"></path>
@@ -337,145 +419,47 @@
         </svg>
         <span>Dimensions</span>
       </span>
-      <span class="value"><svg viewbox="0 0 16 16" aria-hidden="true">
-  <path d="M3 13 13 3M4.6 3H13v8.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
-</svg>
-</span>
-      <span class="badge-hint" aria-hidden="true"><b>Dimensions</b><span>Open citation details</span></span>
+      <span class="value">74</span>
+      <span class="badge-hint" aria-hidden="true"><b>Dimensions</b><span>74 citations as of 26 Dec 2026</span></span>
     </a>
   
 </div>
 
-  </div>
-  
-    <a class="spot-art" href="/publications/pgpg-finder/#paper-figure" aria-label="View the PGPg_finder workflow in Figure 1">
-      
+    </div>
+    
+      <figure>
+        <a class="spot-art" href="/publications/pgpg-finder/#paper-figure" aria-label="View the PGPg_finder workflow in Figure 1">
+          
 
 
 <img src="/assets/img/publication_preview/pellegrinetti-et-al-2024-480.webp" width="2568" height="1504" loading="lazy" decoding="async" alt="">
 
-    </a>
-  
-</section>
-<section class="home-band">
-  <div class="sectionline">
-<h2>current research</h2>
-<a href="/projects/">All projects →</a>
-</div>
-  <div class="featured">
-    
-    
-      
-      <article>
-        <a href="/projects/atto/">
-          <img src="/assets/projects/atto.jpg" alt="A red and white instrument tower rising above the Amazon rainforest." decoding="async">
-          <h3>ATTO</h3>
         </a>
-        <p>How do wet and dry seasons change the molecules and microbes in Amazonian soils?</p>
-        <small class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Amazon_Tall_Tower_Observatory.jpg" rel="external nofollow noopener" target="_blank">Jorge Saturno</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="external nofollow noopener" target="_blank">CC BY-SA 4.0</a></small>
-      </article>
+        <figcaption>Figure 1 · Pellegrinetti et al. (2024)</figcaption>
+      </figure>
     
-      
-      <article>
-        <a href="/projects/amazonface/">
-          <img src="/assets/projects/amazonface-rosa.webp" alt="Two tower cranes and the AmazonFACE rings rise through the morning haze above the rainforest canopy." decoding="async">
-          <h3>AmazonFACE</h3>
-        </a>
-        <p>What can soil water tell us about the forest’s response to rising atmospheric CO₂?</p>
-        <small class="photo-credit"><a href="https://amazonface.unicamp.br/fotos/" rel="external nofollow noopener" target="_blank">João M. Rosa/AmazonFACE</a></small>
-      </article>
-    
-  </div>
-</section>
-<section class="home-band rule">
-  <div class="sectionline">
-<h2>news</h2>
-<a href="/news/">All news →</a>
-</div>
-  <ul class="timed">
-    <li>
-<span class="dateline">24 Feb 2026</span><div>Our study of <a href="/publications/phosphorus-amazonian-soils/">phosphorus cycling in Amazonian soils</a> appeared in <em>ISME Communications</em>.</div>
-</li>
-    <li>
-<span class="dateline">Sep 2025</span><div>I joined the Max Planck Institute for Biogeochemistry as a doctoral researcher working on <a href="/projects/atto/">ATTO</a>.</div>
-</li>
-    <li>
-<span class="dateline">31 Jul 2025</span><div>I defended my <a href="/publications/amazonian-agroforestry/">master’s thesis on Amazonian agroforestry</a> at the University of São Paulo.</div>
-</li>
-  </ul>
-</section>
-<section class="home-band rule">
-  <div class="sectionline">
-<h2>field notes</h2>
-<a href="/blog/">All posts →</a>
-</div>
-  <ul class="timed">
-    
-    
-      <li>
-<span class="dateline">ATTO</span><a href="/blog/starting-my-phd/">Back in Jena for my PhD</a>
-</li>
-    
-      <li>
-<span class="dateline">ATTO</span><a href="/blog/fieldwork-at-atto/">When did the rain reach the soil at ATTO?</a>
-</li>
-    
-      <li>
-<span class="dateline">AmazonFACE</span><a href="/blog/amazonface-belowground/">Looking at AmazonFACE from belowground</a>
-</li>
-    
-  </ul>
-</section>
-<section class="home-band rule">
-  <div class="sectionline">
+  </section>
+  <section class="home-band">
+    <div class="sectionline">
 <h2>selected publications</h2>
 <a href="/publications/">All publications →</a>
 </div>
-  
-  <article class="pubrow" data-kind="article" data-year="2026" data-find="Phosphorus cycling 10.1093/ismeco/ycag027">
-  
-    <a class="aart" href="/publications/phosphorus-amazonian-soils/#paper-figure" tabindex="-1" aria-hidden="true">
-      
+    
+    
+      <article class="pubrow selection">
+        
+          <a class="aart" href="/publications/phosphorus-amazonian-soils/#paper-figure" tabindex="-1" aria-hidden="true">
+            
 
 
 <img src="/assets/img/publication_preview/martins-et-al-2026-480.webp" width="1110" height="589" loading="lazy" decoding="async" alt="">
 
-    </a>
-  
-  <div>
-    <h3><a class="article-link" href="/publications/phosphorus-amazonian-soils/">Land-use intensification reshapes microbial phosphorus cycling, organic matter composition, and phosphorus fractions in Amazonian soils</a></h3>
-    <div class="auth">
-  
-  
-  
-    
-    
-    Guilherme Lucio Martins, <span class="me">Gabriel Gustavo Tavares Nunes Monteiro</span> et al.
-    <details class="more-authors">
-      <summary>All 10 authors</summary>
-      <span class="allnames">Guilherme Lucio Martins, <span class="me">Gabriel Gustavo Tavares Nunes Monteiro</span>, Markus Lange, Anderson Santos de Freitas, Luana do Nascimento Silva Barbosa, Johannes van Leeuwen, Jorge Emídio de Carvalho Soares, Rogério Eiji Hanada, Gerd Gleixner, Siu Mui Tsai</span>
-    </details>
-  
-</div>
-
-    <div class="citeline">
-  <em>ISME Communications</em> 6 (1) · ycag027 · 2026
-</div>
-
-    <div class="act">
-  
-    <button type="button" aria-expanded="false" aria-controls="abstract-phosphorus-amazonian-soils" class="reveal">Abstract</button>
-    <button type="button" aria-expanded="false" aria-controls="bib-phosphorus-amazonian-soils" class="reveal">BibTeX</button>
-  
-  <a href="https://doi.org/10.1093/ismeco/ycag027" rel="external nofollow noopener" target="_blank">DOI</a>
-  <a href="/assets/pdf/martins_et_al_2026.pdf">PDF</a>
-  <a href="https://doi.org/10.5281/zenodo.15147497" rel="external nofollow noopener" target="_blank">Code</a>
-  
-    <a href="/projects/agroforestry/">Related project</a>
-  
-</div>
-
-    
+          </a>
+        
+        <div>
+          <h3><a class="article-link" href="/publications/phosphorus-amazonian-soils/">Land-use intensification reshapes microbial phosphorus cycling, organic matter composition, and phosphorus fractions in Amazonian soils</a></h3>
+          <div class="micro">ISME Communications · 6 (1) · ycag027 · 2026</div>
+          
 <div class="citation-metrics" role="group" aria-label="Citation metrics for Land-use intensification reshapes microbial phosphorus cycling, organic matter composition, and phosphorus fractions in Amazonian soils">
   
     
@@ -483,7 +467,7 @@
     
     
     
-    <a class="citation-badge scholar scholar-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=bzC-S7MAAAAJ&amp;citation_for_view=bzC-S7MAAAAJ:-f6ydRqryjwC" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar, 1 citation as of 26 Jun 2026">
+    <a class="citation-badge scholar scholar-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=bzC-S7MAAAAJ&amp;citation_for_view=bzC-S7MAAAAJ:-f6ydRqryjwC" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar, 5 citations as of 26 Dec 2026">
       <span class="source">
         <svg viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M1.3 8.3 12 2.35l10.7 5.96L12 14.35z" fill="currentColor"></path>
@@ -493,12 +477,15 @@
         </svg>
         <span>Scholar</span>
       </span>
-      <span class="value">1</span>
-      <span class="badge-hint" aria-hidden="true"><b>Google Scholar</b>1 citation as of <time datetime="2026-06-26">26 Jun 2026</time></span>
+      <span class="value">5</span>
+      <span class="badge-hint" aria-hidden="true"><b>Google Scholar</b>5 citations as of <time datetime="2026-12-26">26 Dec 2026</time></span>
     </a>
   
   
-    <a class="citation-badge dimensions dimensions-link" data-doi="10.1093/ismeco/ycag027" href="https://badge.dimensions.ai/details/doi/10.1093/ismeco/ycag027" target="_blank" rel="noopener noreferrer" aria-label="Dimensions, open citation details">
+    
+    
+    
+    <a class="citation-badge dimensions dimensions-link" data-doi="10.1093/ismeco/ycag027" href="https://badge.dimensions.ai/details/doi/10.1093/ismeco/ycag027" target="_blank" rel="noopener noreferrer" aria-label="Dimensions, 6 citations as of 26 Dec 2026">
       <span class="source">
         <svg viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="m12 1 9.5 5.45L12 12 2.5 6.45Z" fill="#2c8051"></path>
@@ -510,76 +497,29 @@
         </svg>
         <span>Dimensions</span>
       </span>
-      <span class="value"><svg viewbox="0 0 16 16" aria-hidden="true">
-  <path d="M3 13 13 3M4.6 3H13v8.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
-</svg>
-</span>
-      <span class="badge-hint" aria-hidden="true"><b>Dimensions</b><span>Open citation details</span></span>
+      <span class="value">6</span>
+      <span class="badge-hint" aria-hidden="true"><b>Dimensions</b><span>6 citations as of 26 Dec 2026</span></span>
     </a>
   
 </div>
 
-    <div hidden class="refpanel" id="abstract-phosphorus-amazonian-soils">
-      <h4>Abstract · original summary</h4>
-      <p>We compared phosphorus pools, organic compounds and microbial communities in primary forest, agroforest and a fertilized citrus plantation in the Amazon. Agroforest soils retained many forest characteristics, while citrus soils contained more phosphorus across all fractions and less organic matter at depth.</p>
-    </div>
-    <div hidden class="refpanel" id="bib-phosphorus-amazonian-soils">
-<pre>@article{10.1093/ismeco/ycag027,
-  title = {{Land-use intensification reshapes microbial phosphorus cycling, organic matter composition, and phosphorus fractions in Amazonian soils}},
-  author = {Guilherme Lucio Martins and Gabriel Gustavo Tavares Nunes Monteiro and Markus Lange and Anderson Santos de Freitas and Luana do Nascimento Silva Barbosa and Johannes van Leeuwen and Jorge Emídio de Carvalho Soares and Rogério Eiji Hanada and Gerd Gleixner and Siu Mui Tsai},
-  year = {2026},
-  journal = {ISME Communications},
-  volume = {6},
-  number = {1},
-  pages = {ycag027},
-  doi = {10.1093/ismeco/ycag027},
-  url = {https://doi.org/10.1093/ismeco/ycag027}
-}</pre>
-<div class="act">
-  <a href="/assets/bib/phosphorus-amazonian-soils.bib" download>Download .bib</a>
-  <button type="button" class="clip">Copy BibTeX</button>
-</div>
-</div>
-  </div>
-</article>
-<article class="pubrow" data-kind="mastersthesis" data-year="2025" data-find="Soil recovery 10.11606/D.64.2025.tde-09122025-102309">
-  
-    <a class="aart" href="/publications/amazonian-agroforestry/#paper-figure" tabindex="-1" aria-hidden="true">
-      
+        </div>
+      </article>
+    
+      <article class="pubrow selection">
+        
+          <a class="aart" href="/publications/amazonian-agroforestry/#paper-figure" tabindex="-1" aria-hidden="true">
+            
 
 
 <img src="/assets/img/publication_preview/monteiro-2025-480.webp" width="4936" height="4963" loading="lazy" decoding="async" alt="">
 
-    </a>
-  
-  <div>
-    <h3><a class="article-link" href="/publications/amazonian-agroforestry/">Agroforestry systems as an alternative for the restoration of the biological potential of Amazonian soils</a></h3>
-    <div class="auth">
-  
-  
-  
-    <span class="me">Gabriel Gustavo Tavares Nunes Monteiro</span>
-  
-</div>
-
-    <div class="citeline">
-  <em>Universidade de São Paulo</em> · 2025
-</div>
-
-    <div class="act">
-  
-    <button type="button" aria-expanded="false" aria-controls="abstract-amazonian-agroforestry" class="reveal">Abstract</button>
-    <button type="button" aria-expanded="false" aria-controls="bib-amazonian-agroforestry" class="reveal">BibTeX</button>
-  
-  <a href="https://doi.org/10.11606/D.64.2025.tde-09122025-102309" rel="external nofollow noopener" target="_blank">DOI</a>
-  <a href="/assets/pdf/monteiro_2025.pdf">PDF</a>
-  
-  
-    <a href="/projects/agroforestry/">Related project</a>
-  
-</div>
-
-    
+          </a>
+        
+        <div>
+          <h3><a class="article-link" href="/publications/amazonian-agroforestry/">Agroforestry systems as an alternative for the restoration of the biological potential of Amazonian soils</a></h3>
+          <div class="micro">Universidade de São Paulo · 2025</div>
+          
 <div class="citation-metrics" role="group" aria-label="Citation metrics for Agroforestry systems as an alternative for the restoration of the biological potential of Amazonian soils">
   
     
@@ -605,7 +545,10 @@
     </a>
   
   
-    <a class="citation-badge dimensions dimensions-link" data-doi="10.11606/D.64.2025.tde-09122025-102309" href="https://badge.dimensions.ai/details/doi/10.11606/D.64.2025.tde-09122025-102309" target="_blank" rel="noopener noreferrer" aria-label="Dimensions, open citation details">
+    
+    
+    
+    <a class="citation-badge dimensions dimensions-link" data-doi="10.11606/D.64.2025.tde-09122025-102309" href="https://badge.dimensions.ai/details/doi/10.11606/D.64.2025.tde-09122025-102309" target="_blank" rel="noopener noreferrer" aria-label="Dimensions, 0 citations as of 26 Dec 2026">
       <span class="source">
         <svg viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="m12 1 9.5 5.45L12 12 2.5 6.45Z" fill="#2c8051"></path>
@@ -617,80 +560,29 @@
         </svg>
         <span>Dimensions</span>
       </span>
-      <span class="value"><svg viewbox="0 0 16 16" aria-hidden="true">
-  <path d="M3 13 13 3M4.6 3H13v8.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
-</svg>
-</span>
-      <span class="badge-hint" aria-hidden="true"><b>Dimensions</b><span>Open citation details</span></span>
+      <span class="value">0</span>
+      <span class="badge-hint" aria-hidden="true"><b>Dimensions</b><span>0 citations as of 26 Dec 2026</span></span>
     </a>
   
 </div>
 
-    <div hidden class="refpanel" id="abstract-amazonian-agroforestry">
-      <h4>Abstract · original summary</h4>
-      <p>In Tomé-Açu, I compared pasture, cacao agroforests of three ages and primary forest. The oldest agroforest held about 45% more carbon than pasture, although its carbon stock remained below that of primary forest. Soil health scores most closely resembled forest values in the upper ten centimetres.</p>
-    </div>
-    <div hidden class="refpanel" id="bib-amazonian-agroforestry">
-<pre>@mastersthesis{monteiro2025agroforestry,
-  title = {{Agroforestry systems as an alternative for the restoration of the biological potential of Amazonian soils}},
-  author = {Gabriel Gustavo Tavares Nunes Monteiro},
-  year = {2025},
-  school = {Universidade de São Paulo},
-  address = {Piracicaba, Brazil},
-  doi = {10.11606/D.64.2025.tde-09122025-102309},
-  url = {https://doi.org/10.11606/D.64.2025.tde-09122025-102309}
-}</pre>
-<div class="act">
-  <a href="/assets/bib/amazonian-agroforestry.bib" download>Download .bib</a>
-  <button type="button" class="clip">Copy BibTeX</button>
-</div>
-</div>
-  </div>
-</article>
-<article class="pubrow" data-kind="article" data-year="2022" data-find="Methane oxidation 10.3389/fmicb.2022.913453">
-  
-    <a class="aart" href="/publications/methane-oxidation-floodplains/#paper-figure" tabindex="-1" aria-hidden="true">
-      
+        </div>
+      </article>
+    
+      <article class="pubrow selection">
+        
+          <a class="aart" href="/publications/methane-oxidation-floodplains/#paper-figure" tabindex="-1" aria-hidden="true">
+            
 
 
 <img src="/assets/img/publication_preview/monteiro-et-al-2022-480.webp" width="3150" height="2340" loading="lazy" decoding="async" alt="">
 
-    </a>
-  
-  <div>
-    <h3><a class="article-link" href="/publications/methane-oxidation-floodplains/">Molecular evidence for stimulation of methane oxidation in Amazonian floodplains by ammonia-oxidizing communities</a></h3>
-    <div class="auth">
-  
-  
-  
-    
-    
-    <span class="me">Gabriel G. T. N. Monteiro</span> et al.
-    <details class="more-authors">
-      <summary>All 12 authors</summary>
-      <span class="allnames"><span class="me">Gabriel G. T. N. Monteiro</span>, Dayane J. Barros, Gabriele V. M. Gabriel, Andressa M. Venturini, Tomás G. R. Veloso, Gisele H. Vazquez, Luciana C. Oliveira, Vania Neu, Paul L. E. Bodelier, Cleber Fernando M. Mansano, Siu M. Tsai, Acacio A. Navarrete</span>
-    </details>
-  
-</div>
-
-    <div class="citeline">
-  <em>Frontiers in Microbiology</em> 13 · 913453 · 2022
-</div>
-
-    <div class="act">
-  
-    <button type="button" aria-expanded="false" aria-controls="abstract-methane-oxidation-floodplains" class="reveal">Abstract</button>
-    <button type="button" aria-expanded="false" aria-controls="bib-methane-oxidation-floodplains" class="reveal">BibTeX</button>
-  
-  <a href="https://doi.org/10.3389/fmicb.2022.913453" rel="external nofollow noopener" target="_blank">DOI</a>
-  <a href="/assets/pdf/monteiro_et_al_2022.pdf">PDF</a>
-  
-  
-    <a href="/projects/floodplains/">Related project</a>
-  
-</div>
-
-    
+          </a>
+        
+        <div>
+          <h3><a class="article-link" href="/publications/methane-oxidation-floodplains/">Molecular evidence for stimulation of methane oxidation in Amazonian floodplains by ammonia-oxidizing communities</a></h3>
+          <div class="micro">Frontiers in Microbiology · 13 · 913453 · 2022</div>
+          
 <div class="citation-metrics" role="group" aria-label="Citation metrics for Molecular evidence for stimulation of methane oxidation in Amazonian floodplains by ammonia-oxidizing communities">
   
     
@@ -698,7 +590,7 @@
     
     
     
-    <a class="citation-badge scholar scholar-link" href="https://scholar.google.com/scholar?hl=en&amp;q=Molecular+evidence+for+stimulation+of+methane+oxidation+in+Amazonian+floodplains+by+ammonia-oxidizing+communities" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar, Search by title · Count unavailable">
+    <a class="citation-badge scholar scholar-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=bzC-S7MAAAAJ&amp;citation_for_view=bzC-S7MAAAAJ:8k81kl-MbHgC" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar, 5 citations as of 26 Dec 2026">
       <span class="source">
         <svg viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M1.3 8.3 12 2.35l10.7 5.96L12 14.35z" fill="currentColor"></path>
@@ -708,15 +600,15 @@
         </svg>
         <span>Scholar</span>
       </span>
-      <span class="value"><svg viewbox="0 0 16 16" aria-hidden="true">
-  <path d="M3 13 13 3M4.6 3H13v8.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
-</svg>
-</span>
-      <span class="badge-hint" aria-hidden="true"><b>Google Scholar</b>Search by title · Count unavailable</span>
+      <span class="value">5</span>
+      <span class="badge-hint" aria-hidden="true"><b>Google Scholar</b>5 citations as of <time datetime="2026-12-26">26 Dec 2026</time></span>
     </a>
   
   
-    <a class="citation-badge dimensions dimensions-link" data-doi="10.3389/fmicb.2022.913453" href="https://badge.dimensions.ai/details/doi/10.3389/fmicb.2022.913453" target="_blank" rel="noopener noreferrer" aria-label="Dimensions, open citation details">
+    
+    
+    
+    <a class="citation-badge dimensions dimensions-link" data-doi="10.3389/fmicb.2022.913453" href="https://badge.dimensions.ai/details/doi/10.3389/fmicb.2022.913453" target="_blank" rel="noopener noreferrer" aria-label="Dimensions, 5 citations as of 26 Dec 2026">
       <span class="source">
         <svg viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="m12 1 9.5 5.45L12 12 2.5 6.45Z" fill="#2c8051"></path>
@@ -728,48 +620,83 @@
         </svg>
         <span>Dimensions</span>
       </span>
-      <span class="value"><svg viewbox="0 0 16 16" aria-hidden="true">
-  <path d="M3 13 13 3M4.6 3H13v8.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
-</svg>
-</span>
-      <span class="badge-hint" aria-hidden="true"><b>Dimensions</b><span>Open citation details</span></span>
+      <span class="value">5</span>
+      <span class="badge-hint" aria-hidden="true"><b>Dimensions</b><span>5 citations as of 26 Dec 2026</span></span>
     </a>
   
 </div>
 
-    <div hidden class="refpanel" id="abstract-methane-oxidation-floodplains">
-      <h4>Abstract · original summary</h4>
-      <p>In the Tocantins floodplain, we found more nitrogen-dependent methane oxidizers during flooding. Their abundance tracked that of ammonia oxidizers in the flooded season, suggesting a link between nitrogen transformations and methane consumption in oxygen-poor soils.</p>
-    </div>
-    <div hidden class="refpanel" id="bib-methane-oxidation-floodplains">
-<pre>@article{monteiro2022molecular,
-  title = {{Molecular evidence for stimulation of methane oxidation in Amazonian floodplains by ammonia-oxidizing communities}},
-  author = {Gabriel G. T. N. Monteiro and Dayane J. Barros and Gabriele V. M. Gabriel and Andressa M. Venturini and Tomás G. R. Veloso and Gisele H. Vazquez and Luciana C. Oliveira and Vania Neu and Paul L. E. Bodelier and Cleber Fernando M. Mansano and Siu M. Tsai and Acacio A. Navarrete},
-  year = {2022},
-  journal = {Frontiers in Microbiology},
-  volume = {13},
-  pages = {913453},
-  doi = {10.3389/fmicb.2022.913453},
-  url = {https://doi.org/10.3389/fmicb.2022.913453}
-}</pre>
-<div class="act">
-  <a href="/assets/bib/methane-oxidation-floodplains.bib" download>Download .bib</a>
-  <button type="button" class="clip">Copy BibTeX</button>
-</div>
-</div>
-  </div>
-</article>
+        </div>
+      </article>
+    
+  </section>
 
-</section>
+  <div class="home-band home-pair">
+    <section>
+      <div class="sectionline">
+<h2>notes</h2>
+<a href="/blog/">All posts →</a>
+</div>
+      <ul>
+        
+        
+          
+          <li>
+<span>Research notes</span><a href="/blog/pgpg-finder/">What can PGPg_finder tell us about soil microbes?</a>
+</li>
+        
+          
+          <li>
+<span>Field notes</span><a href="/blog/fieldwork-at-atto/">When did the rain reach the soil at ATTO?</a>
+</li>
+        
+          
+          <li>
+<span>Academic life</span><a href="/blog/starting-my-phd/">Back in Jena for my PhD</a>
+</li>
+        
+      </ul>
+    </section>
+    <section>
+      <div class="sectionline">
+<h2>news</h2>
+<a href="/news/">All news →</a>
+</div>
+      <ul>
+        <li>
+<span>24 Feb 2026</span><a href="/publications/phosphorus-amazonian-soils/">Our study of phosphorus cycling in Amazonian soils appeared in ISME Communications.</a>
+</li>
+        <li>
+<span>Sep 2025</span><a href="/projects/atto/">I joined the Max Planck Institute for Biogeochemistry in Jena for my PhD.</a>
+</li>
+        <li>
+<span>31 Jul 2025</span><a href="/publications/amazonian-agroforestry/">I defended my master’s thesis on Amazonian agroforestry at the University of São Paulo.</a>
+</li>
+      </ul>
+    </section>
+  </div>
+  <section class="home-band collaborate">
+    <div>
+      <h2>Interested in collaborating?</h2>
+      <p>I’d be glad to hear from researchers working on soil microbes, organic matter and environmental change, especially in tropical ecosystems.</p>
+    </div>
+    <a href="mailto:gtavares@bgc-jena.mpg.de?subject=Research%20collaboration">Get in touch   →</a>
+  </section>
+</div>
 
       
     </div>
 
     <!-- Footer -->
-    <footer class="fixed-bottom" role="contentinfo">
+    <footer class="site-footer" role="contentinfo">
   <div class="container">
     <span>© 2026 Gabriel G. Monteiro</span>
-    <a href="/feed.xml">RSS</a>
+    <div>
+      <a href="mailto:gtavares@bgc-jena.mpg.de">Email</a>
+      <a href="https://orcid.org/0000-0003-0572-1731" rel="external nofollow noopener" target="_blank">ORCID</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="#main-content">Back to top ↑</a>
+    </div>
   </div>
 </footer>
 
@@ -786,17 +713,19 @@
     <p id="search-status" role="status" class="visually-hidden"></p>
     <ul class="list-unstyled" id="search-results"></ul>
   </dialog>
-  <script defer src="/assets/js/search-data.js?v=1798289036"></script>
+  <script defer src="/assets/js/search-data.js?v=1798299091"></script>
 
 
   <a id="back-to-top" href="#main-content" aria-label="Back to top" hidden>↑</a>
 
 <script defer src="/assets/js/common.js?v=2c80e6725169520f"></script>
 
-  <script defer src="/assets/js/bibsearch.js?v=1af64a2caf20545b"></script>
+  <script defer src="/assets/js/bibsearch.js?v=fdf4d183e4e17480"></script>
   
     <script defer src="/assets/js/dimensions.js?v=b9da2f425acd5d78"></script>
   
+
+
 
 
   </body>
