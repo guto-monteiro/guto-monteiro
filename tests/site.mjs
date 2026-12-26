@@ -53,6 +53,7 @@ async function checkMetrics(expected) {
       details: group.querySelector(".dimensions-link").href,
       scholar: group.querySelector(".scholar-link").href,
       text: group.innerText,
+      date: group.querySelector(".scholar-link time")?.dateTime,
     }))
   );
   for (const link of links) {
@@ -100,6 +101,12 @@ try {
   assert.equal(await page.locator(".scholar-summary a").count(), 1);
   const snapshot = await (await page.request.get("/assets/json/google-scholar.json")).json();
   assert.equal(snapshot.profile, "bzC-S7MAAAAJ");
+  for (const [doi, archived] of Object.entries({ "10.1016/j.rhisph.2024.100905": 42, "10.1093/ismeco/ycag027": 1 })) {
+    const record = snapshot.records[doi];
+    assert(record.as_of >= "2026-06-26");
+    assert(Number.isInteger(record.count));
+    if (record.as_of === "2026-06-26") assert.equal(record.count, archived);
+  }
   for (const [doi, id] of Object.entries({
     "10.1093/ismeco/ycag027": "-f6ydRqryjwC",
     "10.11606/D.64.2025.tde-09122025-102309": "IWHjjKOFINEC",
@@ -114,8 +121,15 @@ try {
     if (citations != null) {
       assert(Number.isInteger(citations) && citations >= 0);
       assert(row.text.includes(citations + " citation"));
+      assert.equal(row.date, snapshot.records[row.doi].as_of);
+      assert.match(row.text, /as of \d+ \w+ \d{4}/i);
     } else assert.doesNotMatch(row.text, /\d+ citation/);
   }
+  // The citation date belongs to the metric, not the paper's publication year.
+  await page.locator("#bibsearch").fill("2026");
+  assert(await page.locator(".article-link[href='/publications/phosphorus-amazonian-soils/']").isVisible());
+  assert(await page.locator(".article-link[href='/publications/pgpg-finder/']").isHidden());
+  await page.locator("#reset").click();
   await page.locator("#kind").selectOption("mastersthesis");
   assert.equal(await articles.count(), 1);
   await page.locator("#reset").click();
@@ -143,6 +157,23 @@ try {
   assert.equal(await background(), "rgb(25, 29, 27)");
   assert.equal(await page.locator('meta[name="citation_doi"]').getAttribute("content"), "10.1016/j.rhisph.2024.100905");
   assert.equal(JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent())["@type"], "ScholarlyArticle");
+  // Model the provider's fixed light popover while external requests are blocked.
+  await page.locator(".__dimensions_badge_embed__").evaluate((slot) => {
+    const link = document.createElement("a");
+    link.href = slot.parentNode.querySelector(".dimensions-link").href;
+    link.style.color = "#222";
+    const legend = document.createElement("div");
+    legend.className = "__dimensions_Badge_Legend";
+    legend.style.backgroundColor = "#f4f4f4";
+    const label = document.createElement("span");
+    label.textContent = "Total citations";
+    legend.append(label);
+    link.append(legend);
+    slot.append(link);
+  });
+  assert(await page.locator(".dimensions-name").isVisible());
+  assert(await page.locator(".dimensions-link").isHidden());
+  assert.equal(await page.locator(".__dimensions_Badge_Legend span").evaluate((span) => getComputedStyle(span).color), "rgb(34, 34, 34)");
   const bib = await page.request.get("/assets/bib/pgpg-finder.bib");
   assert.match(await bib.text(), /@article\{pellegrinetti2024pgpg_finder/);
   await page.locator("#light-toggle").click();

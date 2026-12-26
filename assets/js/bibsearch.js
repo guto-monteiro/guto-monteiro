@@ -12,7 +12,12 @@
         .toLowerCase()
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "");
-    const list = all("#publication-list .pubrow").map((row) => [row, norm(row.textContent + " " + row.dataset.find)]);
+    const list = all("#publication-list .pubrow").map((row) => {
+      // Citation dates and asynchronous widget text are not publication metadata.
+      const content = row.cloneNode(true);
+      content.querySelector(".citation-metrics")?.remove();
+      return [row, norm(content.textContent + " " + row.dataset.find)];
+    });
     function apply() {
       let count = 0,
         terms = norm(q.value.trim()).split(/\s+/);
