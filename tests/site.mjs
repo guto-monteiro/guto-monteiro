@@ -292,6 +292,12 @@ try {
     ]) {
       await visit(path);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), "Overflow at " + width + " on " + path);
+      if (path === "/" || path === "/cv/") {
+        const profiles = page.locator(".profiles a");
+        assert.deepEqual(await profiles.allInnerTexts(), ["Email", "ORCID", "Google Scholar", "Lattes", "GitHub", "Bluesky"]);
+        assert.equal(await profiles.locator('i[aria-hidden="true"]:visible').count(), 6);
+        assert(await profiles.evaluateAll((links) => links.every((link) => link.scrollWidth <= link.clientWidth + 1)));
+      }
     }
     await page.locator("#print-cv").waitFor();
     assert.equal(await page.locator(".cvtitle a[download]").count(), 2);
@@ -316,6 +322,8 @@ try {
   assert(await page.locator("#print-cv").isHidden());
   assert(await page.locator("#navbar").isHidden());
   assert(await page.locator(".cv #publications").isVisible());
+  assert.equal(await page.locator(".profiles i:visible").count(), 0);
+  assert.equal(await page.locator(".profiles a:visible").count(), 6);
   const pdf = await page.pdf({ format: "A4" });
   assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
   await page.emulateMedia({ media: "screen" });

@@ -148,7 +148,6 @@
 }
 .research-home .profiles {
   margin-top: 22px;
-  gap: 6px 21px;
 }
 .research-home .home-band {
   margin-top: 43px;
@@ -469,10 +468,6 @@
     grid-row: 1;
     grid-column: 2;
     aspect-ratio: 0.92;
-  }
-  .research-home .profiles {
-    gap: 8px 15px;
-    font-size: 0.88rem;
   }
   .research-home h2 {
     font-size: 1.5rem;
