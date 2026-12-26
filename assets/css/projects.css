@@ -489,8 +489,8 @@ body:has(dialog[open]) {
 }
 
 /* The observatory and experiment occupy the first row. Keep the whole ring photograph in view. */
-.projects .project-cover img[src$="/amazonface.jpg"],
+.projects .project-cover img[src$="/amazonface-rosa.webp"],
 .projects .project-cover img[src$="/atto.jpg"],
-.detail .intro img[src$="/amazonface.jpg"] {
+.detail .intro img[src$="/amazonface-rosa.webp"] {
   aspect-ratio: 1000 / 585;
 }

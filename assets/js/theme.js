@@ -21,14 +21,18 @@
       document.getElementById("highlight_theme_light").media = dark ? "none" : "all";
     }
     const button = document.getElementById("light-toggle");
-    if (button) button.setAttribute("aria-label", "Change theme. Current setting is " + mode);
+    if (button) {
+      const description = "Switch to " + (dark ? "light" : "dark") + " mode";
+      button.setAttribute("aria-label", description);
+      button.title = description + ". Shift-click to use system theme";
+    }
   }
   apply();
   preference.addEventListener("change", apply);
   document.addEventListener("DOMContentLoaded", () => {
     apply();
-    document.getElementById("light-toggle")?.addEventListener("click", () => {
-      mode = modes[(modes.indexOf(mode) + 1) % modes.length];
+    document.getElementById("light-toggle")?.addEventListener("click", (event) => {
+      mode = event.shiftKey ? "system" : root.dataset.theme === "dark" ? "light" : "dark";
       apply();
       try {
         localStorage.setItem("theme", mode);
