@@ -3,7 +3,7 @@
   <nav id="navbar" class="navbar navbar-light navbar-expand-md {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" aria-label="Main">
     <div class="container">
       <a class="navbar-brand title font-weight-lighter" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} home"{% if page.url == '/' %} aria-current="page"{% endif %}>
-        <img src="{{ site.icon | prepend: '/assets/img/' | relative_url | bust_file_cache }}" width="29" height="29" alt="">
+        <img src="{{ site.header_icon | default: site.icon | prepend: '/assets/img/' | relative_url | bust_file_cache }}" width="29" height="29" alt="">
         {{ site.title | escape }}
       </a>
       <div class="collapse navbar-collapse" id="navbarNav">

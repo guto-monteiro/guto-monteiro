@@ -48,7 +48,7 @@ layout: default
           {% assign dateline = row.role | default: row.date %}
           {% assign organization = row.org | default: row.place %}
           {% assign detail = row.detail | default: row.description | strip_html %}
-          <article{% unless dateline %} class="nodate"{% endunless %}>
+          <article{% if row.anchor %} id="{{ row.anchor | escape }}"{% endif %}{% unless dateline %} class="nodate"{% endunless %}>
             {% if dateline %}<span class="dateline">{{ dateline | escape }}</span>{% endif %}
             <div>
               <h3>
@@ -57,9 +57,30 @@ layout: default
                 {% else %}
                   {{ row.title | escape }}
                 {% endif %}
+                {% if row.grant_number %}
+                  <a class="grant-number" href="{{ row.grant_url | relative_url | escape }}">{{ row.grant_number | escape }}</a>
+                {% endif %}
               </h3>
               {% if organization %}<p class="quiet">{{ organization | escape }}</p>{% endif %}
-              {% if detail != blank %}<p>{{ detail | escape }}</p>{% endif %}
+              {% if row.project %}
+                <p>
+                  <span class="cv-label">{{ row.project.label | escape }}</span>
+                  <a class="cv-project" href="{{ row.project.url | relative_url | escape }}">{{ row.project.title | escape }}</a>
+                </p>
+              {% endif %}
+              {% if row.detail_markdown %}
+                {{ row.detail_markdown | markdownify }}
+              {% elsif detail != blank %}
+                <p>{{ detail | escape }}</p>
+              {% endif %}
+              {% if row.advisors %}
+                <p class="advisors">
+                  {% for advisor in row.advisors %}
+                    <span><b>{{ advisor.role | escape }}</b> · {{ advisor.name | escape }}</span>
+                  {% endfor %}
+                  {% if row.defense %}<span>{{ row.defense | escape }}</span>{% endif %}
+                </p>
+              {% endif %}
             </div>
           </article>
         {% endfor %}
