@@ -1,0 +1,13 @@
+{% assign artwork = include.figure %}
+{% assign image_path = artwork.src %}
+{% if site.imagemagick.enabled and artwork.width > 480 %}
+  {% assign extension = artwork.src | split: '.' | last | prepend: '.' %}
+  {% assign stem = artwork.src | remove: extension %}
+  {% if include.thumbnail %}
+    {% assign image_path = stem | append: '-480.webp' %}
+  {% elsif artwork.width > 800 %}
+    {% assign image_path = stem | append: '-800.webp' %}
+  {% endif %}
+{% endif %}
+<img src="{{ image_path | relative_url }}" width="{{ artwork.width }}" height="{{ artwork.height }}"
+     loading="lazy" decoding="async" alt="{% unless include.thumbnail %}{{ artwork.alt | escape }}{% endunless %}">

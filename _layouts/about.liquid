@@ -22,7 +22,11 @@ layout: default
     </div>
     {% include citation-metrics.liquid paper=tool %}
   </div>
-  <img class="spot-art" src="{{ tool.art | relative_url }}" alt="PGPg_finder identifies plant growth-promoting genes in microbial DNA." width="204" height="108">
+  {% if tool.figure %}
+    <a class="spot-art" href="{{ tool.url | relative_url }}#paper-figure" aria-label="View the PGPg_finder workflow in Figure 1">
+      {% include paper-image.liquid figure=tool.figure thumbnail=true %}
+    </a>
+  {% endif %}
 </section>
 <section class="home-band">
   <div class="sectionline"><h2>current research</h2><a href="{{ '/projects/' | relative_url }}">All projects →</a></div>

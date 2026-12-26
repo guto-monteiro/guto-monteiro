@@ -17,7 +17,20 @@ layout: default
       <p>{{ page.description | escape }}</p>
       <p class="micro">Original summary. <a href="https://doi.org/{{ page.doi | escape }}">Read the published abstract</a>.</p>
     </div>
-    <img src="{{ page.art | relative_url }}" alt="{{ page.concept | escape }}">
+    {% if page.figure %}
+      <figure id="paper-figure">
+        <a href="{{ page.figure.src | relative_url }}" aria-label="Open full-size {{ page.figure.label | downcase | escape }}. {{ page.figure.alt | escape }}">
+          {% include paper-image.liquid figure=page.figure %}
+        </a>
+        <figcaption>
+          <a href="{{ page.figure.src | relative_url }}">{{ page.figure.label | escape }} ↗</a>
+          · <a href="https://doi.org/{{ page.doi | escape }}">{{ page.figure.credit | escape }}</a>
+          {% if page.figure.license %}
+            · <a href="{{ page.figure.license_url | escape }}" rel="license">{{ page.figure.license | escape }}</a>
+          {% endif %}
+        </figcaption>
+      </figure>
+    {% endif %}
   </div>
   <details>
     <summary>Cite this work</summary>

@@ -17,8 +17,8 @@ pagination:
     after: 3 # The number of links after the current page
 # Preserve the lead photos and illustrations for older posts without editing their original metadata.
 archive_covers:
-  blog-post-1: /assets/figures/methane-oxidation-floodplains.svg
-  blog-post-2: /assets/figures/pgpg-finder.svg
+  blog-post-1: /assets/img/publication_preview/monteiro-et-al-2022-480.webp
+  blog-post-2: /assets/img/publication_preview/pellegrinetti-et-al-2024-480.webp
   bolg-post-4: /assets/img/Image17-800.webp
   blog-post-6: /assets/img/Image10-800.webp
   blog-post-7: /assets/img/Image5-800.webp

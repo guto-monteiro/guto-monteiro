@@ -5,9 +5,7 @@
   {% endif %}
   <a href="https://doi.org/{{ include.paper.doi | escape }}">DOI</a>
   {% if include.paper.pdf_link %}<a href="{{ include.paper.pdf_link | escape }}">PDF</a>{% endif %}
-  {% if include.paper.data_link %}<a href="{{ include.paper.data_link | escape }}">Data</a>{% endif %}
   {% if include.paper.code_link %}<a href="{{ include.paper.code_link | escape }}">Code</a>{% endif %}
-  {% if include.paper.extra_data %}<a href="{{ include.paper.extra_data | escape }}">MG-RAST</a>{% endif %}
   {% if include.compact %}
     {% if include.paper.project %}<a href="{{ include.paper.project | prepend: '/projects/' | append: '/' | relative_url }}">Related project</a>{% endif %}
   {% else %}

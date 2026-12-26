@@ -349,10 +349,41 @@ article {
   border-radius: 4px;
   overflow: hidden;
 }
-.pubrow .aart img {
-  width: 100%;
+/* Let publications without an original figure use the full text column. */
+.pubrow > div:only-child,
+.paperpage .concept > div:only-child {
+  grid-column: 1 / -1;
+}
+.pubrow .aart img,
+.spot-art img,
+#paper-figure img {
+  background: white;
   height: auto;
+  width: 100%;
   display: block;
+  border-radius: 4px;
+  object-fit: contain;
+}
+.pubrow .aart img {
+  max-height: 180px;
+}
+#paper-figure {
+  margin: 0;
+  scroll-margin-top: 6rem;
+}
+#paper-figure img {
+  max-height: 360px;
+  cursor: zoom-in;
+}
+#paper-figure figcaption {
+  font-size: 0.81rem;
+  line-height: 1.55;
+  margin-top: 0.55rem;
+  color: var(--tone);
+}
+.postrow img[src*="/publication_preview/"] {
+  object-fit: contain;
+  aspect-ratio: auto;
 }
 .pubrow h3 {
   font-size: 1.085rem;
@@ -573,7 +604,7 @@ a.dl.main-action:hover {
 }
 .hero.phos img {
   object-fit: contain;
-  aspect-ratio: 2.3;
+  aspect-ratio: auto;
   background: #f4f4ef;
 }
 .hero figcaption {
@@ -803,7 +834,43 @@ dialog::backdrop {
     width: 25%;
     margin: 0.1rem 0 0.35rem 0.7rem;
   }
-  .pubrow h3 {
+  /* Let publications without an original figure use the full text column. */
+.pubrow > div:only-child,
+.paperpage .concept > div:only-child {
+  grid-column: 1 / -1;
+}
+.pubrow .aart img,
+.spot-art img,
+#paper-figure img {
+  background: white;
+  height: auto;
+  width: 100%;
+  display: block;
+  border-radius: 4px;
+  object-fit: contain;
+}
+.pubrow .aart img {
+  max-height: 180px;
+}
+#paper-figure {
+  margin: 0;
+  scroll-margin-top: 6rem;
+}
+#paper-figure img {
+  max-height: 360px;
+  cursor: zoom-in;
+}
+#paper-figure figcaption {
+  font-size: 0.81rem;
+  line-height: 1.55;
+  margin-top: 0.55rem;
+  color: var(--tone);
+}
+.postrow img[src*="/publication_preview/"] {
+  object-fit: contain;
+  aspect-ratio: auto;
+}
+.pubrow h3 {
     font-size: 1.02rem;
   }
   .pubrow .act {
@@ -1220,9 +1287,6 @@ body .idblock .portrait {
 }
 #markdown-content p {
   font-family: Roboto, sans-serif;
-}
-html[data-theme="dark"] :is(.spot-art, .pubrow .aart img, .concept img, .hero.phos img) {
-  filter: brightness(0.86);
 }
 #projects .project-cover img[src$="/amazonface-rosa.webp"],
 .featured img[src$="/amazonface-rosa.webp"] {
