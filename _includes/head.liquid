@@ -1,4 +1,8 @@
 <!-- Metadata, OpenGraph and Schema.org -->
+{% assign show_metrics = false %}
+{% if page.url == "/" or page.url == "/publications/" or page.collection == "papers" %}
+  {% assign show_metrics = true %}
+{% endif %}
 {% include metadata.liquid %}
 
 <!-- Local styles and icons -->
@@ -28,6 +32,9 @@
   <link rel="stylesheet" href="{{ '/assets/css/projects.css' | relative_url | bust_file_cache }}">
 {% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url | bust_file_cache }}">
+{% if show_metrics %}
+  <link rel="stylesheet" href="{{ '/assets/css/citations.css' | relative_url | bust_file_cache }}">
+{% endif %}
 <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
 
 <!-- Dark Mode -->

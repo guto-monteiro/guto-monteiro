@@ -21,4 +21,7 @@
 <script defer src="{{ '/assets/js/common.js' | relative_url | bust_file_cache }}"></script>
 {% if page.url == "/" or page.url == "/publications/" or page.collection == "papers" %}
   <script defer src="{{ '/assets/js/bibsearch.js' | relative_url | bust_file_cache }}"></script>
+  {% if site.enable_publication_badges.dimensions %}
+    <script async src="https://badge.dimensions.ai/static/ai/badge.js" charset="utf-8" referrerpolicy="no-referrer"></script>
+  {% endif %}
 {% endif %}

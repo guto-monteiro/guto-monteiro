@@ -24,6 +24,12 @@ Light mode uses warm paper and dark mode follows the system on first visit. Use 
 
 For a new gallery, use the markup in the June 2024 NIOO post. Include meaningful descriptions for photos. Use a YAML array for multiword tags so Jekyll makes one archive for the whole phrase.
 
+## Citation metrics
+
+The homepage, publications list and paper pages share a citation row. The official Dimensions badge uses the paper DOI and falls back to a details link. The site's content security policy allows the badge script only on these pages.
+
+For Google Scholar, set the author profile in `_data/socials.yml`. Add a verified `google_scholar_id` to a paper when its title differs from the profile. Production builds on GitHub Actions read the public author page once, match unique titles or curated IDs and publish dated counts to `/assets/json/google-scholar.json`. If a refresh fails, the build reuses verified counts from the previous release. Papers without a count link to their Scholar record or a title search. Local builds and pull requests skip the remote lookups.
+
 ## Typography
 
 The site uses the original Roboto typeface at weight 300 for body text and headings. The locally hosted WOFF2 comes from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/roboto), version 3.015, with normal width and variable weights. The license is in `assets/fonts/Roboto-OFL.txt`. The theme rules live in `_sass/_typography.scss`. In blog paragraphs, escape a literal vertical bar or use punctuation so Markdown does not interpret it as a table.

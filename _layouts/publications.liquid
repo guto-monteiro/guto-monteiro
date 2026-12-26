@@ -4,6 +4,7 @@ layout: default
 <header class="page-head">
   <h1>publications</h1>
   <p>Journal articles, book chapters and my master’s thesis. Select a title to see the study, its citation and related research.</p>
+  {% include scholar-summary.liquid %}
 </header>
 {% assign works = site.papers | sort: 'released' | reverse %}
 {% assign years = works | group_by: 'year' %}

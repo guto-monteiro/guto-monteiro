@@ -7,6 +7,7 @@
     {% include byline.liquid paper=include.paper compact="yes" %}
     {% include citation-line.liquid paper=include.paper %}
     {% include paper-actions.liquid paper=include.paper compact="yes" %}
+    {% include citation-metrics.liquid paper=include.paper %}
     <div hidden class="refpanel" id="abstract-{{ include.paper.slug }}">
       <h4>Abstract · original summary</h4>
       <p>{{ include.paper.description | escape }}</p>
