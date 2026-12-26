@@ -1,0 +1,43 @@
+.citation-metrics,
+.scholar-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.citation-metrics {
+  margin-top: 0.55rem;
+}
+.scholar-summary {
+  margin: 0.75rem 0 1.25rem;
+  gap: 0.4rem 1.15rem;
+}
+.scholar-summary time {
+  color: var(--tone);
+  font-size: 0.8rem;
+}
+.citation-metrics .scholar-link,
+.citation-metrics .dimensions-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 26px;
+  color: var(--deep);
+}
+.scholar-link strong {
+  border-left: 1px solid var(--line);
+  padding-left: 0.5rem;
+  margin-left: 0.2rem;
+  color: var(--ink);
+}
+.dimensions-metric {
+  display: inline-flex;
+  align-items: center;
+}
+.dimensions-metric:has(.__dimensions_badge_embed__ :is(a[href], iframe, img, svg)) .dimensions-link {
+  display: none;
+}
