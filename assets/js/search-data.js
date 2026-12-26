@@ -124,10 +124,6 @@ window.siteSearchItems = [
   
     { title: "Back in Jena for my PhD", url: "/blog/starting-my-phd/", section: "Academic life", keywords: "atto agroforestry" },
   
-    { title: "When did the rain reach the soil at ATTO?", url: "/blog/fieldwork-at-atto/", section: "Field notes", keywords: "atto" },
-  
-    { title: "Looking at AmazonFACE from belowground", url: "/blog/amazonface-belowground/", section: "Field notes", keywords: "amazonface" },
-  
     { title: "What can PGPg_finder tell us about soil microbes?", url: "/blog/pgpg-finder/", section: "Research notes", keywords: "maize" },
   
   
