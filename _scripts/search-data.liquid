@@ -20,7 +20,7 @@ window.siteSearchItems = [
   {% endfor %}
   {% assign notes = site.notes | sort: 'position' %}
   {% for item in notes %}
-    { title: {{ item.title | jsonify }}, url: {{ item.url | relative_url | jsonify }}, section: "Field notes", keywords: {{ item.projects | join: ' ' | jsonify }} },
+    { title: {{ item.title | jsonify }}, url: {{ item.url | relative_url | jsonify }}, section: {{ item.section | default: "Field notes" | jsonify }}, keywords: {{ item.projects | join: ' ' | jsonify }} },
   {% endfor %}
   {% assign papers = site.papers | sort: 'released' | reverse %}
   {% for item in papers %}

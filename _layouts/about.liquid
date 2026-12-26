@@ -1,69 +1,140 @@
 ---
 layout: default
 ---
-<section class="idblock">
-  <img class="portrait" src="{{ '/assets/img/prof_pic-800.webp' | relative_url }}" alt="Gabriel G. Monteiro above the forest canopy in the Amazon" width="225" height="225">
-  <div>
-    <h1>{{ site.title | escape }}</h1>
-    <div class="identity">Biogeochemistry and complex environmental integration</div>
-    {{ content }}
-  </div>
-</section>
-{% include profiles.liquid %}
-{% assign tool = site.papers | where: 'slug', 'pgpg-finder' | first %}
-<section class="spotlight" aria-labelledby="spotlight-title">
-  <div class="spot-copy">
-    <h2 id="spotlight-title"><span>Spotlight</span> <a href="{{ tool.url | relative_url }}">PGPg_finder</a></h2>
-    <p>Which microbial genes could help plants acquire nutrients or cope with stress? We developed PGPg_finder to identify these genes in bacterial genomes and metagenomes, then compared their distribution in Amazonian forest and pasture soils.</p>
-    <div class="spot-links">
-      <a href="{{ tool.url | relative_url }}">Read the paper</a>
-      <a href="{{ tool.code_link }}">Source code</a>
-      <a href="{{ tool.code_link }}/blob/main/Tutorial.md">Tutorial</a>
+<div class="research-home">
+  <section class="idblock">
+    <div class="nameplate">
+      <h1>{{ site.title | escape }}</h1>
+      <div class="identity">Biogeochemistry and complex environmental integration</div>
     </div>
-    {% include citation-metrics.liquid paper=tool %}
-  </div>
-  {% if tool.figure %}
-    <a class="spot-art" href="{{ tool.url | relative_url }}#paper-figure" aria-label="View the PGPg_finder workflow in Figure 1">
-      {% include paper-image.liquid figure=tool.figure thumbnail=true %}
-    </a>
-  {% endif %}
-</section>
-<section class="home-band">
-  <div class="sectionline"><h2>current research</h2><a href="{{ '/projects/' | relative_url }}">All projects →</a></div>
-  <div class="featured">
-    {% assign projects = site.projects | sort: 'importance' %}
-    {% for project in projects limit:2 %}
-      {% assign photo = project.cover %}
+    <img class="portrait" src="{{ '/assets/img/prof_pic-800.webp' | relative_url }}" alt="Gabriel G. Monteiro above the forest canopy in the Amazon" fetchpriority="high">
+    <div class="bio">
+      {{ content }}
+      {% include profiles.liquid %}
+    </div>
+  </section>
+
+  <section class="home-band">
+    <div class="sectionline"><h2>research themes</h2></div>
+    <div class="theme-grid">
       <article>
-        <a href="{{ project.url | relative_url }}">
-          <img src="{{ photo.src | relative_url }}" alt="{{ photo.alt | escape }}" decoding="async">
-          <h3>{{ project.title | escape }}</h3>
+        <span class="theme-number">01</span>
+        <h3>Molecular biogeochemistry</h3>
+        <p>Which organic molecules travel through the soil, and which stay behind?</p>
+        <div class="theme-links">
+          <a href="{{ '/projects/atto/' | relative_url }}">ATTO</a>
+          <a href="{{ '/blog/fieldwork-at-atto/' | relative_url }}">Field note</a>
+          <a href="{{ '/publications/amazonian-agroforestry/' | relative_url }}">Thesis</a>
+        </div>
+      </article>
+      <article>
+        <span class="theme-number">02</span>
+        <h3>Microbial ecology</h3>
+        <p>How do microbial communities respond to flooding and influence methane cycling?</p>
+        <div class="theme-links">
+          <a href="{{ '/projects/floodplains/' | relative_url }}">Amazonian floodplains</a>
+          <a href="{{ '/publications/methane-oxidation-floodplains/' | relative_url }}">Paper</a>
+        </div>
+      </article>
+      <article>
+        <span class="theme-number">03</span>
+        <h3>Environmental integration</h3>
+        <p>How do water, nutrients and microbial activity change together across a landscape?</p>
+        <div class="theme-links">
+          <a href="{{ '/projects/amazonface/' | relative_url }}">AmazonFACE</a>
+          <a href="{{ '/blog/amazonface-belowground/' | relative_url }}">Field note</a>
+          <a href="{{ '/publications/phosphorus-amazonian-soils/' | relative_url }}">Paper</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="home-band">
+    <div class="sectionline"><h2>current research</h2><a href="{{ '/projects/' | relative_url }}">All projects →</a></div>
+    <div class="featured">
+      {% assign project_slugs = 'atto,amazonface' | split: ',' %}
+      {% for slug in project_slugs %}
+        {% assign project = site.projects | where: 'slug', slug | first %}
+        {% assign photo = project.cover %}
+        <article>
+          <a href="{{ project.url | relative_url }}">
+            <img src="{{ photo.src | relative_url }}" alt="{{ photo.alt | escape }}" decoding="async">
+            <h3>{{ project.title | escape }}<span aria-hidden="true">→</span></h3>
+          </a>
+          <p>{{ project.description }}</p>
+          <small class="photo-credit"><a href="{{ photo.source | escape }}">{{ photo.credit | escape }}</a>{% if photo.license %} · <a href="{{ photo.license_url }}">{{ photo.license }}</a>{% endif %}</small>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% assign tool = site.papers | where: 'slug', 'pgpg-finder' | first %}
+  <section class="spotlight" aria-labelledby="spotlight-title">
+    <div class="spot-copy">
+      <span class="section-label">Software spotlight</span>
+      <h2 id="spotlight-title"><a href="{{ tool.url | relative_url }}">PGPg_finder</a></h2>
+      <p>Which microbial genes could help plants acquire nutrients or cope with stress? We developed PGPg_finder to find these genes in bacterial genomes and metagenomes. We then compared their abundance in Amazonian forest and pasture soils.</p>
+      <div class="spot-links">
+        <a href="{{ '/blog/pgpg-finder/' | relative_url }}">Research note →</a>
+        <a href="{{ tool.url | relative_url }}">Paper</a>
+        <a href="{{ tool.code_link }}">Source code</a>
+        <a href="{{ tool.code_link }}/blob/main/Tutorial.md">Tutorial</a>
+      </div>
+      {% include citation-metrics.liquid paper=tool %}
+    </div>
+    {% if tool.figure %}
+      <figure>
+        <a class="spot-art" href="{{ tool.url | relative_url }}#paper-figure" aria-label="View the PGPg_finder workflow in Figure 1">
+          {% include paper-image.liquid figure=tool.figure thumbnail=true %}
         </a>
-        <p>{{ project.description }}</p>
-        <small class="photo-credit"><a href="{{ photo.source | escape }}">{{ photo.credit | escape }}</a>{% if photo.license %} · <a href="{{ photo.license_url }}">{{ photo.license }}</a>{% endif %}</small>
+        <figcaption>{{ tool.figure.label }} · {{ tool.figure.credit | escape }}</figcaption>
+      </figure>
+    {% endif %}
+  </section>
+  <section class="home-band">
+    <div class="sectionline"><h2>selected publications</h2><a href="{{ '/publications/' | relative_url }}">All publications →</a></div>
+    {% assign featured = site.papers | where: 'selected', true | sort: 'released' | reverse %}
+    {% for paper in featured %}
+      <article class="pubrow selection">
+        {% if paper.figure %}
+          <a class="aart" href="{{ paper.url | relative_url }}#paper-figure" tabindex="-1" aria-hidden="true">
+            {% include paper-image.liquid figure=paper.figure thumbnail=true %}
+          </a>
+        {% endif %}
+        <div>
+          <h3><a class="article-link" href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></h3>
+          <div class="micro">{{ paper.venue | escape }}{% if paper.locator %} · {{ paper.locator | escape }}{% endif %} · {{ paper.year }}</div>
+          {% include citation-metrics.liquid paper=paper %}
+        </div>
       </article>
     {% endfor %}
+  </section>
+
+  <div class="home-band home-pair">
+    <section>
+      <div class="sectionline"><h2>notes</h2><a href="{{ '/blog/' | relative_url }}">All posts →</a></div>
+      <ul>
+        {% assign topics = 'Research notes,Field notes,Academic life' | split: ',' %}
+        {% for topic in topics %}
+          {% assign item = site.notes | where: 'section', topic | sort: 'position' | first %}
+          {% if item %}<li><span>{{ topic }}</span><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></li>{% endif %}
+        {% endfor %}
+      </ul>
+    </section>
+    <section>
+      <div class="sectionline"><h2>news</h2><a href="{{ '/news/' | relative_url }}">All news →</a></div>
+      <ul>
+        <li><span>24 Feb 2026</span><a href="{{ '/publications/phosphorus-amazonian-soils/' | relative_url }}">Our study of phosphorus cycling in Amazonian soils appeared in ISME Communications.</a></li>
+        <li><span>Sep 2025</span><a href="{{ '/projects/atto/' | relative_url }}">I joined the Max Planck Institute for Biogeochemistry in Jena for my PhD.</a></li>
+        <li><span>31 Jul 2025</span><a href="{{ '/publications/amazonian-agroforestry/' | relative_url }}">I defended my master’s thesis on Amazonian agroforestry at the University of São Paulo.</a></li>
+      </ul>
+    </section>
   </div>
-</section>
-<section class="home-band rule">
-  <div class="sectionline"><h2>news</h2><a href="{{ '/news/' | relative_url }}">All news →</a></div>
-  <ul class="timed">
-    <li><span class="dateline">24 Feb 2026</span><div>Our study of <a href="{{ '/publications/phosphorus-amazonian-soils/' | relative_url }}">phosphorus cycling in Amazonian soils</a> appeared in <em>ISME Communications</em>.</div></li>
-    <li><span class="dateline">Sep 2025</span><div>I joined the Max Planck Institute for Biogeochemistry as a doctoral researcher working on <a href="{{ '/projects/atto/' | relative_url }}">ATTO</a>.</div></li>
-    <li><span class="dateline">31 Jul 2025</span><div>I defended my <a href="{{ '/publications/amazonian-agroforestry/' | relative_url }}">master’s thesis on Amazonian agroforestry</a> at the University of São Paulo.</div></li>
-  </ul>
-</section>
-<section class="home-band rule">
-  <div class="sectionline"><h2>field notes</h2><a href="{{ '/blog/' | relative_url }}">All posts →</a></div>
-  <ul class="timed">
-    {% assign notes = site.notes | sort: 'position' %}
-    {% for note in notes limit:3 %}
-      <li><span class="dateline">{{ note.projects | first | replace: 'amazonface', 'AmazonFACE' | replace: 'atto', 'ATTO' }}</span><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></li>
-    {% endfor %}
-  </ul>
-</section>
-<section class="home-band rule">
-  <div class="sectionline"><h2>selected publications</h2><a href="{{ '/publications/' | relative_url }}">All publications →</a></div>
-  {% assign featured = site.papers | where: 'selected', true | sort: 'released' | reverse %}
-  {% for paper in featured %}{% include publication-row.liquid paper=paper %}{% endfor %}
-</section>
+  <section class="home-band collaborate">
+    <div>
+      <h2>Interested in collaborating?</h2>
+      <p>I’d be glad to hear from researchers working on soil microbes, organic matter and environmental change, especially in tropical ecosystems.</p>
+    </div>
+    <a href="mailto:gtavares@bgc-jena.mpg.de?subject=Research%20collaboration">Get in touch &nbsp; →</a>
+  </section>
+</div>

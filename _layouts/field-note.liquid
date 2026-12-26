@@ -4,14 +4,19 @@ layout: default
 {% assign minutes = content | strip_html | number_of_words | divided_by: 185.0 | round | at_least: 1 %}
 <article class="post newsitem">
   <header class="post-header">
-    <div class="micro"><a href="{{ '/blog/' | relative_url }}">blog</a> &nbsp; / &nbsp; Field note · {{ minutes }} min read</div>
+    <div class="micro"><a href="{{ '/blog/' | relative_url }}">blog</a> &nbsp; / &nbsp; {{ page.section | default: 'Field notes' | escape }} · {{ minutes }} min read</div>
     <h1>{{ page.title | escape }}</h1>
   </header>
 
   {% assign cover = page.cover %}
   {% if cover.src %}
     <figure class="hero{% if page.cover_style %} {{ page.cover_style | escape }}{% endif %}">
-      <img src="{{ cover.src | relative_url }}" alt="{{ cover.alt | escape }}">
+      {% if page.slug == 'pgpg-finder' %}
+        {% assign pgpg = site.papers | where: 'slug', 'pgpg-finder' | first %}
+        <a href="{{ pgpg.figure.src | relative_url }}">{% include paper-image.liquid figure=pgpg.figure %}</a>
+      {% else %}
+        <img src="{{ cover.src | relative_url }}" alt="{{ cover.alt | escape }}">
+      {% endif %}
       {% if cover.caption or cover.credit %}
         <figcaption>
           {{ cover.caption | escape }}

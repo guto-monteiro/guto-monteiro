@@ -25,3 +25,7 @@
     <script defer src="{{ '/assets/js/dimensions.js' | relative_url | bust_file_cache }}"></script>
   {% endif %}
 {% endif %}
+
+{% if page.url == '/publications/' %}
+  <script defer src="{{ '/assets/js/dashboard.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}

@@ -1,0 +1,53 @@
+{
+  "blog-post-9": {
+    "summary": "In my master’s thesis, I examined how soil carbon and microbial activity recover as Amazonian agroforests mature.",
+    "image": "/assets/img/publication_preview/monteiro-2025-480.webp",
+    "alt": "Bacterial and fungal communities across depths in pasture, three agroforests and primary forest.",
+    "credit": "Monteiro (2025), Figure 18",
+    "source": "https://doi.org/10.11606/D.64.2025.tde-09122025-102309"
+  },
+  "blog-post-8": {
+    "summary": "At Tjärnö Marine Laboratory in Sweden, I explored how fluorescence and mass spectrometry reveal different properties of organic matter.",
+    "image": "/assets/img/Image20-800.webp",
+    "alt": "NOMAD summer school participants on the quay beside a ship."
+  },
+  "blog-post-7": {
+    "summary": "I learned how to use stable isotopes to trace carbon into microbial DNA during a week of training at CENA/USP.",
+    "image": "/assets/img/Image6-800.webp",
+    "alt": "DNA stable isotope probing course participants at a laboratory bench at CENA/USP."
+  },
+  "blog-post-6": {
+    "summary": "I spent six months in Jena studying organic matter from Amazonian agroforests with an Orbitrap mass spectrometer.",
+    "image": "/assets/img/Image12-800.webp",
+    "alt": "The Orbitrap mass spectrometer and its sample lines in Jena."
+  },
+  "blog-post-5": {
+    "summary": "In Cape Town, I presented our work on how water chemistry shapes microbial communities across three Amazonian rivers.",
+    "image": "/assets/img/Image14-800.webp",
+    "alt": "Participants at the ISME symposium in Cape Town."
+  },
+  "bolg-post-4": {
+    "summary": "In Amsterdam, I shared the first results of my research on litter fungi and carbon cycling in Amazonian agroforests.",
+    "image": "/assets/img/Image18-800.webp",
+    "alt": "Presenting a poster on fungal communities in agroforestry systems."
+  },
+  "blog-post-3": {
+    "summary": "I joined Brazilian and Dutch researchers at NIOO to discuss how soil communities influence forest restoration.",
+    "image": "/assets/img/Image1-800.webp",
+    "alt": "Outside the Netherlands Institute of Ecology."
+  },
+  "blog-post-2": {
+    "summary": "I joined researchers in Brest, France, to learn new approaches to studying microbial communities through their genomes.",
+    "image": "/assets/img/Image9-800.webp",
+    "alt": "EBAME workshop participants on the coast near Brest."
+  },
+  "blog-post-1": {
+    "summary": "I presented two posters on Amazonian floodplains in Foz do Iguaçu and received the soil microbiology poster award.",
+    "image": "/assets/img/publication_preview/monteiro-et-al-2022-480.webp",
+    "alt": "Floodplain soil chemistry grouped by season, land use and depth.",
+    "credit": "Monteiro et al. (2022), Figure 1",
+    "source": "https://doi.org/10.3389/fmicb.2022.913453",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+}

@@ -1,68 +1,61 @@
+{% assign current_page = paginator.page | default: 1 | plus: 0 %}
 <div class="page-head">
   <h1>blog</h1>
   <p>{{ page.description | escape }}</p>
 </div>
 
-{% assign current_page = paginator.page | default: 1 | plus: 0 %}
 {% if current_page == 1 %}
-  {% assign field_notes = site.notes | sort: 'position' %}
-  {% for note in field_notes %}
-    {% assign primary = note.projects | first %}
-    {% assign project = site.projects | where: 'slug', primary | first %}
-    <article class="postrow">
+  {% assign notes = site.notes | sort: 'index_order' %}
+  {% assign categories = 'All,Research notes,Field notes,Academic life' | split: ',' %}
+  <div class="blog-tabs" role="group" aria-label="Filter blog entries" hidden>
+    {% for category in categories %}
+      <button type="button" data-category="{{ category }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ category }} <small></small></button>
+    {% endfor %}
+  </div>
+  <div class="visually-hidden" aria-live="polite" id="blog-count"></div>
+  {% assign entries = notes | concat: site.posts %}
+{% else %}
+  <a href="{{ '/blog/' | relative_url }}">All posts →</a>
+  {% assign entries = paginator.posts %}
+{% endif %}
+<div class="blog-list">
+  {% for entry in entries %}
+    {% assign cover = site.data.blog_previews[entry.slug] | default: entry.cover %}
+    {% assign section = entry.section | default: 'Academic life' %}
+    {% assign url = entry.redirect | default: entry.url %}
+    {% assign picture = cover.image | default: cover.src | default: entry.thumbnail %}
+    {% if entry.slug == 'pgpg-finder' and site.imagemagick.enabled %}
+      {% assign picture = '/assets/img/publication_preview/pellegrinetti-et-al-2024-800.webp' %}
+    {% endif %}
+    <article class="blog-entry{% if forloop.first %} lead-entry{% endif %}" data-section="{{ section | escape }}">
+      {% if picture %}
+        <figure>
+          <a href="{{ url | relative_url }}" tabindex="-1" aria-hidden="true">
+            <img src="{{ picture | relative_url }}" alt="{{ cover.alt | escape }}" {% if picture contains '/publication_preview/' %}class="uncropped"{% endif %} loading="lazy">
+          </a>
+          {% if cover.credit %}
+            <figcaption><a href="{{ cover.source | escape }}">{{ cover.credit | escape }}</a>{% if cover.license_url %} · <a href="{{ cover.license_url | escape }}" rel="license">{{ cover.license | escape }}</a>{% endif %}</figcaption>
+          {% endif %}
+        </figure>
+      {% endif %}
       <div>
-        <div class="micro">
-          Field note{% if project %} · {{ project.title | escape }}{% endif %}
-        </div>
-        <h2>
-          <a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a>
-        </h2>
-        <p>{{ note.description | escape }}</p>
-      </div>
-      <div>
-        <a href="{{ note.url | relative_url }}" tabindex="-1" aria-hidden="true">
-          <img src="{{ note.cover.src | relative_url }}" alt="" loading="lazy">
-        </a>
-        {% if note.cover.credit %}
-          <small class="photo-credit d-none d-sm-block mt-1">
-            <a href="{{ note.cover.source | escape }}">{{ note.cover.credit | escape }}</a>
-            {% if note.cover.license_url %}
-              · <a href="{{ note.cover.license_url | escape }}" rel="license">{{ note.cover.license | escape }}</a>
-            {% endif %}
-          </small>
-        {% endif %}
+        <span class="section-label">
+          {{ section | escape }}
+          {% if entry.collection == 'posts' %}
+            {% assign year = entry.date | date: '%Y' %}
+            · <a href="{{ year | prepend: '/blog/' | append: '/' | relative_url }}" aria-label="All posts from {{ year }}"><time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%-d %b %Y' }}</time></a>
+          {% endif %}
+        </span>
+        <h2><a href="{{ url | relative_url }}">{{ entry.title | escape }}</a></h2>
+        <p>{{ cover.summary | default: entry.description | escape }}</p>
+        <a href="{{ url | relative_url }}">Read {% if entry.collection == 'posts' %}post{% else %}note{% endif %} →</a>
       </div>
     </article>
   {% endfor %}
-{% endif %}
-
-<h2 class="yearhead">Published posts</h2>
-{% assign postlist = paginator.posts | default: site.posts %}
-{% for post in postlist %}
-  {% assign post_url = post.redirect | default: post.url %}
-  {% assign year = post.date | date: '%Y' %}
-  {% assign thumbnail = page.archive_covers[post.slug] | default: post.thumbnail %}
-  <article class="postrow">
-    <div>
-      <div class="micro">
-        <a href="{{ year | prepend: '/blog/' | append: '/' | relative_url }}" aria-label="All posts from {{ year }}">
-          <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %b %Y' }}</time>
-        </a>
-      </div>
-      <h2>
-        <a href="{{ post_url | relative_url }}">{{ post.title | escape }}</a>
-      </h2>
-      <p>{{ post.description | escape }}</p>
-    </div>
-    {% if thumbnail %}
-      <a href="{{ post_url | relative_url }}" tabindex="-1" aria-hidden="true">
-        <img src="{{ thumbnail | relative_url }}" alt="" loading="lazy">
-      </a>
-    {% endif %}
-  </article>
-{% endfor %}
-
-{% if page.pagination.enabled %}
+</div>
+{% if current_page == 1 %}
+  <script defer src="{{ '/assets/js/blog-filter.js' | relative_url | bust_file_cache }}"></script>
+{% else %}
   {% include pagination.liquid %}
 {% endif %}
 <nav aria-label="Blog archives" class="micro my-3">

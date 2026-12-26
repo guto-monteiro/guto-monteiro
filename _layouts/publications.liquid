@@ -1,39 +1,59 @@
 ---
 layout: default
 ---
-<header class="page-head">
+<header class="page-head publications-header">
   <h1>publications</h1>
-  <p>Journal articles, book chapters and my master’s thesis. Select a title to see the study, its citation and related research.</p>
   {% include scholar-summary.liquid %}
 </header>
 {% assign works = site.papers | sort: 'released' | reverse %}
 {% assign years = works | group_by: 'year' %}
-<form class="dir-filters" role="search" aria-label="Filter publications">
-  <input id="bibsearch" type="search" placeholder="Search title, author, journal or topic" aria-label="Search publications">
-  <select id="kind" aria-label="Publication type">
-    <option value="">All types</option>
-    <option value="article">Journal article</option>
-    <option value="chapter">Book chapter</option>
-    <option value="mastersthesis">Master’s thesis</option>
-  </select>
-  <select id="year" aria-label="Publication year">
-    <option value="">All years</option>
-    {% for year in years %}<option>{{ year.name }}</option>{% endfor %}
-  </select>
-</form>
-<div class="resultbar">
-  <span><span id="count" aria-live="polite">{{ works.size }} works</span> &nbsp;<button type="button" class="textbutton" id="reset" hidden>Clear</button></span>
-  <a href="{{ '/assets/bib/Monteiro-publications.bib' | relative_url }}" download>Download all BibTeX</a>
-</div>
-<div id="publication-list">
-  {% for year in years %}
-    <section class="yeargroup">
-      <h2 class="yearhead">{{ year.name }}</h2>
-      <ol class="bibliography">
-        {% for paper in year.items %}
-          <li>{% include publication-row.liquid paper=paper %}</li>
-        {% endfor %}
-      </ol>
-    </section>
-  {% endfor %}
-</div>
+{% assign stats = site.data.dashboard %}
+{% include publication-dashboard.liquid %}
+<section id="catalog" aria-labelledby="publication-list-title">
+  <div class="sectionline">
+    <h2 id="publication-list-title">publication list</h2>
+    <a id="allbib" href="{{ '/assets/bib/Monteiro-publications.bib' | relative_url }}" download>Download all BibTeX</a>
+  </div>
+  <form class="dir-filters" role="search" aria-label="Filter publications">
+    <input id="bibsearch" type="search" placeholder="Search title, author, journal or topic" aria-label="Search publications">
+    <select id="kind" aria-label="Publication type">
+      <option value="">All types</option>
+      <option value="article">Journal article</option>
+      <option value="chapter">Book chapter</option>
+      <option value="mastersthesis">Master’s thesis</option>
+    </select>
+    <select id="year" aria-label="Citation or publication year">
+      <option value="">All years</option>
+      <optgroup label="Citation year">
+        {% for y in stats.years %}<option value="cited:{{ y }}">Cited in {{ y }}</option>{% endfor %}
+      </optgroup>
+      <optgroup label="Publication year">
+        {% for year in years %}<option value="{{ year.name }}">Published in {{ year.name }}</option>{% endfor %}
+      </optgroup>
+    </select>
+    <select id="scope" aria-label="Access, authorship or coauthor country">
+      <option value="all">All works</option>
+      <option value="oa">Open access</option>
+      <option value="first">First author</option>
+      <optgroup label="Coauthor affiliations">
+        {% for place in stats.countries %}<option value="country:{{ place.code }}">{{ place.name | escape }}</option>{% endfor %}
+      </optgroup>
+    </select>
+  </form>
+  <div class="resultbar">
+    <span id="count" aria-live="polite">{{ works.size }} works</span>
+    <button type="button" class="textbutton" id="reset" hidden>Clear filters</button>
+  </div>
+  <div id="publication-list">
+    {% for year in years %}
+      <section class="yeargroup">
+        <h2 class="yearhead"><span><span class="year-prefix" hidden>Published in </span>{{ year.name }}</span></h2>
+        <ol class="bibliography">
+          {% for paper in year.items %}
+            <li>{% include publication-row.liquid paper=paper dashboard="yes" %}</li>
+          {% endfor %}
+        </ol>
+      </section>
+    {% endfor %}
+  </div>
+</section>
