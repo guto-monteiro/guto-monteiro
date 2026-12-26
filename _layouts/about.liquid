@@ -20,6 +20,7 @@ layout: default
       <a href="{{ tool.code_link }}">Source code</a>
       <a href="{{ tool.code_link }}/blob/main/Tutorial.md">Tutorial</a>
     </div>
+    {% include citation-metrics.liquid paper=tool %}
   </div>
   <img class="spot-art" src="{{ tool.art | relative_url }}" alt="PGPg_finder identifies plant growth-promoting genes in microbial DNA." width="204" height="108">
 </section>

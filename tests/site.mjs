@@ -39,8 +39,35 @@ async function visit(path) {
   if (typography.title) assert.equal(typography.title, "300", path);
   console.log("Loaded", path);
 }
+const badgeScript = "https://badge.dimensions.ai/static/ai/badge.js";
+async function checkMetrics(expected) {
+  const groups = page.locator(".citation-metrics");
+  assert.equal(await groups.count(), expected);
+  assert.equal(await page.locator('script[src="' + badgeScript + '"]').count(), 1);
+  assert((await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content")).includes(badgeScript));
+  assert.equal(await groups.locator("a.scholar-link:visible").count(), expected);
+  assert.equal(await groups.locator("a.dimensions-link:visible").count(), expected);
+  const links = await groups.evaluateAll((items) =>
+    items.map((group) => ({
+      doi: group.querySelector(".__dimensions_badge_embed__").dataset.doi,
+      details: group.querySelector(".dimensions-link").href,
+      scholar: group.querySelector(".scholar-link").href,
+      text: group.innerText,
+    }))
+  );
+  for (const link of links) {
+    assert.match(link.doi, /^10\./);
+    assert.equal(link.details, "https://badge.dimensions.ai/details/doi/" + link.doi);
+    assert.equal(new URL(link.scholar).origin, "https://scholar.google.com");
+    assert.doesNotMatch(link.text, /N\/A|undefined/);
+  }
+  return links;
+}
+
 try {
   await visit("/");
+  const homeMetrics = await checkMetrics(1 + (await page.locator(".pubrow").count()));
+  assert.equal(homeMetrics[0].doi, "10.1016/j.rhisph.2024.100905");
   const background = () => page.locator("body").evaluate((body) => getComputedStyle(body).backgroundColor);
   const checkLogo = page.locator('link[rel="icon"]');
   assert.match(await checkLogo.getAttribute("href"), /monteiro\.svg/);
@@ -68,6 +95,27 @@ try {
   const articles = page.locator("#publication-list ol.bibliography > li:visible");
   const count = await articles.count();
   assert(count >= 19);
+  const allMetrics = await checkMetrics(count);
+  assert.equal(new Set(allMetrics.map((row) => row.doi)).size, count);
+  assert.equal(await page.locator(".scholar-summary a").count(), 1);
+  const snapshot = await (await page.request.get("/assets/json/google-scholar.json")).json();
+  assert.equal(snapshot.profile, "bzC-S7MAAAAJ");
+  for (const [doi, id] of Object.entries({
+    "10.1093/ismeco/ycag027": "-f6ydRqryjwC",
+    "10.11606/D.64.2025.tde-09122025-102309": "IWHjjKOFINEC",
+    "10.1016/j.rhisph.2024.100905": "hFOr9nPyWt4C",
+  })) {
+    const row = allMetrics.find((item) => item.doi === doi);
+    const article = snapshot.records[doi]?.id || id;
+    assert.equal(new URL(row.scholar).searchParams.get("citation_for_view"), snapshot.profile + ":" + article);
+  }
+  for (const row of allMetrics) {
+    const citations = snapshot.records[row.doi]?.count;
+    if (citations != null) {
+      assert(Number.isInteger(citations) && citations >= 0);
+      assert(row.text.includes(citations + " citation"));
+    } else assert.doesNotMatch(row.text, /\d+ citation/);
+  }
   await page.locator("#kind").selectOption("mastersthesis");
   assert.equal(await articles.count(), 1);
   await page.locator("#reset").click();
@@ -91,6 +139,7 @@ try {
   assert.equal(await page.locator("html").getAttribute("data-theme-setting"), "dark");
   assert.equal(await background(), "rgb(25, 29, 27)");
   await visit("/publications/pgpg-finder/");
+  assert.deepEqual(await checkMetrics(1), [homeMetrics[0]]);
   assert.equal(await background(), "rgb(25, 29, 27)");
   assert.equal(await page.locator('meta[name="citation_doi"]').getAttribute("content"), "10.1016/j.rhisph.2024.100905");
   assert.equal(JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent())["@type"], "ScholarlyArticle");
@@ -120,6 +169,8 @@ try {
     assert(await page.locator("#light-toggle").isVisible());
     assert((await page.locator(".cv h2").count()) >= 4);
     await visit("/blog/2024/blog-post-6/");
+    assert.equal(await page.locator('script[src="' + badgeScript + '"]').count(), 0);
+    assert(!(await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content")).includes(badgeScript));
     const intro = page.locator("#markdown-content > p").first();
     assert.match(await intro.innerText(), /Jena, Germany/);
     assert.equal(await page.locator("#markdown-content table").count(), 0);

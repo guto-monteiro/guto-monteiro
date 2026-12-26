@@ -1,0 +1,12 @@
+{% if site.enable_publication_badges.google_scholar %}
+  {% assign metrics = site.data.scholar_metrics.summary %}
+  <div class="scholar-summary">
+    <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid | uri_escape }}&amp;hl=en">Google Scholar profile <span aria-hidden="true">↗</span></a>
+    {% if metrics %}
+      <span><strong>{{ metrics.citations }}</strong> citations</span>
+      <span>h-index <strong>{{ metrics.h_index }}</strong></span>
+      <span>i10-index <strong>{{ metrics.i10_index }}</strong></span>
+      <time datetime="{{ metrics.as_of }}">As of {{ metrics.as_of | date: "%-d %b %Y" }}</time>
+    {% endif %}
+  </div>
+{% endif %}
