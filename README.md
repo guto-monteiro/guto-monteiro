@@ -1,19 +1,26 @@
 # Gabriel Monteiro
 
-[Personal academic website](https://guto-monteiro.com/) about microbial ecology and soil biogeochemistry in the Amazon. Built with Jekyll and adapted from [al-folio](https://github.com/alshedivat/al-folio).
+[Personal academic website](https://guto-monteiro.com/) about biogeochemistry and complex environmental integration in the Amazon. Built with Jekyll and adapted from [al-folio](https://github.com/alshedivat/al-folio).
 
 ## Edit the site
 
 | Content | Source |
 | --- | --- |
 | Biography, navigation and site settings | `_pages/about.md`, `_includes/header.liquid`, `_config.yml` |
-| Papers and thesis | `_bibliography/papers.bib`, `assets/pdf/`, `assets/img/publication_preview/` |
-| Public CV | `assets/json/resume.json` |
+| Spotlight and current research | `_layouts/about.liquid`, `_papers/pgpg-finder.html`, `_projects/` |
+| Articles, thesis and book chapters | `_papers/`, `assets/bib/`, `assets/pdf/`, `assets/figures/` |
+| Public CV | `_data/career.yml`, `assets/json/resume.json`, `assets/pdf/Gabriel-Monteiro-*.pdf` |
 | Research projects | `_projects/` |
-| News and blog | `_news/`, `_posts/` |
+| Field notes, news and dated posts | `_notes/`, `_news/`, `_posts/` |
+| Page links and social cards | `_data/post_projects.yml`, `_data/share.yml`, `assets/share/` |
+| Light and dark themes | `assets/css/research.css`, `assets/js/theme.js` |
 | Site search | `_scripts/search-data.liquid` |
 
 Keep the full private CV and referees' details outside this public repository. The public CV page supports printing and saving as a PDF. When adding a paper, check its DOI, journal and publication date in both the bibliography and the CV. Preserve established post URLs when updating content.
+
+Each record in `_papers/` supplies the web CV, publications index, search and individual page. The author index in `me` starts at zero. Keep the published byline, preserve citation keys, and update the static files in `assets/bib/` and `_bibliography/papers.bib` alongside the record. Use a year and month in `released` when a journal supplies only a month. The homepage selects records marked `selected: true`.
+
+Light mode uses warm paper and dark mode follows the system on first visit. Use the header button to switch and Shift-click to restore the system setting. The favicon and header share the file specified by `icon` in `_config.yml`.
 
 For a new gallery, use the markup in the June 2024 NIOO post. Include meaningful descriptions for photos. Use a YAML array for multiword tags so Jekyll makes one archive for the whole phrase.
 
