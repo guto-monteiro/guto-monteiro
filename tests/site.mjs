@@ -292,6 +292,17 @@ try {
     ]) {
       await visit(path);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), "Overflow at " + width + " on " + path);
+      if (path === "/") {
+        const numbers = page.locator(".theme-number");
+        assert.deepEqual(await numbers.allTextContents(), ["01.", "02.", "03."]);
+        const size = await page.getByRole("heading", { name: "research themes", exact: true }).evaluate((h) => getComputedStyle(h).fontSize);
+        assert(
+          await numbers.evaluateAll(
+            (items, expected) => items.every((n) => getComputedStyle(n).fontSize === expected && getComputedStyle(n, "::after").content === "none"),
+            size
+          )
+        );
+      }
       if (path === "/" || path === "/cv/") {
         const profiles = page.locator(".profiles a");
         assert.deepEqual(await profiles.allInnerTexts(), ["Email", "ORCID", "Google Scholar", "Lattes", "GitHub", "Bluesky"]);
