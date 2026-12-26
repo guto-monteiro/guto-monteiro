@@ -29,20 +29,22 @@ module Jekyll
       return unless Jekyll.env == 'production' && ENV['GITHUB_ACTIONS'] == 'true'
       return unless ENV['GITHUB_REF'] == 'refs/heads/main' && ENV['GITHUB_EVENT_NAME'] != 'pull_request'
 
-      restore(result, previous_release, papers)
+      # Never replace the deployed snapshot with older archive data if the
+      # workflow could not load a valid copy of the previous release.
+      previous = JSON.parse(File.read(ENV.fetch('SCHOLAR_SNAPSHOT')))
+      unless previous.is_a?(Hash) && previous['profile'] == profile && previous['records'].is_a?(Hash)
+        raise Jekyll::Errors::FatalException, 'Invalid Scholar snapshot or author profile mismatch'
+      end
+      restore(result, previous, papers)
       html = request('scholar.google.com', "/citations?user=#{profile}&hl=en&pagesize=100")
       fresh = html ? parse_profile(html, profile, papers) : nil
-      if fresh
-        result['summary'] = fresh['summary'] if fresh['summary']
-        fresh['records'].each do |doi, record|
-          saved = result['records'][doi]
-          next if saved && saved['id'] == record['id'] && record['count'].nil?
-
-          result['records'][doi] = record
-        end
-      end
+      restore(result, fresh, papers)
       counts = result['records'].values.count { |record| valid_count?(record['count']) }
-      Jekyll.logger.info 'Scholar:', "#{fresh ? 'Profile read' : 'Profile unavailable'}; #{counts} verified counts, #{result['records'].size} linked works."
+      updated = fresh ? fresh['records'].values.count { |row| valid_count?(row['count']) } : 0
+      status = fresh ? 'Profile read' : 'Profile unavailable'
+      message = "#{status}. Read #{updated} counts this run. Showing dated counts for #{counts} of #{papers.size} publications."
+      Jekyll.logger.info 'Scholar:', message
+      File.open(ENV['GITHUB_STEP_SUMMARY'], 'a') { |io| io.puts("Google Scholar — #{message}") } if ENV['GITHUB_STEP_SUMMARY']
     end
 
     private
@@ -95,13 +97,6 @@ module Jekyll
       end
     end
 
-    def previous_release
-      body = request('raw.githubusercontent.com', '/guto-monteiro/guto-monteiro/gh-pages/assets/json/google-scholar.json')
-      JSON.parse(body) if body
-    rescue JSON::ParserError
-      nil
-    end
-
     def valid_count?(value)
       value.is_a?(Integer) && value >= 0
     end
@@ -140,20 +135,26 @@ module Jekyll
         next unless user == profile && ID.match?(article.to_s)
 
         { 'title' => normalize(link.text), 'id' => article, 'count' => number(row.at_css('.gsc_a_ac')), 'as_of' => today }
+      rescue URI::InvalidURIError, ArgumentError, EncodingError
+        next
       end
       return if rows.empty?
 
       by_title = rows.group_by { |row| row['title'] }
-      result = { 'records' => {} }
+      result = { 'profile' => profile, 'records' => {} }
       papers.each do |paper|
         title = normalize(paper['title'])
         candidates = by_title.fetch(title, [])
-        # Prefer an exact unique title, then an explicitly curated identifier.
-        match = candidates.one? ? candidates.first : rows.find { |row| row['id'] == paper['google_scholar_id'] }
+        # A manually verified ID wins, even if another record has the same title.
+        match = if paper['google_scholar_id']
+                  rows.find { |row| row['id'] == paper['google_scholar_id'] }
+                elsif !title.empty? && candidates.one?
+                  candidates.first
+                end
         result['records'][paper.fetch('doi')] = match.slice('id', 'count', 'as_of') if match
       end
 
-      totals = doc.css('#gsc_rsb_st tbody tr').map { |row| number(row.at_css('td.gsc_rsb_std')) }
+      totals = doc.css('#gsc_rsb_st tr').filter_map { |row| number(row.at_css('td.gsc_rsb_std')) }
       if totals.size == 3 && totals.all? { |value| valid_count?(value) }
         result['summary'] = { 'citations' => totals[0], 'h_index' => totals[1], 'i10_index' => totals[2], 'as_of' => today }
       end

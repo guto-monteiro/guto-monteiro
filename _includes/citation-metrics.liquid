@@ -21,7 +21,6 @@
   {% endif %}
   {% if site.enable_publication_badges.dimensions and citation_doi %}
     <span class="dimensions-metric">
-      <span class="dimensions-name" aria-hidden="true">Dimensions</span>
       <span class="__dimensions_badge_embed__" data-doi="{{ citation_doi | escape }}" data-style="small_rectangle" data-legend="hover-top"></span>
       <a class="dimensions-link" href="https://badge.dimensions.ai/details/doi/{{ citation_doi | escape }}">Dimensions <span aria-hidden="true">↗</span></a>
     </span>
