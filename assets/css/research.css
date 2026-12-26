@@ -1,4 +1,4 @@
-/* Shared layout and colours for the research pages. */
+/* This file follows the existing Roboto and al-folio theme. */
 html {
   scroll-behavior: auto !important;
 }
@@ -19,6 +19,10 @@ html[data-theme="dark"] {
   --deep: #8fd7c9;
 }
 body {
+  font-family: Roboto, sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 24px;
   padding-bottom: 65px;
 }
 a,
@@ -45,10 +49,10 @@ summary:focus-visible {
 #navbar .navbar-brand {
   display: flex;
   align-items: center;
-  font-size: clamp(1.19rem, 3.2vw, 1.36rem);
+  font-size: 1.19rem;
   letter-spacing: -0.3px;
   gap: 10px;
-  font-weight: 445 !important;
+  font-weight: 300 !important;
   margin: 0;
 }
 #navbar .navbar-brand img {
@@ -61,8 +65,6 @@ summary:focus-visible {
   font-weight: 400;
 }
 #navbar .nav-link {
-  font-size: 1.09rem;
-  font-weight: 445;
   padding-right: 0.52rem;
   padding-left: 0.52rem;
 }
@@ -204,13 +206,13 @@ article {
     grid-template-columns: 2rem minmax(0, 1fr);
     align-items: center;
     text-align: center;
-    column-gap: 0.55rem;
-    padding-right: 0.55rem;
+    column-gap: 0.45rem;
+    padding-right: 0.45rem;
     border-radius: 0.36rem;
     min-height: 2.5rem;
-    font-size: 0.975rem;
+    font-size: 0.875rem;
     line-height: 1.25;
-    font-weight: 540;
+    font-weight: 500;
     text-decoration: none;
     color: var(--tile);
     color: color-mix(in srgb, var(--tile) 78%, black);
@@ -240,10 +242,12 @@ article {
     outline-offset: 2px;
     text-decoration: none;
   }
-  @container (max-width: 22rem) {
+  @container (max-width: 24rem) {
     .profiles a {
-      column-gap: 0.4rem;
-      padding-right: 0.4rem;
+      grid-template-columns: 1.75rem minmax(0, 1fr);
+      font-size: 0.84rem;
+      column-gap: 0.35rem;
+      padding-right: 0.35rem;
     }
   }
   @container (max-width: 17.99rem) {
@@ -257,7 +261,7 @@ article {
       max-width: 29rem;
     }
   }
-  @container (min-width: 39rem) {
+  @container (min-width: 40rem) {
     .profiles {
       width: fit-content;
       grid-template-columns: repeat(6, auto);
@@ -1374,7 +1378,7 @@ body .idblock .portrait {
   font-weight: 300;
 }
 #markdown-content p {
-  font-family: var(--bs-body-font-family);
+  font-family: Roboto, sans-serif;
 }
 #projects .project-cover img[src$="/amazonface-rosa.webp"],
 .featured img[src$="/amazonface-rosa.webp"] {
