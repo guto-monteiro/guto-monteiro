@@ -1,13 +1,30 @@
-<article class="pubrow" data-kind="{{ include.paper.kind }}" data-year="{{ include.paper.year }}" data-find="{{ include.paper.concept | escape }} {{ include.paper.doi | escape }}">
+{% if include.dashboard %}
+  {% assign row_doi = include.paper.doi | downcase %}
+  {% assign context = site.data.publication_context[row_doi] %}
+  {% assign series = site.data.dimensions.records[row_doi].years %}
+{% endif %}
+<article class="pubrow"
+  {% if include.dashboard %}
+    data-oa="{% if context.oa %}1{% endif %}"
+    data-first="{% if include.paper.me == 0 %}1{% endif %}"
+    data-country="{{ context.countries | join: ' ' | escape }}"
+    data-annual="{% if series %}{{ series | jsonify | escape }}{% else %}{}{% endif %}"
+  {% endif %}
+  data-kind="{{ include.paper.kind }}" data-year="{{ include.paper.year }}" data-find="{{ include.paper.concept | escape }} {{ include.paper.doi | escape }}">
   {% if include.paper.figure %}
     <a class="aart" href="{{ include.paper.url | relative_url }}#paper-figure" tabindex="-1" aria-hidden="true">
       {% include paper-image.liquid figure=include.paper.figure thumbnail=true %}
     </a>
   {% endif %}
   <div>
+    {% if include.dashboard %}<div class="received" hidden></div>{% endif %}
     <h3><a class="article-link" href="{{ include.paper.url | relative_url }}">{{ include.paper.title | escape }}</a></h3>
     {% include byline.liquid paper=include.paper compact="yes" %}
     {% include citation-line.liquid paper=include.paper %}
+    {% if include.dashboard %}
+      {% if context.oa %}<span class="pubtag">Open access</span>{% endif %}
+      {% if include.paper.me == 0 %}<span class="pubtag">{% if include.paper.authors.size == 1 %}Sole author{% else %}First author{% endif %}</span>{% endif %}
+    {% endif %}
     {% include paper-actions.liquid paper=include.paper compact="yes" %}
     {% include citation-metrics.liquid paper=include.paper %}
     <div hidden class="refpanel" id="abstract-{{ include.paper.slug }}">

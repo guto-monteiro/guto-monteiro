@@ -34,9 +34,12 @@
     </a>
   {% endif %}
   {% if site.enable_publication_badges.dimensions and citation_doi %}
+    {% assign doi_key = citation_doi | downcase %}
+    {% assign archived_count = site.data.dimensions.records[doi_key].total %}
+    {% capture dim_info %}{% if archived_count != nil %}{{ archived_count }} citation{% unless archived_count == 1 %}s{% endunless %} as of {{ site.data.dimensions.as_of | date: "%-d %b %Y" }}{% else %}Open citation details{% endif %}{% endcapture %}
     <a class="citation-badge dimensions dimensions-link" data-doi="{{ citation_doi | escape }}"
        href="https://badge.dimensions.ai/details/doi/{{ citation_doi | escape }}" target="_blank" rel="noopener noreferrer"
-       aria-label="Dimensions, open citation details">
+       aria-label="Dimensions, {{ dim_info | escape }}">
       <span class="source">
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="m12 1 9.5 5.45L12 12 2.5 6.45Z" fill="#2c8051"/>
@@ -48,8 +51,8 @@
         </svg>
         <span>Dimensions</span>
       </span>
-      <span class="value">{% include citation-arrow.liquid %}</span>
-      <span class="badge-hint" aria-hidden="true"><b>Dimensions</b><span>Open citation details</span></span>
+      <span class="value">{% if archived_count != nil %}{{ archived_count }}{% else %}{% include citation-arrow.liquid %}{% endif %}</span>
+      <span class="badge-hint" aria-hidden="true"><b>Dimensions</b><span>{{ dim_info | escape }}</span></span>
     </a>
   {% endif %}
 </div>

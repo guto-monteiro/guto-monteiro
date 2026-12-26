@@ -42,15 +42,15 @@ layout: default
       <a href="{{ page.code_link }}/blob/main/Tutorial.md">Follow the tutorial</a>
     </div>
   {% endif %}
-  {% if page.project or page.notes.size > 0 %}
+  {% assign related_notes = site.notes | where_exp: "note", "page.notes contains note.position" %}
+  {% if page.project or related_notes.size > 0 or page.kind == 'mastersthesis' %}
     <aside class="nextread">
       <h2>Related research</h2>
       {% if page.project %}
         {% assign research_project = site.projects | where: 'slug', page.project | first %}
         <a href="{{ research_project.url | relative_url }}">{{ research_project.title | escape }}</a>
       {% endif %}
-      {% for position in page.notes %}
-        {% assign note = site.notes | where: 'position', position | first %}
+      {% for note in related_notes %}
         <a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a>
       {% endfor %}
       {% if page.kind == 'mastersthesis' %}

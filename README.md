@@ -11,7 +11,7 @@
 | Articles, thesis and book chapters | `_papers/`, `assets/bib/`, `assets/pdf/`, `assets/img/publication_preview/` |
 | Public CV | `_data/career.yml`, `assets/json/resume.json`, `assets/pdf/Gabriel-Monteiro-*.pdf` |
 | Research projects | `_projects/` |
-| Field notes, news and dated posts | `_notes/`, `_news/`, `_posts/` |
+| Research notes, field notes, academic life and news | `_notes/`, `_news/`, `_posts/`, `_data/blog_previews.json` |
 | Page links and social cards | `_data/post_projects.yml`, `_data/share.yml`, `assets/share/` |
 | Light and dark themes | `assets/css/research.css`, `assets/js/theme.js` |
 | Site search | `_scripts/search-data.liquid` |
@@ -20,7 +20,9 @@ Keep the full private CV and referees' details outside this public repository. T
 
 Each record in `_papers/` supplies the web CV, publications index, search and individual page. The author index in `me` starts at zero. Keep the published byline, preserve citation keys, and update the static files in `assets/bib/` and `_bibliography/papers.bib` alongside the record. Use a year and month in `released` when a journal supplies only a month. The homepage selects records marked `selected: true`.
 
-Light mode uses warm paper and dark mode follows the system on first visit. Use the header button to switch and Shift-click to restore the system setting. The favicon and header share the file specified by `icon` in `_config.yml`.
+The locally hosted Oswald variable font sets page and section headings. Roboto sets body copy and the paper lists. Font licenses are under `assets/fonts/`. Light mode uses warm paper and dark mode follows the system on first visit. Use the header button to switch and Shift-click to restore the system setting. The favicon and header share the file specified by `icon` in `_config.yml`.
+
+For a new note, set `section` to Research notes, Field notes or Academic life. Use a unique `position` for publication links and `index_order` for the blog. Set `published: false` to hold a draft. The blog lists all current entries, while the older archive URLs continue to work.
 
 For a new gallery, use the markup in the June 2024 NIOO post. Include meaningful descriptions for photos. Use a YAML array for multiword tags so Jekyll makes one archive for the whole phrase.
 
@@ -32,9 +34,13 @@ The homepage, publications list and paper pages share a citation row. Named badg
 
 The **Build and publish** workflow runs every Sunday at 08:17 in Europe/Berlin. It also runs on pushes and can be launched manually from Actions. Production builds on `main` read the published snapshot from `gh-pages`, then request the public Google Scholar author profile once. No external account or API key is required. Local builds and pull requests skip the lookups.
 
+On Sunday and manual runs, `bin/refresh_dimensions.py` reads each listed DOI’s [Dimensions citation chart](https://help.dimensions.ai/en/articles/9785537) with a pause between requests. The output groups citations by the citing paper’s publication year. Future-dated citations count toward the total and appear below the bars. The workflow retains the last complete snapshot if any DOI fails validation or the annual counts disagree with its total. See the warning and snapshot date in the Actions summary.
+
+The first run uses `_data/dimensions.json`. Later production builds recover the published file from `gh-pages` at `assets/json/dimensions.json` before building. The dashboard and offline badge fallback use this snapshot. The live badges can update between weekly runs. For new works, add the verified access classification, short title and coauthor affiliation countries to `_data/publication_context.json`, keyed by lowercase DOI. Unknown classifications and unverified affiliations are excluded from those summaries.
+
 Set the author profile in `_data/socials.yml`. A verified `google_scholar_id` on a paper takes priority over title matching. Other papers match only a unique normalized title on the first profile page (up to 100 records). Missing counts retain their previous dates and values. The June 2026 records in `_data/scholar_archive.yml` seed the archive. Keep source references and dates with any manually verified updates.
 
-Check the Actions run summary for the number of counts read and retained. The published data is in `/assets/json/google-scholar.json`. A failed Scholar request preserves the saved counts. A missing or unreadable previous snapshot stops deployment to protect the live copy. Scheduled runs skip publication if the data is unchanged. If GitHub disables the schedule after 60 days of repository inactivity, re-enable the workflow from Actions.
+Check the Actions run summary for the number of counts read and retained. The published data is in `/assets/json/google-scholar.json`. A failed Scholar request preserves the saved counts. A missing or unreadable previous snapshot stops deployment to protect the live copy. Scheduled runs skip publication only if both citation snapshots are unchanged. If GitHub disables the schedule after 60 days of repository inactivity, re-enable the workflow from Actions.
 
 ## Typography
 

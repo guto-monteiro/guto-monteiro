@@ -40,9 +40,11 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends imagemagick
           npm ci --ignore-scripts
-      - name: Test Scholar refresh and cache handling offline
-        run: bundle exec ruby tests/scholar_metrics_test.rb
-      - name: Read the last published Scholar snapshot
+      - name: Test citation refresh and cache handling offline
+        run: |
+          bundle exec ruby tests/scholar_metrics_test.rb
+          python3 -B tests/test_dimensions.py
+      - name: Read the last published citation snapshots
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -50,6 +52,26 @@ jobs:
           gh api -H 'Accept: application/vnd.github.raw+json' \
             "repos/$GITHUB_REPOSITORY/contents/assets/json/google-scholar.json?ref=gh-pages" \
             > "$RUNNER_TEMP/google-scholar.json"
+          # Only seed a first deployment if the directory listing succeeded
+          # and Dimensions has never been published. An API error must fail.
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/contents/assets/json?ref=gh-pages" \
+            --jq '.[] | select(.name == "dimensions.json") | .name')
+          if [[ "$existing" == "dimensions.json" ]]; then
+            gh api -H 'Accept: application/vnd.github.raw+json' \
+              "repos/$GITHUB_REPOSITORY/contents/assets/json/dimensions.json?ref=gh-pages" \
+              > "$RUNNER_TEMP/dimensions.json"
+          else
+            cp _data/dimensions.json "$RUNNER_TEMP/dimensions.json"
+          fi
+      - name: Restore Dimensions and refresh weekly or on manual runs
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        timeout-minutes: 7
+        run: |
+          args=(--previous "$RUNNER_TEMP/dimensions.json")
+          if [[ "$GITHUB_EVENT_NAME" == schedule || "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            args+=(--refresh)
+          fi
+          python3 bin/refresh_dimensions.py "${args[@]}"
       - name: Build once
         env:
           SCHOLAR_SNAPSHOT: ${{ runner.temp }}/google-scholar.json
@@ -60,6 +82,7 @@ jobs:
       - name: Check published files
         run: |
           node --check _site/assets/js/search-data.js
+          jq -e -s 'length == 2 and .[0] == .[1]' _data/dimensions.json _site/assets/json/dimensions.json > /dev/null
           python3 tests/check_site.py _site
       - name: Test the site in Chrome
         if: ${{ !cancelled() && hashFiles('_site/index.html') != '' }}
@@ -75,8 +98,9 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
           if [[ "$GITHUB_EVENT_NAME" == schedule ]] && \
-            jq -e -s 'length == 2 and .[0] == .[1]' "$RUNNER_TEMP/google-scholar.json" _site/assets/json/google-scholar.json > /dev/null; then
-            echo "Scholar snapshot unchanged. Keeping the current site." >> "$GITHUB_STEP_SUMMARY"
+            jq -e -s 'length == 2 and .[0] == .[1]' "$RUNNER_TEMP/google-scholar.json" _site/assets/json/google-scholar.json > /dev/null && \
+            jq -e -s 'length == 2 and .[0] == .[1]' "$RUNNER_TEMP/dimensions.json" _site/assets/json/dimensions.json > /dev/null; then
+            echo "Both citation snapshots unchanged. Keeping the current site." >> "$GITHUB_STEP_SUMMARY"
             echo "publish=false" >> "$GITHUB_OUTPUT"
           else
             echo "publish=true" >> "$GITHUB_OUTPUT"

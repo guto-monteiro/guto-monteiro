@@ -4,5 +4,5 @@ permalink: /publications/
 title: publications
 nav: true
 nav_order: 2
-description: Articles, book chapters and my master’s thesis, with study summaries, citations, code and datasets.
+description: Articles, book chapters and my master’s thesis, with citation trends, research summaries and links to the original studies.
 ---

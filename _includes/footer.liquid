@@ -1,6 +1,11 @@
-<footer class="{% if site.footer_fixed %}fixed-bottom{% else %}sticky-bottom{% endif %}" role="contentinfo">
+<footer class="site-footer" role="contentinfo">
   <div class="container">
     <span>© {{ site.time | date: '%Y' }} {{ site.title | escape }}</span>
-    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    <div>
+      <a href="mailto:gtavares@bgc-jena.mpg.de">Email</a>
+      <a href="https://orcid.org/0000-0003-0572-1731">ORCID</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      <a href="#main-content">Back to top ↑</a>
+    </div>
   </div>
 </footer>

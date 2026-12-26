@@ -9,4 +9,4 @@ I’m a doctoral researcher in Gerd Gleixner’s group at the [Max Planck Instit
 
 When rain falls on an Amazonian forest, which carbon compounds travel through the soil with the water? Which ones do microbes use?
 
-I bring together field measurements, molecular chemistry, stable isotopes and microbial ecology to trace these processes across soil depths, seasons and land uses.
+I combine field measurements, molecular chemistry, stable isotopes and microbial ecology to follow carbon through soils across seasons, depths and land uses.

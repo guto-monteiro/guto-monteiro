@@ -29,6 +29,8 @@ async function visit(path) {
       size: body.fontSize,
       line: body.lineHeight,
       title: heading && getComputedStyle(heading).fontWeight,
+      headingFamily: heading && getComputedStyle(heading).fontFamily.split(",")[0],
+      paperTitles: Array.from(document.querySelectorAll(".pubrow h3, .article-link"), (n) => getComputedStyle(n).fontFamily.split(",")[0]),
     };
   });
   assert.equal(typography.family, "Roboto", path);
@@ -36,11 +38,19 @@ async function visit(path) {
   assert.equal(typography.weight, "300", path);
   assert.equal(typography.size, "16px", path);
   assert.equal(typography.line, "24px", path);
-  if (typography.title) assert.equal(typography.title, "300", path);
+  if (typography.title) {
+    assert.equal(typography.title, "355", path);
+    assert.equal(typography.headingFamily, "Oswald", path);
+  }
+  assert(
+    typography.paperTitles.every((font) => font === "Roboto"),
+    path
+  );
   console.log("Loaded", path);
 }
 const badgeScript = 'script[src^="/assets/js/dimensions.js"]';
 const metricsHost = "https://metrics-api.dimensions.ai";
+const dimensions = (await (await page.request.get("/assets/json/dimensions.json")).json()).records;
 async function checkMetrics(expected) {
   const groups = page.locator(".citation-metrics");
   assert.equal(await groups.count(), expected);
@@ -49,7 +59,11 @@ async function checkMetrics(expected) {
   assert.equal(await groups.locator("a.scholar-link:visible").count(), expected);
   assert.equal(await groups.locator("a.dimensions-link:visible").count(), expected);
   assert.equal(await groups.locator(".citation-badge .source:visible").count(), 2 * expected);
-  assert.equal(await groups.locator(".dimensions-link .value svg").count(), expected);
+  for (const badge of await groups.locator(".dimensions-link").all()) {
+    const record = dimensions[(await badge.getAttribute("data-doi")).toLowerCase()];
+    if (record) assert.equal((await badge.locator(".value").textContent()).trim(), String(record.total));
+    else assert.equal(await badge.locator(".value svg").count(), 1);
+  }
   assert.equal(await page.locator('script[src*="badge.dimensions.ai"]').count(), 0);
   assert.equal(
     await page
@@ -112,6 +126,37 @@ try {
   const count = await articles.count();
   assert(count >= 19);
   const allMetrics = await checkMetrics(count);
+  const annual = new Map();
+  for (const { doi } of allMetrics) {
+    for (const [year, n] of Object.entries(dimensions[doi.toLowerCase()]?.years || {})) {
+      annual.set(year, (annual.get(year) || 0) + n);
+    }
+  }
+  const filters = page.locator('.dashboard [data-filter^="cited:"]');
+  assert((await filters.count()) > 0);
+  let aggregate = 0;
+  for (const button of await filters.all()) {
+    const year = (await button.getAttribute("data-filter")).split(":")[1];
+    const total = annual.get(year) || 0;
+    aggregate += total;
+    await button.click();
+    assert.equal(await page.locator("#year").inputValue(), "cited:" + year);
+    const received = await page.locator("#publication-list .received:visible").allTextContents();
+    assert.equal(
+      received.reduce((sum, text) => sum + parseInt(text, 10), 0),
+      total
+    );
+    if (total) assert.equal(await articles.count(), received.length);
+    await page.locator("#reset").click();
+  }
+  assert.equal(
+    aggregate,
+    [...annual.values()].reduce((a, b) => a + b, 0)
+  );
+  assert.equal(await articles.count(), count);
+  await page.locator('.dashboard [data-filter="country:BR"]').click();
+  assert((await articles.count()) > 0);
+  await page.locator("#reset").click();
   assert.equal(new Set(allMetrics.map((row) => row.doi)).size, count);
   assert((await page.locator(".pubrow .aart img").count()) >= 14);
   assert(
@@ -186,7 +231,7 @@ try {
   assert.equal(JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent())["@type"], "ScholarlyArticle");
   assert.equal(await page.locator("#paper-figure > a").getAttribute("href"), "/assets/img/publication_preview/pellegrinetti-et-al-2024.jpg");
   assert.match(await page.locator("#paper-figure figcaption").innerText(), /Figure 1/);
-  // Fixtures prove zero, case normalization, bad values and the direct-link fallback without calling Dimensions.
+  // Fixtures prove zero, case normalization, bad values and the last verified snapshot without calling Dimensions.
   const metricsRoute = metricsHost + "/doi/**";
   let payload;
   await page.route(metricsRoute, (route) => route.fulfill({ json: payload, headers: { "Access-Control-Allow-Origin": "*" } }));
@@ -204,9 +249,27 @@ try {
     if (visible) {
       await page.locator(".dimensions-link .value").filter({ hasText: visible }).waitFor();
       assert.equal((await page.locator(".dimensions-link .value").innerText()).trim(), visible);
-    } else assert(await page.locator(".dimensions-link .value svg").isVisible());
+    } else {
+      const current = page.locator(".dimensions-link");
+      const key = (await current.getAttribute("data-doi")).toLowerCase();
+      assert.equal((await current.locator(".value").textContent()).trim(), String(dimensions[key].total));
+    }
   }
   await page.unroute(metricsRoute);
+  await visit("/blog/");
+  for (const [category, minimum] of [
+    ["Research notes", 1],
+    ["Field notes", 2],
+    ["Academic life", 10],
+  ]) {
+    await page.locator('.blog-tabs [data-category="' + category + '"]').click();
+    assert((await page.locator(".blog-entry:visible").count()) >= minimum);
+    assert.equal(await page.locator(".blog-entry:visible:not([data-section='" + category + "'])").count(), 0);
+  }
+  await page.locator('.blog-tabs [data-category="Research notes"]').click();
+  await page.locator('.blog-entry:visible h2 a[href="/blog/pgpg-finder/"]').click();
+  await page.waitForURL("**/blog/pgpg-finder/");
+  assert.equal(await page.locator('.nextread a[href="/publications/pgpg-finder/"]').count(), 1);
   const bib = await page.request.get("/assets/bib/pgpg-finder.bib");
   assert.match(await bib.text(), /@article\{pellegrinetti2024pgpg_finder/);
   await page.locator("#light-toggle").click();
@@ -223,6 +286,7 @@ try {
       "/projects/",
       "/publications/pgpg-finder/",
       "/blog/amazonface-belowground/",
+      "/blog/pgpg-finder/",
       "/cv/",
     ]) {
       await visit(path);

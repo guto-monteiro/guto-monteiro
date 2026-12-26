@@ -1,0 +1,88 @@
+<section class="dashboard" aria-label="Research at a glance">
+  <div class="stats">
+    <button type="button" class="metric" data-filter="all">
+      <span>Works</span><b>{{ stats.works }}</b>
+      <small>{{ stats.kinds.article | default: 0 }} articles, {{ stats.kinds.chapter | default: 0 }} chapters, {{ stats.kinds.mastersthesis | default: 0 }} thesis</small>
+    </button>
+    <div class="metric">
+      <span>Citations</span><b>{{ stats.citations }}</b><small>Dimensions</small>
+    </div>
+    <div class="metric">
+      <span>h-index</span><b>{{ stats.h_index }}</b><small>Dimensions · {{ stats.covered }} works</small>
+    </div>
+    <button type="button" class="metric" data-filter="oa">
+      <span>Open access</span><b>{% if stats.oa_percent %}{{ stats.oa_percent }}%{% else %}—{% endif %}</b>
+      <small>{{ stats.oa }} of {{ stats.classified }} classified works</small>
+    </button>
+    <button type="button" class="metric" data-filter="first">
+      <span>First author</span><b>{{ stats.first }}</b><small>Includes the thesis</small>
+    </button>
+  </div>
+
+  <div class="chartpair">
+    <article>
+      <div class="minih"><h2>Citations by year</h2><small>Select a year to filter</small></div>
+      <div class="barset">
+        {% for bar in stats.annual %}
+          <button type="button" data-filter="cited:{{ bar.year }}" aria-label="Show works cited in {{ bar.year }}, {{ bar.count }} citations">
+            <span class="column" style="--height:{{ bar.percent }}%"><b>{{ bar.count }}</b></span><span>{{ bar.year }}</span>
+          </button>
+        {% endfor %}
+      </div>
+      <p class="chart-note">{{ stats.subtotal }} citations through {{ stats.through }}
+        {% for pair in stats.later %}
+          · <button type="button" class="textbutton" data-filter="cited:{{ pair[0] }}">{{ pair[1] }} citation{% unless pair[1] == 1 %}s{% endunless %} dated {{ pair[0] }}</button>
+        {% endfor %}
+      </p>
+    </article>
+    <article>
+      <div class="minih"><h2>Most cited</h2><small>Dimensions</small></div>
+      <div class="ranks">
+        {% for item in stats.top %}
+          <a class="rank" href="{{ item.url | relative_url }}" title="{{ item.title | escape }}">
+            <span>0{{ forloop.index }}</span><span>{{ item.label | escape }}</span>
+            <i aria-hidden="true" style="--ratio:{{ item.percent }}%"></i><b>{{ item.count }}</b>
+          </a>
+        {% endfor %}
+      </div>
+    </article>
+  </div>
+
+  <div class="geo-row">
+    {% include affiliations.svg %}
+    <div>
+      <div class="minih"><h2>Coauthor affiliations</h2><small>Works</small></div>
+      <div class="locs">
+        {% for place in stats.countries %}
+          <button type="button" data-filter="country:{{ place.code }}" data-location="{{ place.code }}">
+            <span>{{ place.name | escape }}</span><b>{{ place.count }}</b>
+          </button>
+        {% endfor %}
+      </div>
+      <p>Select a country to see the papers. The map covers {{ stats.verified }} works with verified affiliations. A paper can appear in more than one country.</p>
+    </div>
+  </div>
+
+  <details class="sources">
+    <summary>Sources and coverage · {{ site.data.dimensions.as_of | date: "%-d %b %Y" }}</summary>
+    <p>
+      The chart groups citations by the publication year of the citing paper. Select a year to see the count for each work.
+      {% if stats.later.size > 0 %}The total includes citations from papers dated after {{ stats.through }}, shown separately below the chart.{% endif %}
+      The <a href="https://www.dimensions.ai/">Dimensions</a> snapshot covers {{ stats.covered }} of {{ stats.works }} listed works.
+      One paper citing two of these works adds two citations. The h-index of {{ stats.h_index }} means {{ stats.h_index }} works have at least {{ stats.h_index }} citations each.
+    </p>
+    <p>
+      The badges show all-time counts. Live Dimensions badges may update before the weekly chart.
+      Google Scholar counts are separate. An arrow opens the source when a count is unavailable.
+    </p>
+    <p>
+      <a href="https://explore.openaire.eu/">OpenAIRE</a> classifies {{ stats.oa }} of {{ stats.classified }} reviewed works as open access.
+      The percentage excludes works without an access classification. The first-author total includes the single-author thesis.
+    </p>
+    <p>
+      The map counts each country once per paper, using the other authors’ published affiliations.
+      It excludes solo work and unverified affiliations.
+      Map outlines from <a href="https://www.naturalearthdata.com/">Natural Earth</a> via <a href="https://github.com/topojson/world-atlas">World Atlas</a>.
+    </p>
+  </details>
+</section>
