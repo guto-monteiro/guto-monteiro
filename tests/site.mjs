@@ -152,6 +152,23 @@ try {
   assert.equal(await background(), "rgb(25, 29, 27)");
   assert.equal(await page.locator('meta[name="citation_doi"]').getAttribute("content"), "10.1016/j.rhisph.2024.100905");
   assert.equal(JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent())["@type"], "ScholarlyArticle");
+  // Model the provider's fixed light popover while external requests are blocked.
+  await page.locator(".__dimensions_badge_embed__").evaluate((slot) => {
+    const link = document.createElement("a");
+    link.href = slot.parentNode.querySelector(".dimensions-link").href;
+    link.style.color = "#222";
+    const legend = document.createElement("div");
+    legend.className = "__dimensions_Badge_Legend";
+    legend.style.backgroundColor = "#f4f4f4";
+    const label = document.createElement("span");
+    label.textContent = "Total citations";
+    legend.append(label);
+    link.append(legend);
+    slot.append(link);
+  });
+  assert(await page.locator(".dimensions-name").isVisible());
+  assert(await page.locator(".dimensions-link").isHidden());
+  assert.equal(await page.locator(".__dimensions_Badge_Legend span").evaluate((span) => getComputedStyle(span).color), "rgb(34, 34, 34)");
   const bib = await page.request.get("/assets/bib/pgpg-finder.bib");
   assert.match(await bib.text(), /@article\{pellegrinetti2024pgpg_finder/);
   await page.locator("#light-toggle").click();

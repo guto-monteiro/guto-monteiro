@@ -46,8 +46,21 @@
 }
 .dimensions-metric {
   display: inline-flex;
+  gap: 0.4rem;
   align-items: center;
+  min-height: 26px;
+}
+.dimensions-name {
+  display: none;
+  color: var(--deep);
 }
 .dimensions-metric:has(.__dimensions_badge_embed__ :is(a[href], iframe, img, svg)) .dimensions-link {
   display: none;
+}
+.dimensions-metric:has(.__dimensions_badge_embed__ :is(a[href], iframe, img, svg)) .dimensions-name {
+  display: inline;
+}
+/* The widget has a light legend in both themes. Use its own text colour. */
+.citation-metrics .__dimensions_Badge_Legend span {
+  color: inherit;
 }
