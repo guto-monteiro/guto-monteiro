@@ -6,13 +6,51 @@
     toggle.classList.toggle("collapsed", !open);
     toggle.setAttribute("aria-expanded", String(open));
   }
-  toggle.addEventListener("click", () => expand(!menu.classList.contains("show")));
+  toggle.addEventListener("click", (event) => {
+    const opening = !menu.classList.contains("show");
+    expand(opening);
+    if (opening && event.detail === 0) menu.querySelector("a")?.focus({ preventScroll: true });
+  });
+  const nav = document.getElementById("navbar");
+  function dismiss(event) {
+    if (menu.classList.contains("show") && !nav.contains(event.target)) expand(false);
+  }
+  document.addEventListener("focusin", dismiss);
+  document.addEventListener("click", dismiss);
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) expand(false);
+  });
+  matchMedia("(min-width: 768px)").addEventListener("change", () => expand(false));
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && menu.classList.contains("show")) {
       expand(false);
       toggle.focus();
     }
   });
+
+  // The home page also contains the Research destination.
+  const research = document.getElementById("research");
+  const researchLink = menu.querySelector('a[href$="#research"]');
+  if (research && researchLink && research.closest(".research-home")) {
+    const last = document.querySelector(".research-home .spotlight") || research;
+    const brand = nav.querySelector(".navbar-brand");
+    function highlightResearch() {
+      const marker = brand.getBoundingClientRect().bottom + 28;
+      const active = research.getBoundingClientRect().top <= marker && last.getBoundingClientRect().bottom > marker;
+      if (active === researchLink.hasAttribute("aria-current")) return;
+      if (active) {
+        brand.removeAttribute("aria-current");
+        researchLink.setAttribute("aria-current", "location");
+      } else {
+        researchLink.removeAttribute("aria-current");
+        brand.setAttribute("aria-current", "page");
+      }
+    }
+    window.addEventListener("scroll", highlightResearch, { passive: true });
+    window.addEventListener("resize", highlightResearch);
+    window.addEventListener("load", highlightResearch);
+    highlightResearch();
+  }
 
   const dialog = document.getElementById("site-search");
   if (dialog) {
@@ -25,7 +63,9 @@
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase();
-    if (/Mac|iPhone|iPad/.test(navigator.platform)) document.getElementById("search-shortcut").textContent = "⌘ k";
+    const trigger = document.getElementById("search-toggle");
+    const keys = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K";
+    trigger.title = "Search site (" + keys + ")";
 
     function update() {
       const term = normalize(field.value.trim());
@@ -57,7 +97,7 @@
       dialog.showModal();
       field.focus();
     }
-    document.getElementById("search-toggle").addEventListener("click", open);
+    trigger.addEventListener("click", open);
     document.getElementById("close-search").addEventListener("click", () => dialog.close());
     field.addEventListener("input", update);
     dialog.addEventListener("click", (event) => {

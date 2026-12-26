@@ -98,11 +98,11 @@
 
   <link rel="icon" type="image/svg+xml" href="/assets/img/monteiro.svg?v=08d1a20aa610b14a">
 
-<link rel="stylesheet" href="/assets/css/main.css?v=2d864e4a2054c984">
+<link rel="stylesheet" href="/assets/css/main.css?v=ccbc2717cfe7382c">
 
   <link rel="stylesheet" href="/assets/css/projects.css?v=a93fb87c03f6b4f8">
 
-<link rel="stylesheet" href="/assets/css/research.css?v=17c4b1a19e2725ca">
+<link rel="stylesheet" href="/assets/css/research.css?v=a70475074ac72d00">
 
 
 <link rel="stylesheet" href="/assets/css/portfolio.css?v=38cb34092163588a">
@@ -124,36 +124,15 @@
     <!-- Header -->
     <header>
   <a class="visually-hidden-focusable skip-link" href="#main-content">Skip to content</a>
-  <!-- Nav Bar -->
-  <nav id="navbar" class="navbar navbar-light navbar-expand-md fixed-top" role="navigation">
+  <nav id="navbar" class="navbar navbar-light navbar-expand-md fixed-top" aria-label="Main">
     <div class="container">
-      <a class="navbar-brand title font-weight-lighter" href="/">
+      <a class="navbar-brand title font-weight-lighter" href="/" aria-label="Gabriel G. Monteiro home">
         <img src="/assets/img/monteiro.svg?v=08d1a20aa610b14a" width="29" height="29" alt="">
         Gabriel G. Monteiro
       </a>
-          
-            <!-- Toggle theme mode -->
-            <div class="toggle-container theme-switch">
-              <button id="light-toggle" type="button" aria-label="Change theme" title="Change theme">
-                <i class="ti ti-sun-moon" id="light-toggle-system"></i>
-                <i class="ti ti-moon-filled" id="light-toggle-dark"></i>
-                <i class="ti ti-sun-filled" id="light-toggle-light"></i>
-              </button>
-            </div>
-          
-      <!-- Navbar Toggle -->
-      <button class="navbar-toggler collapsed" type="button" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="visually-hidden">Toggle navigation</span>
-        <span class="icon-bar top-bar"></span>
-        <span class="icon-bar middle-bar"></span>
-        <span class="icon-bar bottom-bar"></span>
-      </button>
-
-      <div class="collapse navbar-collapse text-end" id="navbarNav">
+      <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-auto flex-nowrap">
-          <li class="nav-item">
-            <a class="nav-link" href="/">about</a>
-          </li>
+          
           
           
             
@@ -216,57 +195,68 @@
           
             
               
-              
-              <li class="nav-item">
-                <a class="nav-link" href="/blog/">blog</a>
-              </li>
-            
-          
-            
-          
-            
               
               
               <li class="nav-item">
-                <a class="nav-link" href="/publications/">publications</a>
+                <a class="nav-link" href="/#research" aria-current="location">Research</a>
               </li>
             
           
             
               
-              
-              <li class="nav-item active">
-                <a class="nav-link" href="/projects/">projects</a>
-              </li>
-            
-          
-            
               
               
               <li class="nav-item">
-                <a class="nav-link" href="/cv/">cv</a>
+                <a class="nav-link" href="/publications/">Publications</a>
               </li>
             
           
+            
+              
+              
+              
+              <li class="nav-item">
+                <a class="nav-link" href="/blog/">Journal</a>
+              </li>
+            
           
-            <!-- Search -->
-            <li class="nav-item">
-              <button id="search-toggle" type="button" aria-label="Search site" aria-haspopup="dialog" title="Search">
-                <span class="nav-link"><span id="search-shortcut">ctrl k</span> <i class="ti ti-search"></i></span>
-              </button>
-            </li>
+            
           
-
+            
+              
+              
+              
+              <li class="nav-item">
+                <a class="nav-link" href="/cv/">CV</a>
+              </li>
+            
+          
         </ul>
+      </div>
+      <div class="nav-tools">
+        
+          <button id="search-toggle" type="button" aria-label="Search site" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="Search site">
+            <i class="ti ti-search" aria-hidden="true"></i>
+          </button>
+        
+        
+          <button id="light-toggle" type="button" aria-label="Change theme" title="Change theme">
+            <i class="ti ti-sun-moon" id="light-toggle-system" aria-hidden="true"></i>
+            <i class="ti ti-moon-filled" id="light-toggle-dark" aria-hidden="true"></i>
+            <i class="ti ti-sun-filled" id="light-toggle-light" aria-hidden="true"></i>
+          </button>
+        
+        <button class="navbar-toggler collapsed" type="button" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="icon-bar top-bar"></span>
+          <span class="icon-bar middle-bar"></span>
+          <span class="icon-bar bottom-bar"></span>
+        </button>
       </div>
     </div>
   </nav>
   
-    <!-- Scrolling Progress Bar -->
     <progress id="progress" aria-label="Reading progress" value="0">
-      <div class="progress-container">
-        <span class="progress-bar"></span>
-      </div>
+      <div class="progress-container"><span class="progress-bar"></span></div>
     </progress>
   
 </header>
@@ -423,7 +413,7 @@
   
 
   
-    <h2>Related blog posts</h2>
+    <h2>Related journal entries</h2>
     <ul class="related">
       
         <li>
@@ -490,16 +480,16 @@
       <label id="search-label" for="site-query">Search this site</label>
       <button type="button" class="btn btn-sm btn-outline-secondary" id="close-search">Close</button>
     </div>
-    <input id="site-query" type="search" class="form-control" autocomplete="off" placeholder="Search pages, projects and posts" autofocus>
+    <input id="site-query" type="search" class="form-control" autocomplete="off" placeholder="Search projects, publications and journal entries" autofocus>
     <p id="search-status" role="status" class="visually-hidden"></p>
     <ul class="list-unstyled" id="search-results"></ul>
   </dialog>
-  <script defer src="/assets/js/search-data.js?v=1798303170"></script>
+  <script defer src="/assets/js/search-data.js?v=1798305763"></script>
 
 
   <a id="back-to-top" href="#main-content" aria-label="Back to top" hidden>↑</a>
 
-<script defer src="/assets/js/common.js?v=2c80e6725169520f"></script>
+<script defer src="/assets/js/common.js?v=97c02a2e081d8e9e"></script>
 
 
 
