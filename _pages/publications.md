@@ -1,20 +1,8 @@
 ---
-layout: page
+layout: publications
 permalink: /publications/
 title: publications
-description: Research articles and my master’s thesis, grouped by year.
 nav: true
 nav_order: 2
+description: Articles, book chapters and my master’s thesis, with study summaries, citations, code and datasets.
 ---
-
-<!-- _pages/publications.md -->
-
-<!-- Bibsearch Feature -->
-
-{% include bib_search.liquid %}
-
-<div id="publication-list" class="publications">
-
-{% bibliography %}
-
-</div>

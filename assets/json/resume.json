@@ -1,246 +1,555 @@
 {
   "basics": {
     "name": "Gabriel Gustavo Tavares Nunes Monteiro",
-    "label": "PhD researcher",
-    "image": "",
+    "label": "Biogeochemistry and complex environmental integration",
     "email": "gtavares@bgc-jena.mpg.de",
     "url": "https://guto-monteiro.com/",
-    "summary": "I study how soil microbial communities and dissolved organic matter change across seasons and soil depths in Amazonian ecosystems.",
+    "summary": "I study how water moves carbon and nutrients through Amazonian soils. I combine measurements of dissolved organic matter, microbial communities and gas fluxes to understand changes across seasons, soil depths and land uses.",
     "location": {
       "city": "Jena",
       "countryCode": "DE",
       "country": "Germany"
-    }
+    },
+    "profiles": [
+      {
+        "network": "ORCID",
+        "username": "0000-0003-0572-1731",
+        "url": "https://orcid.org/0000-0003-0572-1731"
+      },
+      {
+        "network": "Google Scholar",
+        "username": "bzC-S7MAAAAJ",
+        "url": "https://scholar.google.com/citations?user=bzC-S7MAAAAJ"
+      },
+      {
+        "network": "Lattes",
+        "username": "0588248847415219",
+        "url": "https://lattes.cnpq.br/0588248847415219"
+      },
+      {
+        "network": "GitHub",
+        "username": "guto-monteiro",
+        "url": "https://github.com/guto-monteiro"
+      },
+      {
+        "network": "Bluesky",
+        "username": "guto-monteiro.bsky.social",
+        "url": "https://bsky.app/profile/guto-monteiro.bsky.social"
+      }
+    ]
   },
   "work": [
     {
-      "name": "Max Planck Institute for Biogeochemistry",
-      "position": "PhD Researcher",
-      "url": "https://www.bgc-jena.mpg.de/en",
-      "startDate": "2025-09-01",
-      "endDate": "Ongoing",
-      "summary": "I study interactions between plants, soil microbes and organic matter in tropical forests.",
-      "highlights": ["Microbial Ecology", "Metabolomics"]
+      "name": "Max Planck Institute for Biogeochemistry, Jena, Germany",
+      "position": "Doctoral researcher in biogeochemistry",
+      "url": "https://www.bgc-jena.mpg.de/person/137723/4777761",
+      "startDate": "2025-09",
+      "summary": "I work with Gerd Gleixner’s Molecular Biogeochemistry group. At ATTO I link changes in soil moisture to dissolved organic matter and microbial communities. At AmazonFACE I study the movement of carbon and nutrients in soil water."
+    },
+    {
+      "name": "Max Planck Institute for Biogeochemistry, Jena, Germany",
+      "position": "Visiting researcher in molecular biogeochemistry",
+      "url": "https://guto-monteiro.com/blog/2024/blog-post-6/",
+      "startDate": "2024-06",
+      "endDate": "2024-12",
+      "summary": "Used Orbitrap mass spectrometry to characterize dissolved organic matter from litter and soil in Tomé-Açu agroforests with Gerd Gleixner."
+    },
+    {
+      "name": "Netherlands Institute of Ecology (NIOO-KNAW), Wageningen, Netherlands",
+      "position": "Research visit on plant–soil feedbacks",
+      "url": "https://guto-monteiro.com/blog/2024/blog-post-3/",
+      "startDate": "2024-06",
+      "endDate": "2024-06",
+      "summary": "Joined a Brazilian–Dutch exchange on soil communities and forest restoration hosted by Wim van der Putten."
+    },
+    {
+      "name": "Federal University of Pará, Belém, Brazil",
+      "position": "Undergraduate researcher in plant chemistry",
+      "url": "https://guto-monteiro.com/projects/peperomia/",
+      "startDate": "2021",
+      "endDate": "2022",
+      "summary": "Studied how root-associated bacteria affect volatile compounds in Peperomia with Joyce Kelly do Rosário da Silva."
+    },
+    {
+      "name": "Federal Rural University of the Amazon, Belém, Brazil",
+      "position": "Undergraduate researcher in plant physiology",
+      "url": "https://guto-monteiro.com/projects/cowpea/",
+      "startDate": "2019",
+      "endDate": "2021",
+      "summary": "Measured leaf gas exchange under water stress with Cândido Ferreira de Oliveira Neto."
     }
   ],
   "education": [
     {
+      "institution": "International Max Planck Research School for Global Biogeochemical Cycles, Jena, Germany",
+      "location": "Jena, Germany",
+      "url": "https://guto-monteiro.com/projects/atto/",
+      "area": "Biogeochemistry",
+      "studyType": "PhD research in progress",
+      "startDate": "2025",
+      "summary": "Seasonal changes in soil microbial communities and dissolved organic matter in the Amazon critical zone."
+    },
+    {
+      "institution": "Center for Nuclear Energy in Agriculture, University of São Paulo, Piracicaba, Brazil",
+      "location": "Piracicaba, Brazil",
+      "url": "https://doi.org/10.11606/D.64.2025.tde-09122025-102309",
+      "area": "Biology in Agriculture and Environment",
+      "studyType": "MSc in Sciences",
+      "startDate": "2022-11",
+      "endDate": "2025-07",
+      "summary": "Specialization in Biology in Agriculture and Environment. Defended a thesis on soil recovery in Amazonian agroforestry systems on 31 July 2025 under Siu Mui Tsai."
+    },
+    {
       "institution": "Federal Rural University of the Amazon, Belém, Brazil",
       "location": "Belém, Brazil",
-      "url": "https://novo.ufra.edu.br/",
+      "url": "https://bdta.ufra.edu.br/jspui/handle/123456789/2580",
       "area": "Agronomy",
-      "studyType": "B.Sc",
-      "startDate": "2017-06-24",
-      "endDate": "2022-06-01"
-    },
-    {
-      "institution": "University of São Paulo, Piracicaba, Brazil",
-      "location": "Piracicaba, Brazil",
-      "url": "https://www.usp.br/",
-      "area": "Environmental Sciences",
-      "studyType": "M.Sc",
-      "startDate": "2022-11-24",
-      "endDate": "2025-06-24"
-    },
-    {
-      "institution": "Max Planck Institute for Biogeochemistry, Jena, Germany",
-      "location": "Jena, Germany",
-      "url": "https://www.bgc-jena.mpg.de/en",
-      "area": "Biogeochemistry",
-      "studyType": "PhD",
-      "startDate": "2025-09-01",
-      "endDate": "Ongoing"
+      "studyType": "BSc",
+      "startDate": "2017",
+      "endDate": "2022",
+      "summary": "Studied methane oxidation in Amazonian floodplain soils with Vânia Neu and Acácio Aparecido Navarrete."
     }
   ],
-  "awards": [
+  "projects": [
     {
-      "title": "Best Poster – Research area: Soil Microbiology - 32º Brazilian Congress of Microbiology (CBM)",
-      "date": "2023-10-22",
-      "awarder": "Brazilian Society of Microbiology",
-      "summary": "Awarded for the best poster presented in the 32º Brazilian Congress of Microbiology"
+      "name": "ATTO",
+      "description": "How do wet and dry seasons change the molecules and microbes in Amazonian soils?",
+      "summary": "How do wet and dry seasons change the molecules and microbes in Amazonian soils?",
+      "roles": ["Doctoral research"],
+      "highlights": ["Uatumã, Amazonas"],
+      "url": "https://guto-monteiro.com/projects/atto/",
+      "startDate": "2025"
     },
     {
-      "title": "Commendation in recognition of the significant services rendered for the development of the State of Pará",
-      "date": "2019-10-12",
-      "awarder": "Legislative Assembly of the State of Pará",
-      "summary": "Awarded for contributions as an agronomy student for the State of Pará"
+      "name": "AmazonFACE",
+      "description": "What can soil water tell us about the forest’s response to rising atmospheric CO₂?",
+      "summary": "What can soil water tell us about the forest’s response to rising atmospheric CO₂?",
+      "roles": ["Research collaboration"],
+      "highlights": ["ZF-2, Amazonas"],
+      "url": "https://guto-monteiro.com/projects/amazonface/"
+    },
+    {
+      "name": "Amazonian agroforestry",
+      "description": "How far below the surface does soil recovery extend as cacao agroforests mature?",
+      "summary": "How far below the surface does soil recovery extend as cacao agroforests mature?",
+      "roles": ["Master’s research and BEPE"],
+      "highlights": ["Tomé-Açu, Pará"],
+      "url": "https://guto-monteiro.com/projects/agroforestry/",
+      "startDate": "2023",
+      "endDate": "2025"
+    },
+    {
+      "name": "Amazonian floodplains",
+      "description": "How do river chemistry and seasonal flooding shape methane cycling in floodplain soils?",
+      "summary": "How do river chemistry and seasonal flooding shape methane cycling in floodplain soils?",
+      "roles": ["Undergraduate research and collaboration"],
+      "highlights": ["Amazonas and Pará"],
+      "url": "https://guto-monteiro.com/projects/floodplains/"
+    },
+    {
+      "name": "Pará River estuary",
+      "description": "How do river flow and tides influence the movement of carbon and nitrogen?",
+      "summary": "How do river flow and tides influence the movement of carbon and nitrogen?",
+      "roles": ["Research collaboration"],
+      "highlights": ["Pará"],
+      "url": "https://guto-monteiro.com/projects/para-estuary/"
+    },
+    {
+      "name": "INCT–MRFor",
+      "description": "Can chemical and biological evidence help verify where forest and agricultural products come from?",
+      "summary": "Can chemical and biological evidence help verify where forest and agricultural products come from?",
+      "roles": ["Research network"],
+      "highlights": ["Brazil"],
+      "url": "https://guto-monteiro.com/projects/mrfor/"
+    },
+    {
+      "name": "Maize and drought",
+      "description": "Can root bacteria and plant hormones help maize cope with drought?",
+      "summary": "Can root bacteria and plant hormones help maize cope with drought?",
+      "roles": ["Research team member"],
+      "highlights": ["Belém, Pará"],
+      "url": "https://guto-monteiro.com/projects/maize/",
+      "startDate": "2021",
+      "endDate": "2023"
+    },
+    {
+      "name": "Peperomia volatiles",
+      "description": "How do bacteria around the roots of Peperomia rotundifolia change the compounds it releases?",
+      "summary": "How do bacteria around the roots of Peperomia rotundifolia change the compounds it releases?",
+      "roles": ["Undergraduate research"],
+      "highlights": ["Belém, Pará"],
+      "url": "https://guto-monteiro.com/projects/peperomia/",
+      "startDate": "2021",
+      "endDate": "2022"
+    },
+    {
+      "name": "Cowpea physiology",
+      "description": "How do cowpea plants conserve water while maintaining photosynthesis?",
+      "summary": "How do cowpea plants conserve water while maintaining photosynthesis?",
+      "roles": ["Undergraduate research"],
+      "highlights": ["Belém, Pará"],
+      "url": "https://guto-monteiro.com/projects/cowpea/",
+      "startDate": "2020",
+      "endDate": "2021"
+    }
+  ],
+  "grants": [
+    {
+      "title": "FAPESP research internship abroad (BEPE) · 2024/02443-1",
+      "organization": "Max Planck Institute for Biogeochemistry",
+      "startDate": "2024-06",
+      "endDate": "2024-12",
+      "url": "https://bv.fapesp.br/en/bolsas/217103/trees-microbes-and-molecules-understanding-the-role-of-tree-biodiversity-in-the-microbial-carbon-flu/",
+      "summary": "Trees, microbes and molecules. Research stay within the master’s project on Amazonian agroforestry."
+    },
+    {
+      "title": "FAPESP master’s scholarship · 2023/07080-1",
+      "organization": "CENA, University of São Paulo",
+      "startDate": "2023-11",
+      "endDate": "2025-05",
+      "url": "https://bv.fapesp.br/en/bolsas/213409/agroforestry-systems-as-an-alternative-for-the-restoration-of-the-biological-potential-of-amazonian-/",
+      "summary": "Soil recovery in Amazonian agroforests within Siu Mui Tsai’s FAPESP–JST collaboration AGROBIOFOR (2022/13186-4)."
+    },
+    {
+      "title": "CNPq undergraduate research scholarship",
+      "organization": "Federal University of Pará",
+      "startDate": "2021",
+      "endDate": "2022",
+      "url": "https://guto-monteiro.com/projects/peperomia/",
+      "summary": "Secondary metabolites in the pepper family and interactions with root microorganisms."
+    },
+    {
+      "title": "CNPq undergraduate research scholarship",
+      "organization": "Federal Rural University of the Amazon",
+      "startDate": "2019",
+      "endDate": "2021",
+      "url": "https://guto-monteiro.com/projects/cowpea/",
+      "summary": "Plant hormones and root bacteria in cowpea responses to water stress."
     }
   ],
   "publications": [
     {
-      "name": "Land-use intensification reshapes microbial phosphorus cycling, organic matter composition and phosphorus fractions in Amazonian soils",
+      "name": "Land-use intensification reshapes microbial phosphorus cycling, organic matter composition, and phosphorus fractions in Amazonian soils",
       "publisher": "ISME Communications",
       "releaseDate": "2026-02-24",
-      "url": "https://academic.oup.com/ismecommun/article/6/1/ycag027/8495790",
-      "summary": ""
+      "releaseDatePrecision": "day",
+      "url": "https://doi.org/10.1093/ismeco/ycag027",
+      "summary": "We compared phosphorus pools, organic compounds and microbial communities in primary forest, agroforest and a fertilized citrus plantation in the Amazon. Agroforest soils retained many forest characteristics, while citrus soils contained more phosphorus across all fractions and less organic matter at depth."
     },
     {
-      "name": "Denitrifying microbial genes quantification attests inference for potential N2O emissions in sugarcane soils by enzymatic bioanalysis",
+      "name": "Agroforestry systems as an alternative for the restoration of the biological potential of Amazonian soils",
+      "publisher": "Universidade de São Paulo",
+      "releaseDate": "2025-07-31",
+      "releaseDatePrecision": "day",
+      "releaseDateNote": "Date of the thesis defence at the University of São Paulo.",
+      "url": "https://doi.org/10.11606/D.64.2025.tde-09122025-102309",
+      "summary": "In Tomé-Açu, I compared pasture, cacao agroforests of three ages and primary forest. The oldest agroforest held about 45% more carbon than pasture, although its carbon stock remained below that of primary forest. Soil health scores most closely resembled forest values in the upper ten centimetres."
+    },
+    {
+      "name": "Evaluation of the red rice imbibition time under different fertilizing sources",
+      "publisher": "Revista Engenharia na Agricultura",
+      "releaseDate": "2025-03-18",
+      "releaseDatePrecision": "day",
+      "url": "https://doi.org/10.13083/reveng.v33i1.20073",
+      "summary": "We compared how long red rice seeds soaked in water before germination and how two nutrient sources affected seedling growth. Longer soaking increased germination and biomass, with the largest growth response in seedlings receiving a complete nutrient solution."
+    },
+    {
+      "name": "Denitrifying microbial genes quantification attests inference for potential N₂O emissions in sugarcane soils by enzymatic bioanalysis",
       "publisher": "Frontiers in Soil Science",
-      "releaseDate": "2024-12-08",
-      "url": "https://www.frontiersin.org/journals/soil-science/articles/10.3389/fsoil.2024.1501368/full",
-      "summary": ""
+      "releaseDate": "2024-12-09",
+      "releaseDatePrecision": "day",
+      "url": "https://doi.org/10.3389/fsoil.2024.1501368",
+      "summary": "We compared soil enzyme activity with genes involved in denitrification across sugarcane fields in the rainy and dry seasons. Higher enzyme activity coincided with fewer copies of two denitrification genes. These associations provide indirect evidence about nitrous oxide production and consumption in soil."
     },
     {
       "name": "Bacterial Resilience and Community Shifts Under 11 Draining-Flooding Cycles in Rice Soils",
       "publisher": "Microbial Ecology",
       "releaseDate": "2024-11-28",
-      "url": "https://link.springer.com/article/10.1007/s00248-024-02468-y",
-      "summary": ""
+      "releaseDatePrecision": "day",
+      "url": "https://doi.org/10.1007/s00248-024-02468-y",
+      "summary": "We followed soil bacteria through eleven cycles of flooding and drainage in Brazilian rice soils. The communities initially recovered after disturbance, but repeated cycles gradually changed which bacteria were present while overall diversity persisted."
     },
     {
       "name": "Differential effects of fresh and composted organic wastes on soil bacterial community and maize growth",
       "publisher": "Applied Soil Ecology",
       "releaseDate": "2024-10-30",
+      "releaseDatePrecision": "day",
       "url": "https://doi.org/10.1016/j.apsoil.2024.105715",
-      "summary": ""
+      "summary": "We compared fresh and composted organic amendments in two soils planted with maize. Fresh materials generally supported greater plant growth and nutrient uptake, while composted materials produced a larger increase in soil bacterial diversity."
     },
     {
       "name": "Arbuscular mycorrhizal fungi and plant growth-promoting rhizobacteria promoted changes in plant metabolism and the volatile profile of Piper callosum Ruiz & Pav",
       "publisher": "South African Journal of Botany",
       "releaseDate": "2024-10-15",
+      "releaseDatePrecision": "day",
       "url": "https://doi.org/10.1016/j.sajb.2024.10.012",
-      "summary": ""
+      "summary": "We studied how two groups of root microorganisms affect growth and leaf chemistry in Piper callosum, an aromatic Amazonian shrub. Both fungal and bacterial treatments promoted growth, while the relative amounts of volatile compounds varied with treatment and time."
+    },
+    {
+      "name": "Azospirillum brasilense and jasmonic acid as mitigators of water stress in creole corn plants",
+      "publisher": "Agronomía Colombiana",
+      "releaseDate": "2024-08-31",
+      "releaseDatePrecision": "day",
+      "url": "https://doi.org/10.15446/agron.colomb.v42n2.100956",
+      "summary": "We tested how a root-associated bacterium and jasmonic acid affected reproductive development in creole maize under three irrigation levels. The interaction between treatments was clearest at the intermediate irrigation level, where tassel and ear traits responded to water stress."
+    },
+    {
+      "name": "Leaf gas exchange and water relations in two assai cultivars submitted to water-deficit",
+      "publisher": "Revista Brasileira de Fruticultura",
+      "releaseDate": "2024-06-07",
+      "releaseDatePrecision": "day",
+      "url": "https://doi.org/10.1590/0100-29452024716",
+      "summary": "Two açaí cultivars bred for upland Amazonian farms showed similar declines in carbon uptake and water loss under drought. BRS-Pai d’Égua maintained higher intrinsic water use efficiency than BRS-Pará under water stress."
     },
     {
       "name": "PGPg_finder: A comprehensive and user-friendly pipeline for identifying plant growth-promoting genes in genomic and metagenomic data",
       "publisher": "Rhizosphere",
-      "releaseDate": "2024-05-24",
+      "releaseDate": "2024-05-23",
+      "releaseDatePrecision": "day",
       "url": "https://doi.org/10.1016/j.rhisph.2024.100905",
-      "summary": ""
+      "summary": "We developed a tool to compare genes linked to plant growth across individual bacterial genomes and mixed soil communities. Tests on five bacterial strains and soils from Amazonian forest and pasture showed how these organisms differ in their potential to acquire nutrients and cope with stress."
     },
     {
       "name": "Nitrogen metabolism in maize plants submitted to drought, brassinosteroids and azospirillum",
       "publisher": "Brazilian Journal of Biology",
-      "releaseDate": "2023-09-09",
-      "url": "https://www.scielo.br/j/bjb/a/wZMLPBN8GNWQQznJknwXFVm/?lang=en",
-      "summary": ""
+      "releaseDate": "2023-11-03",
+      "releaseDatePrecision": "day",
+      "url": "https://doi.org/10.1590/1519-6984.276264",
+      "summary": "We measured how maize plants processed nitrogen under drought, with and without bacterial inoculation and a plant hormone treatment. Water stress lowered protein content and nitrate reductase activity in roots and leaves while raising the concentrations of several amino acids."
     },
     {
       "name": "Does silicon attenuate PEG 6000-induced water deficit in germination and growth initial the seedlings corn",
       "publisher": "Brazilian Journal of Biology",
-      "releaseDate": "2024-02-27",
-      "url": "https://www.scielo.br/j/bjb/a/6JMsgQKxQnN8QHhpPHhyQsp/?lang=en",
-      "summary": ""
+      "releaseDate": "2023-05-29",
+      "releaseDatePrecision": "day",
+      "url": "https://doi.org/10.1590/1519-6984.265991",
+      "summary": "We tested whether calcium silicate could protect maize seeds and seedlings from simulated water stress. Germination and seedling growth declined as water became less available, and silicon did not relieve the stress at the concentrations tested."
     },
     {
       "name": "Molecular evidence for stimulation of methane oxidation in Amazonian floodplains by ammonia-oxidizing communities",
       "publisher": "Frontiers in Microbiology",
       "releaseDate": "2022-08-01",
-      "url": "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2022.913453/full",
-      "summary": ""
+      "releaseDatePrecision": "day",
+      "url": "https://doi.org/10.3389/fmicb.2022.913453",
+      "summary": "In the Tocantins floodplain, we found more nitrogen-dependent methane oxidizers during flooding. Their abundance tracked that of ammonia oxidizers in the flooded season, suggesting a link between nitrogen transformations and methane consumption in oxygen-poor soils."
     },
     {
-      "name": "Mitigation of the effects of salt stress in cowpea bean through the exogenous application of brassinosteroid",
+      "name": "Mitigation of the effects of salt stress in cowpea bean through the exogenous aplication of brassinosteroid",
       "publisher": "Brazilian Journal of Biology",
-      "releaseDate": "2022-05-27",
-      "url": "https://www.scielo.br/j/bjb/a/gGrxFdSw5fgjgGfsC8rV43y/?lang=en",
-      "summary": ""
+      "releaseDate": "2022-07-15",
+      "releaseDatePrecision": "day",
+      "url": "https://doi.org/10.1590/1519-6984.260818",
+      "summary": "We examined how a plant hormone affected cowpea seedlings exposed to salt. The lower of two hormone doses gave the most consistent protection, with improvements in leaf retention and cell membrane integrity."
+    },
+    {
+      "name": "Azospirillum Brasilense e ácido jasmônico como atenuadores na produtividade de espigas de milho crioulo sob diferentes regimes hídrico",
+      "publisher": "Revista Ibero-Americana de Ciências Ambientais",
+      "releaseDate": "2022-07-02",
+      "releaseDatePrecision": "day",
+      "url": "https://doi.org/10.6008/CBPC2179-6858.2022.001.0005",
+      "summary": "We measured ear development, grain number and grain mass in creole maize under three irrigation regimes. The combination of bacterial inoculation and jasmonic acid showed the strongest interaction at intermediate water availability, with weaker responses under severe water stress."
+    },
+    {
+      "name": "Growth and physiology of maize plants subjected to water deficit and to different brassinosteroid and azospirillum concentrations",
+      "publisher": "Australian Journal of Crop Science",
+      "releaseDate": "2022-03-01",
+      "releaseDatePrecision": "month",
+      "releaseDateDisplay": "March 2022",
+      "releaseDateNote": "The publisher gives only March 2022. The ISO date uses the first day of the month as indexed by Crossref in ORCID.",
+      "releaseDateSource": "https://www.cropj.com/march2022.html",
+      "url": "https://doi.org/10.21475/ajcs.22.16.03.p3381",
+      "summary": "We studied maize growth, leaf water status and photosynthetic pigments under drought. Among plants grown with limited water and inoculated with Azospirillum, the hormone dose associated with the most chlorophyll differed from the dose associated with the highest leaf water content."
+    },
+    {
+      "name": "Influence of Heavy Metals on the Nitrogen Metabolism in Plants",
+      "publisher": "Nitrogen in Agriculture – Physiological, Agricultural and Ecological Aspects",
+      "releaseDate": "2021-08-04",
+      "releaseDatePrecision": "day",
+      "url": "https://doi.org/10.5772/intechopen.97759",
+      "summary": "This chapter reviews how exposure to heavy metals can disrupt nitrogen use in plants. It traces nitrogen from the uptake of nitrate and ammonium through the reactions that incorporate it into organic molecules."
+    },
+    {
+      "name": "Licor funcional a base de umbu (Spondias tuberosa Arruda) e microalga (Spirulina spp.)",
+      "publisher": "Research, Society and Development",
+      "releaseDate": "2021-03-21",
+      "releaseDatePrecision": "day",
+      "url": "https://doi.org/10.33448/rsd-v10i3.13557",
+      "summary": "We compared eight liqueur formulations made from the leaves or fruit pulp of umbu, a tree native to the Caatinga, with added Spirulina. Both groups were acidic, with average pH values close to 3."
+    },
+    {
+      "name": "Promotion of Nitrogen Assimilation by Plant Growth-Promoting Rhizobacteria",
+      "publisher": "Nitrogen in Agriculture – Physiological, Agricultural and Ecological Aspects",
+      "releaseDate": "2021-03-09",
+      "releaseDatePrecision": "day",
+      "url": "https://doi.org/10.5772/intechopen.96634",
+      "summary": "How do root bacteria help crops make better use of nitrogen? We review how bacteria fix atmospheric nitrogen and how bacterial hormones change root growth, influencing how much nitrogen plants can take up."
+    }
+  ],
+  "presentations": [
+    {
+      "name": "Drivers of microbial carbon fixation pathways in Theobroma grandiflorum agroforestry systems in the Amazon",
+      "organization": "6th Plant Microbiome Symposium, Antequera, Spain",
+      "period": "Nov 2025",
+      "url": "https://uspaberta.ime.usp.br/docentes/8995966854347034",
+      "summary": "Co-author of a conference contribution led by Guilherme Lucio Martins."
+    },
+    {
+      "name": "Organic phosphorus cycling by soil microbiota is crucial to maintaining sustainable agricultural systems in the Amazon",
+      "organization": "EGU General Assembly, Vienna, Austria",
+      "period": "Apr–May 2025",
+      "url": "https://doi.org/10.5194/egusphere-egu25-232",
+      "summary": "Co-author of abstract EGU25-232, led by Guilherme Martins."
+    },
+    {
+      "name": "Flooded forests and flowing waters",
+      "organization": "19th International Symposium on Microbial Ecology, Cape Town, South Africa",
+      "period": "Aug 2024",
+      "url": "https://guto-monteiro.com/assets/pdf/Poster_ISME.pdf",
+      "summary": "Presented a poster on how river type shapes microbial diversity in Amazonian floodplain soils."
+    },
+    {
+      "name": "Beneath the agroforest floor",
+      "organization": "5th Plant Microbiome Symposium, Amsterdam, Netherlands",
+      "period": "Jun 2024",
+      "url": "https://guto-monteiro.com/assets/pdf/Poster_PMS.pdf",
+      "summary": "Presented a poster on litter-associated fungi in eastern Amazonian agroforests."
+    },
+    {
+      "name": "Active anaerobic oxidation of methane in Amazonian floodplains",
+      "organization": "32nd Brazilian Congress of Microbiology, Foz do Iguaçu, Brazil",
+      "period": "Oct 2023",
+      "url": "https://guto-monteiro.com/assets/pdf/Poster_CBM-2.pdf",
+      "summary": "Presented a poster on possible links between methane and nitrogen cycling."
+    },
+    {
+      "name": "Methane metabolism in Amazonian floodplain soils",
+      "organization": "32nd Brazilian Congress of Microbiology, Foz do Iguaçu, Brazil",
+      "period": "Oct 2023",
+      "url": "https://guto-monteiro.com/assets/pdf/Poster_CBM-1.pdf",
+      "summary": "Presented a poster on microbial responses to four carbon sources in anaerobic incubations."
+    },
+    {
+      "name": "Volatile organic compounds produced by Peperomia rotundifolia during inoculation with Rhodococcus pedocola",
+      "organization": "9th Brazilian Conference on Natural Products",
+      "period": "2023",
+      "url": "https://proceedings.science/bcnp-series/bcnp-2023/papers/volatile-organic-compounds-produced-by-peperomia-rotundifolia-during-inoculation?lang=en",
+      "summary": "Co-author of a poster led by Suzana Kaory Guimarães Inoue."
+    },
+    {
+      "name": "Using 24-epibrassinolide to mitigate water stress in cowpea",
+      "organization": "IV Integra UFRA, online",
+      "period": "2021",
+      "url": "https://doity.com.br/anais/integra-ufra-2021/trabalho/201530",
+      "summary": "First-author conference abstract."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Best poster in soil microbiology",
+      "date": "2023-10",
+      "awarder": "Brazilian Society of Microbiology, Foz do Iguaçu, Brazil",
+      "summary": "32nd Brazilian Congress of Microbiology.",
+      "url": "https://guto-monteiro.com/assets/pdf/Best_poster_award.pdf"
+    },
+    {
+      "title": "Commendation for service to the State of Pará",
+      "date": "2019-10",
+      "awarder": "Legislative Assembly of the State of Pará, Brazil",
+      "url": "https://www.alepa.pa.gov.br/Comunicacao/Noticia/9887"
+    }
+  ],
+  "training": [
+    {
+      "name": "NOMAD Summer School",
+      "organization": "Tjärnö Marine Laboratory, Sweden",
+      "period": "Jun 2025",
+      "url": "https://guto-monteiro.com/blog/2025/blog-post-8/",
+      "summary": "Fluorescence spectroscopy and high-resolution mass spectrometry of organic matter."
+    },
+    {
+      "name": "DNA stable isotope probing",
+      "organization": "CENA, University of São Paulo, Piracicaba, Brazil",
+      "period": "Mar 2025",
+      "url": "https://guto-monteiro.com/blog/2025/blog-post-7/",
+      "summary": "Practical training in ¹³C labelling and tracing microbial carbon assimilation with researchers from École Centrale de Lyon."
+    },
+    {
+      "name": "8th EBAME Workshop on Microbial Ecogenomics",
+      "organization": "Brest, France",
+      "period": "Oct 2023",
+      "url": "https://guto-monteiro.com/blog/2023/blog-post-2/"
+    },
+    {
+      "name": "1st INCT–MRFor Workshop on Forensic Metrology",
+      "organization": "ZF-2 Research Station, Amazonas, Brazil",
+      "period": "2023",
+      "url": "https://guto-monteiro.com/projects/mrfor/"
+    },
+    {
+      "name": "School in Agricultural Microbiology",
+      "organization": "Jaboticabal, São Paulo, Brazil",
+      "period": "2023",
+      "summary": "Microorganisms and sustainability."
     }
   ],
   "skills": [
     {
-      "name": "Field sampling",
-      "level": "Master",
-      "icon": "fa-solid fa-hashtag",
-      "keywords": ["Soil, water, and gas sampling (floodplains, rivers, and land)."]
-    },
-    {
-      "name": "Biogeochemistry",
-      "level": "Master",
-      "icon": "fa-solid fa-hashtag",
+      "name": "Environmental data integration",
       "keywords": [
-        "Soil and plant elemental analysis",
-        "Total organic carbon (TOC) analysis",
-        "13C and 15N IRMS analysis",
-        "Soil organic matter fractioning",
-        "Soil dissolved organic matter extraction",
-        "High-Resolution Mass Spectrometry",
-        "Greenhouse gas collection in water and soil (field static chambers)"
-      ]
-    },
-    {
-      "name": "Plant physiology and biochemistry",
-      "level": "Master",
-      "icon": "fa-solid fa-hashtag",
-      "keywords": [
-        "Leaf gas exchange (Infrared Gas Analysis)",
-        "Leaf chlorophyll A fluorescence",
-        "Leaf water potential",
-        "Leaf osmotic potential",
-        "Sugar extraction and quantification",
-        "GC-MS analysis of plant volatile organic compounds"
-      ]
-    },
-    {
-      "name": "Soil ecology and Molecular biology",
-      "level": "Master",
-      "icon": "fa-solid fa-hashtag",
-      "keywords": [
-        "Extracellular enzyme activity",
-        "DNA extraction",
-        "qPCR",
-        "Next-generation high-throughput amplicon sequencing",
-        "Next-generation high-throughput metagenome sequencing"
-      ]
-    },
-    {
-      "name": "Data analysis",
-      "level": "Master",
-      "icon": "fa-solid fa-hashtag",
-      "keywords": [
-        "R programming",
-        "Python",
-        "Big data univariate and multivariate data analysis",
-        "Greenhouse gases time series data analysis",
+        "Soil water chemistry",
+        "Microbial profiles",
+        "Stable isotopes",
+        "Gas fluxes",
+        "Multivariate analysis",
+        "Time series",
         "Data visualization",
-        "Bioinformatics"
+        "R",
+        "Python"
       ]
+    },
+    {
+      "name": "Molecular and isotope biogeochemistry",
+      "keywords": [
+        "High-resolution mass spectrometry",
+        "¹³C and ¹⁵N isotope ratio mass spectrometry",
+        "Elemental analysis",
+        "Total organic carbon",
+        "Soil organic matter fractionation"
+      ]
+    },
+    {
+      "name": "Field measurements",
+      "keywords": ["Soil, litter, water and gas sampling", "Greenhouse gas flux measurements with static chambers"]
+    },
+    {
+      "name": "Soil microbial ecology",
+      "keywords": ["Extracellular enzyme assays", "DNA extraction", "Quantitative PCR", "Amplicon sequencing", "Metagenomics"]
+    },
+    {
+      "name": "Plant ecophysiology",
+      "keywords": ["Leaf gas exchange", "Chlorophyll fluorescence", "Plant water relations", "Sugar assays", "GC–MS of volatile compounds"]
     }
   ],
   "languages": [
     {
       "language": "Portuguese",
-      "fluency": "Native speaker",
-      "icon": ""
+      "fluency": "Native"
     },
     {
       "language": "English",
-      "fluency": "Fluent",
-      "icon": ""
+      "fluency": "Full professional proficiency"
     }
   ],
   "interests": [
     {
-      "name": "Soil microbial ecology and biogeochemistry",
-      "icon": "fa-solid fa-tag",
+      "name": "Biogeochemistry and complex environmental integration",
       "keywords": [
+        "Carbon and nutrient cycling",
+        "Dissolved organic matter",
         "Soil microbial ecology",
-        "Molecular Biology",
-        "Molecular Biogeochemistry",
-        "Bioinformatics",
-        "Chemoinformatics",
-        "Metagenomics",
-        "Metabolomics"
+        "Amazonian forests and floodplains",
+        "Agroforestry"
       ]
-    }
-  ],
-  "projects": [
-    {
-      "name": "Agroforestry systems as an alternative for the restoration of the biological potential of Amazonian soils",
-      "summary": "How can agroforests improve soil quality in the Amazon?",
-      "highlights": ["Agroforests", "Amazon Rainforest"],
-      "startDate": "2022-11-24",
-      "endDate": "2025-06-24",
-      "url": "https://bv.fapesp.br/en/bolsas/213409/agroforestry-systems-as-an-alternative-for-the-restoration-of-the-biological-potential-of-amazonian-/"
-    },
-    {
-      "name": "Trees, microbes, and molecules: Understanding the role of tree biodiversity in the microbial carbon fluxes of Amazonian agroforest soils",
-      "summary": "What are the molecules behind the above-belowground interactions?",
-      "highlights": ["Agroforests", "Amazon Rainforest"],
-      "startDate": "2024-06-01",
-      "endDate": "2024-12-01",
-      "url": "https://bv.fapesp.br/en/bolsas/217103/trees-microbes-and-molecules-understanding-the-role-of-tree-biodiversity-in-the-microbial-carbon-flu/"
     }
   ]
 }

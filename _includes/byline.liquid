@@ -1,0 +1,24 @@
+<div class="auth">
+  {% assign n_authors = include.paper.authors | size %}
+  {% capture full_byline %}
+    {%- for author in include.paper.authors -%}
+      {%- if forloop.index0 == include.paper.me -%}
+        <span class="me">{{ author | escape }}</span>
+      {%- else -%}
+        {{ author | escape }}
+      {%- endif -%}
+      {%- unless forloop.last -%}, {% endunless %}
+    {%- endfor -%}
+  {% endcapture %}
+  {% if include.compact and n_authors > 3 %}
+    {% assign my_index = include.paper.me %}
+    {% assign last_index = n_authors | minus: 1 %}
+    {% if my_index > 0 %}{{ include.paper.authors | first | escape }}{% if my_index > 1 %} … {% else %}, {% endif %}{% endif %}<span class="me">{{ include.paper.authors[my_index] | escape }}</span>{% if my_index < last_index %} et al.{% endif %}
+    <details class="more-authors">
+      <summary>All {{ n_authors }} authors</summary>
+      <span class="allnames">{{ full_byline }}</span>
+    </details>
+  {% else %}
+    {{ full_byline }}
+  {% endif %}
+</div>

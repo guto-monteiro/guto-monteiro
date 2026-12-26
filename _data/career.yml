@@ -1,0 +1,190 @@
+# The CV layout reads projects and publications directly from the two Jekyll collections.
+name: Gabriel Gustavo Tavares Nunes Monteiro
+identity: Biogeochemistry and complex environmental integration
+sections:
+  - key: positions
+    title: Academic positions
+    anchor: work
+    entries:
+      - date: Sep 2025–present
+        title: Doctoral researcher in biogeochemistry
+        org: Max Planck Institute for Biogeochemistry, Jena, Germany
+        detail: I work with Gerd Gleixner’s Molecular Biogeochemistry group. At ATTO I link changes in soil moisture to dissolved
+          organic matter and microbial communities. At AmazonFACE I study the movement of carbon and nutrients in soil water.
+        url: https://www.bgc-jena.mpg.de/person/137723/4777761
+      - date: 2021–2022
+        title: Undergraduate researcher in plant chemistry
+        org: Federal University of Pará, Belém, Brazil
+        detail: Studied how root-associated bacteria affect volatile compounds in Peperomia with Joyce Kelly do Rosário da
+          Silva.
+        url: /projects/peperomia/
+      - date: 2019–2021
+        title: Undergraduate researcher in plant physiology
+        org: Federal Rural University of the Amazon, Belém, Brazil
+        detail: Measured leaf gas exchange under water stress with Cândido Ferreira de Oliveira Neto.
+        url: /projects/cowpea/
+  - key: education
+    title: Education
+    entries:
+      - date: 2025–present
+        title: PhD research in biogeochemistry
+        org: International Max Planck Research School for Global Biogeochemical Cycles, Jena, Germany
+        detail: Seasonal changes in soil microbial communities and dissolved organic matter in the Amazon critical zone.
+        url: /projects/atto/
+      - date: Nov 2022–Jul 2025
+        title: MSc in Sciences
+        org: Center for Nuclear Energy in Agriculture, University of São Paulo, Piracicaba, Brazil
+        detail: Specialization in Biology in Agriculture and Environment. Defended a thesis on soil recovery in Amazonian
+          agroforestry systems on 31 July 2025 under Siu Mui Tsai.
+        url: https://doi.org/10.11606/D.64.2025.tde-09122025-102309
+      - date: 2017–2022
+        title: BSc in Agronomy
+        org: Federal Rural University of the Amazon, Belém, Brazil
+        detail: Studied methane oxidation in Amazonian floodplain soils with Vânia Neu and Acácio Aparecido Navarrete.
+        url: https://bdta.ufra.edu.br/jspui/handle/123456789/2580
+  - key: international
+    title: International research experience
+    entries:
+      - date: Jun–Dec 2024
+        title: Visiting researcher in molecular biogeochemistry
+        org: Max Planck Institute for Biogeochemistry, Jena, Germany
+        detail: Used Orbitrap mass spectrometry to characterize dissolved organic matter from litter and soil in Tomé-Açu
+          agroforests with Gerd Gleixner.
+        url: /blog/2024/blog-post-6/
+      - date: Jun 2024
+        title: Research visit on plant–soil feedbacks
+        org: Netherlands Institute of Ecology (NIOO-KNAW), Wageningen, Netherlands
+        detail: Joined a Brazilian–Dutch exchange on soil communities and forest restoration hosted by Wim van der Putten.
+        url: /blog/2024/blog-post-3/
+  - key: projects
+    title: Research projects
+  - key: grants
+    title: Grants and scholarships
+    entries:
+      - date: Jun–Dec 2024
+        title: FAPESP research internship abroad (BEPE) · 2024/02443-1
+        org: Max Planck Institute for Biogeochemistry
+        detail: Trees, microbes and molecules. Research stay within the master’s project on Amazonian agroforestry.
+        url: https://bv.fapesp.br/en/bolsas/217103/trees-microbes-and-molecules-understanding-the-role-of-tree-biodiversity-in-the-microbial-carbon-flu/
+      - date: Nov 2023–May 2025
+        title: FAPESP master’s scholarship · 2023/07080-1
+        org: CENA, University of São Paulo
+        detail: Soil recovery in Amazonian agroforests within Siu Mui Tsai’s FAPESP–JST collaboration AGROBIOFOR (2022/13186-4).
+        url: https://bv.fapesp.br/en/bolsas/213409/agroforestry-systems-as-an-alternative-for-the-restoration-of-the-biological-potential-of-amazonian-/
+      - date: 2021–2022
+        title: CNPq undergraduate research scholarship
+        org: Federal University of Pará
+        detail: Secondary metabolites in the pepper family and interactions with root microorganisms.
+        url: /projects/peperomia/
+      - date: 2019–2021
+        title: CNPq undergraduate research scholarship
+        org: Federal Rural University of the Amazon
+        detail: Plant hormones and root bacteria in cowpea responses to water stress.
+        url: /projects/cowpea/
+  - key: publications
+    title: Publications
+  - key: presentations
+    title: Conference contributions and posters
+    entries:
+      - date: Nov 2025
+        title: Drivers of microbial carbon fixation pathways in Theobroma grandiflorum agroforestry systems in the Amazon
+        org: 6th Plant Microbiome Symposium, Antequera, Spain
+        detail: Co-author of a conference contribution led by Guilherme Lucio Martins.
+        url: https://uspaberta.ime.usp.br/docentes/8995966854347034
+      - date: Apr–May 2025
+        title: Organic phosphorus cycling by soil microbiota is crucial to maintaining sustainable agricultural systems in
+          the Amazon
+        org: EGU General Assembly, Vienna, Austria
+        detail: Co-author of abstract EGU25-232, led by Guilherme Martins.
+        url: https://doi.org/10.5194/egusphere-egu25-232
+      - date: Aug 2024
+        title: Flooded forests and flowing waters
+        org: 19th International Symposium on Microbial Ecology, Cape Town, South Africa
+        detail: Presented a poster on how river type shapes microbial diversity in Amazonian floodplain soils.
+        url: /assets/pdf/Poster_ISME.pdf
+      - date: Jun 2024
+        title: Beneath the agroforest floor
+        org: 5th Plant Microbiome Symposium, Amsterdam, Netherlands
+        detail: Presented a poster on litter-associated fungi in eastern Amazonian agroforests.
+        url: /assets/pdf/Poster_PMS.pdf
+      - date: Oct 2023
+        title: Active anaerobic oxidation of methane in Amazonian floodplains
+        org: 32nd Brazilian Congress of Microbiology, Foz do Iguaçu, Brazil
+        detail: Presented a poster on possible links between methane and nitrogen cycling.
+        url: /assets/pdf/Poster_CBM-2.pdf
+      - date: Oct 2023
+        title: Methane metabolism in Amazonian floodplain soils
+        org: 32nd Brazilian Congress of Microbiology, Foz do Iguaçu, Brazil
+        detail: Presented a poster on microbial responses to four carbon sources in anaerobic incubations.
+        url: /assets/pdf/Poster_CBM-1.pdf
+      - date: '2023'
+        title: Volatile organic compounds produced by Peperomia rotundifolia during inoculation with Rhodococcus pedocola
+        org: 9th Brazilian Conference on Natural Products
+        detail: Co-author of a poster led by Suzana Kaory Guimarães Inoue.
+        url: https://proceedings.science/bcnp-series/bcnp-2023/papers/volatile-organic-compounds-produced-by-peperomia-rotundifolia-during-inoculation?lang=en
+      - date: '2021'
+        title: Using 24-epibrassinolide to mitigate water stress in cowpea
+        org: IV Integra UFRA, online
+        detail: First-author conference abstract.
+        url: https://doity.com.br/anais/integra-ufra-2021/trabalho/201530
+  - key: awards
+    title: Awards and distinctions
+    entries:
+      - date: Oct 2023
+        title: Best poster in soil microbiology
+        org: Brazilian Society of Microbiology, Foz do Iguaçu, Brazil
+        detail: 32nd Brazilian Congress of Microbiology.
+        url: /assets/pdf/Best_poster_award.pdf
+      - date: Oct 2019
+        title: Commendation for service to the State of Pará
+        org: Legislative Assembly of the State of Pará, Brazil
+        url: https://www.alepa.pa.gov.br/Comunicacao/Noticia/9887
+  - key: training
+    title: Specialist training
+    entries:
+      - date: Jun 2025
+        title: NOMAD Summer School
+        org: Tjärnö Marine Laboratory, Sweden
+        detail: Fluorescence spectroscopy and high-resolution mass spectrometry of organic matter.
+        url: /blog/2025/blog-post-8/
+      - date: Mar 2025
+        title: DNA stable isotope probing
+        org: CENA, University of São Paulo, Piracicaba, Brazil
+        detail: Practical training in ¹³C labelling and tracing microbial carbon assimilation with researchers from École
+          Centrale de Lyon.
+        url: /blog/2025/blog-post-7/
+      - date: Oct 2023
+        title: 8th EBAME Workshop on Microbial Ecogenomics
+        org: Brest, France
+        url: /blog/2023/blog-post-2/
+      - date: '2023'
+        title: 1st INCT–MRFor Workshop on Forensic Metrology
+        org: ZF-2 Research Station, Amazonas, Brazil
+        url: /projects/mrfor/
+      - date: '2023'
+        title: School in Agricultural Microbiology
+        org: Jaboticabal, São Paulo, Brazil
+        detail: Microorganisms and sustainability.
+  - key: skills
+    title: Methods and expertise
+    entries:
+      - title: Environmental data integration
+        detail: Combine soil water chemistry, microbial profiles, stable isotopes and gas fluxes across seasons, land uses
+          and soil depths. Multivariate analysis, time series and visualization in R and Python.
+      - title: Molecular and isotope biogeochemistry
+        detail: High-resolution mass spectrometry, ¹³C and ¹⁵N isotope ratio mass spectrometry, elemental analysis, total
+          organic carbon and soil organic matter fractionation.
+      - title: Field measurements
+        detail: Soil, litter, water and gas sampling in forests, floodplains, rivers and agroforests. Static chambers for
+          greenhouse gas fluxes.
+      - title: Soil microbial ecology
+        detail: Extracellular enzyme assays, DNA extraction, quantitative PCR, amplicon sequencing and metagenomics.
+      - title: Plant ecophysiology
+        detail: Leaf gas exchange, chlorophyll fluorescence, plant water relations, sugar assays and GC–MS of volatile compounds.
+  - key: languages
+    title: Languages
+    entries:
+      - title: Portuguese
+        detail: Native
+      - title: English
+        detail: Full professional proficiency

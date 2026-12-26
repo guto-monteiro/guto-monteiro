@@ -1,0 +1,16 @@
+<article class="pubrow" data-kind="{{ include.paper.kind }}" data-year="{{ include.paper.year }}" data-find="{{ include.paper.concept | escape }} {{ include.paper.doi | escape }}">
+  <a class="aart" href="{{ include.paper.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ include.paper.art | relative_url }}" loading="lazy" alt="" width="360" height="190">
+  </a>
+  <div>
+    <h3><a class="article-link" href="{{ include.paper.url | relative_url }}">{{ include.paper.title | escape }}</a></h3>
+    {% include byline.liquid paper=include.paper compact="yes" %}
+    {% include citation-line.liquid paper=include.paper %}
+    {% include paper-actions.liquid paper=include.paper compact="yes" %}
+    <div hidden class="refpanel" id="abstract-{{ include.paper.slug }}">
+      <h4>Abstract · original summary</h4>
+      <p>{{ include.paper.description | escape }}</p>
+    </div>
+    <div hidden class="refpanel" id="bib-{{ include.paper.slug }}">{% include citation-download.liquid paper=include.paper %}</div>
+  </div>
+</article>

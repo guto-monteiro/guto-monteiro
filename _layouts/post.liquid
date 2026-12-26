@@ -73,6 +73,17 @@ layout: default
     </div>
   </article>
 
+  {% assign linked_projects = site.data.post_projects[page.slug] %}
+  {% if linked_projects %}
+    <aside class="nextread">
+      <h2>Related research</h2>
+      {% for project_key in linked_projects %}
+        {% assign project = site.projects | where: 'slug', project_key | first %}
+        <a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a>
+      {% endfor %}
+    </aside>
+  {% endif %}
+
   {% if page.citation %}
     {% include citation.liquid %}
   {% endif %}

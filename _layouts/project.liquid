@@ -51,10 +51,15 @@ layout: default
     </div>
   {% endif %}
 
+  {% assign papers = site.papers | where: 'project', page.slug | sort: 'released' | reverse %}
   <h2>Research outputs</h2>
   <ul class="references">
     {% for output in page.outputs %}
-      <li><span>{{ output.type | escape }}</span><a href="{{ output.url | escape }}">{{ output.title | escape }}</a></li>
+      {% assign output_url = output.url %}
+      {% for work in papers %}
+        {% if output.url contains work.doi %}{% assign output_url = work.url %}{% endif %}
+      {% endfor %}
+      <li><span>{{ output.type | escape }}</span><a href="{{ output_url | escape }}">{{ output.title | escape }}</a></li>
     {% endfor %}
   </ul>
 
@@ -76,6 +81,26 @@ layout: default
       {% endfor %}
     </ul>
   {% endif %}
+
+  {% capture related_works %}
+    {% for work in papers %}
+      {% assign already_listed = false %}
+      {% for output in page.outputs %}
+        {% if output.url contains work.doi %}{% assign already_listed = true %}{% endif %}
+      {% endfor %}
+      {% unless already_listed %}<a href="{{ work.url | relative_url }}">{{ work.title | escape }}</a>{% endunless %}
+    {% endfor %}
+  {% endcapture %}
+  {% assign related_works = related_works | strip %}
+  {% if related_works != empty %}<aside class="nextread"><h2>Related publications</h2>{{ related_works }}</aside>{% endif %}
+  {% assign notes = site.notes | sort: 'position' %}
+  {% capture relevant_notes %}
+    {% for note in notes %}
+      {% if note.projects contains page.slug %}<a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a>{% endif %}
+    {% endfor %}
+  {% endcapture %}
+  {% assign relevant_notes = relevant_notes | strip %}
+  {% if relevant_notes != empty %}<aside class="nextread"><h2>Field notes</h2>{{ relevant_notes }}</aside>{% endif %}
 
   {% assign projects = site.projects | sort: 'importance' %}
   {% for item in projects %}

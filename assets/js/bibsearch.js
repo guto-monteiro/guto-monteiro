@@ -1,60 +1,65 @@
 (() => {
-  const input = document.getElementById("bibsearch");
-  const list = document.getElementById("publication-list");
-  if (!input || !list) return;
-
-  // Include collapsed authors and DOI links, and match accented names without their diacritics.
-  const normalize = (value) =>
-    value
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/\s+/g, " ")
-      .trim()
-      .toLowerCase();
-  const groups = Array.from(list.querySelectorAll("ol.bibliography"), (group) => {
-    const heading = group.previousElementSibling;
-    const items = Array.from(group.children, (item) => {
-      const doi = item.querySelector('a[href^="https://doi.org/"]');
-      const text = normalize([item.textContent, doi ? doi.href : "", heading ? heading.textContent : ""].join(" "));
-      return { item, text };
-    });
-    return { group, heading, items };
-  });
-
-  function filter() {
-    const term = normalize(input.value);
-    let count = 0;
-    for (const { group, heading, items } of groups) {
-      let visible = false;
-      for (const { item, text } of items) {
-        item.hidden = !text.includes(term);
-        if (!item.hidden) {
-          visible = true;
-          count++;
-        }
+  const el = (s) => document.querySelector(s),
+    all = (s) => Array.from(document.querySelectorAll(s));
+  function filters() {
+    const q = el("#bibsearch"),
+      kind = el("#kind"),
+      year = el("#year"),
+      reset = el("#reset");
+    if (!q) return;
+    const norm = (s) =>
+      s
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    const list = all("#publication-list .pubrow").map((row) => [row, norm(row.textContent + " " + row.dataset.find)]);
+    function apply() {
+      let count = 0,
+        terms = norm(q.value.trim()).split(/\s+/);
+      for (const [row, text] of list) {
+        row.parentElement.hidden = !!(
+          (kind.value && row.dataset.kind !== kind.value) ||
+          (year.value && row.dataset.year !== year.value) ||
+          !terms.every((t) => text.includes(t))
+        );
+        if (!row.parentElement.hidden) count++;
       }
-      group.hidden = !visible;
-      if (heading && heading.matches("h2.bibliography")) heading.hidden = !visible;
+      all(".yeargroup").forEach((section) => (section.hidden = !section.querySelector("li:not([hidden])")));
+      el("#count").textContent = count === 0 ? "No matching works" : count + (count === 1 ? " work" : " works");
+      reset.hidden = !(kind.value || year.value || q.value);
     }
-    const status = document.getElementById("bibsearch-status");
-    status.textContent = term ? (count ? count + (count === 1 ? " publication" : " publications") : "No matching publications.") : "";
+    el(".dir-filters").onsubmit = (e) => e.preventDefault();
+    q.oninput = kind.onchange = year.onchange = apply;
+    reset.onclick = () => {
+      kind.value = year.value = q.value = "";
+      apply();
+      q.focus();
+    };
+    apply();
   }
 
-  function applyFragment() {
-    const fragment = window.location.hash.slice(1);
-    let value;
-    try {
-      value = decodeURIComponent(fragment);
-    } catch {
-      value = fragment;
+  filters();
+  document.addEventListener("click", async (e) => {
+    const a = e.target.closest("button");
+    if (!a) return;
+    if (a.classList.contains("reveal")) {
+      let panel = document.getElementById(a.getAttribute("aria-controls"));
+      panel.hidden = !panel.hidden;
+      a.setAttribute("aria-expanded", String(!panel.hidden));
+    } else if (a.classList.contains("clip")) {
+      const pre = a.closest(".refpanel").querySelector("pre");
+      try {
+        await navigator.clipboard.writeText(pre.textContent);
+        a.textContent = "Copied";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        const selection = getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        a.textContent = document.execCommand("copy") ? "Copied" : "Selected for copying";
+      }
+      setTimeout(() => (a.textContent = "Copy BibTeX"), 2500);
     }
-    // Preserve normal links to individual publications and page controls.
-    input.value = document.getElementById(value) ? "" : value;
-    filter();
-  }
-
-  input.addEventListener("input", filter);
-  window.addEventListener("hashchange", applyFragment);
-  document.getElementById("bibsearch-controls").hidden = false;
-  applyFragment();
+  });
 })();

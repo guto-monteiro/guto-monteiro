@@ -18,6 +18,14 @@ window.siteSearchItems = [
   {% for item in site.projects %}
     { title: {{ item.title | jsonify }}, url: {{ item.url | relative_url | jsonify }}, section: "Projects", keywords: {{ item.keywords | default: "" | jsonify }} },
   {% endfor %}
+  {% assign notes = site.notes | sort: 'position' %}
+  {% for item in notes %}
+    { title: {{ item.title | jsonify }}, url: {{ item.url | relative_url | jsonify }}, section: "Field notes", keywords: {{ item.projects | join: ' ' | jsonify }} },
+  {% endfor %}
+  {% assign papers = site.papers | sort: 'released' | reverse %}
+  {% for item in papers %}
+    { title: {{ item.title | jsonify }}, url: {{ item.url | relative_url | jsonify }}, section: "Publications", keywords: {{ item.authors | join: ' ' | append: ' ' | append: item.venue | append: ' ' | append: item.doi | append: ' ' | append: item.concept | append: ' ' | append: item.year | jsonify }} },
+  {% endfor %}
   {% for item in site.posts %}
     { title: {{ item.title | jsonify }}, url: {{ item.url | relative_url | jsonify }}, section: "Blog", keywords: {{ item.tags | join: ' ' | jsonify }} },
   {% endfor %}
