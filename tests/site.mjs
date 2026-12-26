@@ -13,7 +13,7 @@ page.on("pageerror", (e) => errors.push(e.message));
 page.on("response", (r) => {
   if (r.url().startsWith(origin) && r.status() >= 400) errors.push(r.status() + " " + r.url());
 });
-// Prove the main features work even when external widgets are unavailable.
+// Prove the main features work even when external services are unavailable.
 await page.route("**/*", (route) => (new URL(route.request().url()).origin === origin ? route.continue() : route.abort()));
 async function visit(path) {
   const res = await page.goto(path, { waitUntil: "load" });
@@ -39,25 +39,39 @@ async function visit(path) {
   if (typography.title) assert.equal(typography.title, "300", path);
   console.log("Loaded", path);
 }
-const badgeScript = "https://badge.dimensions.ai/static/ai/badge.js";
+const badgeScript = 'script[src^="/assets/js/dimensions.js"]';
+const metricsHost = "https://metrics-api.dimensions.ai";
 async function checkMetrics(expected) {
   const groups = page.locator(".citation-metrics");
   assert.equal(await groups.count(), expected);
-  assert.equal(await page.locator('script[src="' + badgeScript + '"]').count(), 1);
-  assert((await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content")).includes(badgeScript));
+  assert.equal(await page.locator(badgeScript).count(), 1);
+  assert((await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content")).includes(metricsHost));
   assert.equal(await groups.locator("a.scholar-link:visible").count(), expected);
   assert.equal(await groups.locator("a.dimensions-link:visible").count(), expected);
-  assert.equal(await groups.locator(".dimensions-name").count(), 0);
+  assert.equal(await groups.locator(".citation-badge .source:visible").count(), 2 * expected);
+  assert.equal(await groups.locator(".dimensions-link .value svg").count(), expected);
+  assert.equal(await page.locator('script[src*="badge.dimensions.ai"]').count(), 0);
+  assert.equal(
+    await page
+      .locator(".act a")
+      .filter({ hasText: /^(Data|MG-RAST)$/ })
+      .count(),
+    0
+  );
+  assert.equal(await page.locator('img[src*="/assets/figures/"]').count(), 0);
   const links = await groups.evaluateAll((items) =>
     items.map((group) => ({
-      doi: group.querySelector(".__dimensions_badge_embed__").dataset.doi,
+      doi: group.querySelector(".dimensions-link").dataset.doi,
       details: group.querySelector(".dimensions-link").href,
       scholar: group.querySelector(".scholar-link").href,
-      text: group.innerText,
+      text: group.querySelector(".scholar-link").getAttribute("aria-label"),
+      count: group.querySelector(".scholar-link .value").textContent.trim(),
+      names: Array.from(group.querySelectorAll(".source"), (n) => n.textContent.trim()),
       date: group.querySelector(".scholar-link time")?.dateTime,
     }))
   );
   for (const link of links) {
+    assert.deepEqual(link.names, ["Scholar", "Dimensions"]);
     assert.match(link.doi, /^10\./);
     assert.equal(link.details, "https://badge.dimensions.ai/details/doi/" + link.doi);
     assert.equal(new URL(link.scholar).origin, "https://scholar.google.com");
@@ -99,6 +113,17 @@ try {
   assert(count >= 19);
   const allMetrics = await checkMetrics(count);
   assert.equal(new Set(allMetrics.map((row) => row.doi)).size, count);
+  assert((await page.locator(".pubrow .aart img").count()) >= 14);
+  assert(
+    (await page
+      .locator(".pubrow .act a")
+      .filter({ hasText: /^Code$/ })
+      .count()) >= 3
+  );
+  assert.equal(
+    await page.locator('a[href="/publications/phosphorus-amazonian-soils/#paper-figure"] img').getAttribute("src"),
+    "/assets/img/publication_preview/martins-et-al-2026-480.webp"
+  );
   assert.equal(await page.locator(".scholar-summary a").count(), 1);
   const snapshot = await (await page.request.get("/assets/json/google-scholar.json")).json();
   assert.equal(snapshot.profile, "bzC-S7MAAAAJ");
@@ -121,6 +146,7 @@ try {
     const citations = snapshot.records[row.doi]?.count;
     if (citations != null) {
       assert(Number.isInteger(citations) && citations >= 0);
+      assert.equal(row.count, String(citations));
       assert(row.text.includes(citations + " citation"));
       assert.equal(row.date, snapshot.records[row.doi].as_of);
       assert.match(row.text, /as of \d+ \w+ \d{4}/i);
@@ -158,24 +184,29 @@ try {
   assert.equal(await background(), "rgb(25, 29, 27)");
   assert.equal(await page.locator('meta[name="citation_doi"]').getAttribute("content"), "10.1016/j.rhisph.2024.100905");
   assert.equal(JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent())["@type"], "ScholarlyArticle");
-  // Model the provider's fixed light popover while external requests are blocked.
-  await page.locator(".__dimensions_badge_embed__").evaluate((slot) => {
-    const link = document.createElement("a");
-    link.href = slot.parentNode.querySelector(".dimensions-link").href;
-    link.style.color = "#222";
-    const legend = document.createElement("div");
-    legend.className = "__dimensions_Badge_Legend";
-    legend.style.backgroundColor = "#f4f4f4";
-    const label = document.createElement("span");
-    label.textContent = "Total citations";
-    legend.append(label);
-    link.append(legend);
-    slot.append(link);
-  });
-  assert(await page.locator(".__dimensions_badge_embed__ a").isVisible());
-  assert(await page.locator(".dimensions-link").isHidden());
-  assert.equal((await page.locator(".dimensions-metric").innerText()).trim(), "Total citations");
-  assert.equal(await page.locator(".__dimensions_Badge_Legend span").evaluate((span) => getComputedStyle(span).color), "rgb(34, 34, 34)");
+  assert.equal(await page.locator("#paper-figure > a").getAttribute("href"), "/assets/img/publication_preview/pellegrinetti-et-al-2024.jpg");
+  assert.match(await page.locator("#paper-figure figcaption").innerText(), /Figure 1/);
+  // Fixtures prove zero, case normalization, bad values and the direct-link fallback without calling Dimensions.
+  const metricsRoute = metricsHost + "/doi/**";
+  let payload;
+  await page.route(metricsRoute, (route) => route.fulfill({ json: payload, headers: { "Access-Control-Allow-Origin": "*" } }));
+  for (const [slug, doi, returned, visible] of [
+    ["pgpg-finder", "10.1016/j.rhisph.2024.100905", 21, "21"],
+    ["amazonian-agroforestry", "10.11606/d.64.2025.tde-09122025-102309", 0, "0"],
+    ["pgpg-finder", "10.1016/j.rhisph.2024.100905", -1, ""],
+    ["pgpg-finder", "10.1000/unrelated", 12, ""],
+  ]) {
+    payload = { doi, times_cited: returned };
+    const response = page.waitForResponse(metricsRoute);
+    await visit("/publications/" + slug + "/");
+    await page.locator(".dimensions-link").scrollIntoViewIfNeeded();
+    await (await response).finished();
+    if (visible) {
+      await page.locator(".dimensions-link .value").filter({ hasText: visible }).waitFor();
+      assert.equal((await page.locator(".dimensions-link .value").innerText()).trim(), visible);
+    } else assert(await page.locator(".dimensions-link .value svg").isVisible());
+  }
+  await page.unroute(metricsRoute);
   const bib = await page.request.get("/assets/bib/pgpg-finder.bib");
   assert.match(await bib.text(), /@article\{pellegrinetti2024pgpg_finder/);
   await page.locator("#light-toggle").click();
@@ -202,8 +233,8 @@ try {
     assert(await page.locator("#light-toggle").isVisible());
     assert((await page.locator(".cv h2").count()) >= 4);
     await visit("/blog/2024/blog-post-6/");
-    assert.equal(await page.locator('script[src="' + badgeScript + '"]').count(), 0);
-    assert(!(await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content")).includes(badgeScript));
+    assert.equal(await page.locator(badgeScript).count(), 0);
+    assert(!(await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content")).includes(metricsHost));
     const intro = page.locator("#markdown-content > p").first();
     assert.match(await intro.innerText(), /Jena, Germany/);
     assert.equal(await page.locator("#markdown-content table").count(), 0);

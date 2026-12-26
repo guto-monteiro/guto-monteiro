@@ -5,24 +5,51 @@
     {% assign scholar_record = site.data.scholar_metrics.records[citation_doi] %}
     {% assign scholar_id = scholar_record.id | default: include.paper.google_scholar_id %}
     {% if scholar_id %}
-      <a class="scholar-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user={{ profile_id | uri_escape }}&amp;citation_for_view={{ profile_id | uri_escape }}:{{ scholar_id | uri_escape }}"
-         {% if scholar_record and scholar_record.count != nil %}title="Google Scholar citations as of {{ scholar_record.as_of | escape }}"{% endif %}>
-        Google Scholar
-        {% if scholar_record and scholar_record.count != nil %}
-          <strong>{{ scholar_record.count }} {% if scholar_record.count == 1 %}citation{% else %}citations{% endif %}</strong>
-          <time datetime="{{ scholar_record.as_of }}">as of {{ scholar_record.as_of | date: "%-d %b %Y" }}</time>
-        {% else %}
-          <span aria-hidden="true">↗</span>
-        {% endif %}
-      </a>
+      {% capture scholar_url %}https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ profile_id | uri_escape }}&citation_for_view={{ profile_id | uri_escape }}:{{ scholar_id | uri_escape }}{% endcapture %}
     {% else %}
-      <a class="scholar-link" href="https://scholar.google.com/scholar?hl=en&amp;q={{ include.paper.title | url_encode }}">Search Google Scholar <span aria-hidden="true">↗</span></a>
+      {% capture scholar_url %}https://scholar.google.com/scholar?hl=en&q={{ include.paper.title | url_encode }}{% endcapture %}
     {% endif %}
+    {% capture scholar_info -%}
+      {% if scholar_record.count != nil -%}
+        {{ scholar_record.count }} citation{% unless scholar_record.count == 1 %}s{% endunless %} as of <time datetime="{{ scholar_record.as_of | escape }}">{{ scholar_record.as_of | date: "%-d %b %Y" }}</time>
+      {%- elsif scholar_id -%}
+        Open record · Count unavailable
+      {%- else -%}
+        Search by title · Count unavailable
+      {%- endif %}
+    {%- endcapture %}
+    <a class="citation-badge scholar scholar-link" href="{{ scholar_url | escape }}" target="_blank" rel="noopener noreferrer"
+       aria-label="Google Scholar, {{ scholar_info | strip_html | strip | escape }}">
+      <span class="source">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M1.3 8.3 12 2.35l10.7 5.96L12 14.35z" fill="currentColor"/>
+          <path d="M5.2 12.35 12 16.2l6.8-3.85v4.85c-1.42 1.57-3.88 2.7-6.8 2.7s-5.38-1.13-6.8-2.7z" fill="currentColor" opacity=".8"/>
+          <path d="M2.6 9v7.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="2.6" cy="17.4" r="1.45" fill="currentColor"/>
+        </svg>
+        <span>Scholar</span>
+      </span>
+      <span class="value">{% if scholar_record.count != nil %}{{ scholar_record.count }}{% else %}{% include citation-arrow.liquid %}{% endif %}</span>
+      <span class="badge-hint" aria-hidden="true"><b>Google Scholar</b>{{ scholar_info | strip }}</span>
+    </a>
   {% endif %}
   {% if site.enable_publication_badges.dimensions and citation_doi %}
-    <span class="dimensions-metric">
-      <span class="__dimensions_badge_embed__" data-doi="{{ citation_doi | escape }}" data-style="small_rectangle" data-legend="hover-top"></span>
-      <a class="dimensions-link" href="https://badge.dimensions.ai/details/doi/{{ citation_doi | escape }}">Dimensions <span aria-hidden="true">↗</span></a>
-    </span>
+    <a class="citation-badge dimensions dimensions-link" data-doi="{{ citation_doi | escape }}"
+       href="https://badge.dimensions.ai/details/doi/{{ citation_doi | escape }}" target="_blank" rel="noopener noreferrer"
+       aria-label="Dimensions, open citation details">
+      <span class="source">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="m12 1 9.5 5.45L12 12 2.5 6.45Z" fill="#2c8051"/>
+          <path d="M12 1v11L2.5 6.45Z" fill="#60ab7d"/>
+          <path d="M1.9 7.7 11.35 13v10L1.9 17.65Z" fill="#185038"/>
+          <path d="m1.9 7.7 9.45 15.3-9.45-5.35Z" fill="#368561"/>
+          <path d="M22.1 7.7 12.65 13v10l9.45-5.35Z" fill="#be7850"/>
+          <path d="m22.1 7.7-9.45 15.3V13Z" fill="#e1a247"/>
+        </svg>
+        <span>Dimensions</span>
+      </span>
+      <span class="value">{% include citation-arrow.liquid %}</span>
+      <span class="badge-hint" aria-hidden="true"><b>Dimensions</b><span>Open citation details</span></span>
+    </a>
   {% endif %}
 </div>

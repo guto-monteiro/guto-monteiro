@@ -8,7 +8,7 @@
 | --- | --- |
 | Biography, navigation and site settings | `_pages/about.md`, `_includes/header.liquid`, `_config.yml` |
 | Spotlight and current research | `_layouts/about.liquid`, `_papers/pgpg-finder.html`, `_projects/` |
-| Articles, thesis and book chapters | `_papers/`, `assets/bib/`, `assets/pdf/`, `assets/figures/` |
+| Articles, thesis and book chapters | `_papers/`, `assets/bib/`, `assets/pdf/`, `assets/img/publication_preview/` |
 | Public CV | `_data/career.yml`, `assets/json/resume.json`, `assets/pdf/Gabriel-Monteiro-*.pdf` |
 | Research projects | `_projects/` |
 | Field notes, news and dated posts | `_notes/`, `_news/`, `_posts/` |
@@ -24,9 +24,11 @@ Light mode uses warm paper and dark mode follows the system on first visit. Use 
 
 For a new gallery, use the markup in the June 2024 NIOO post. Include meaningful descriptions for photos. Use a YAML array for multiword tags so Jekyll makes one archive for the whole phrase.
 
+For a publication thumbnail, use the actual figure or graphical abstract. Add a `figure` block to its file in `_papers/` with the original path, pixel dimensions, figure label, author credit, alt text and any applicable license and URL. See `_papers/phosphorus-amazonian-soils.html`. Use the source DOI for attribution. Omit the block if the source or reuse terms are unclear. Listings use smaller WebP copies and the paper links to the full-size figure. Dataset URLs stay in the source records and are omitted from the public action buttons.
+
 ## Citation metrics
 
-The homepage, publications list and paper pages share a citation row. The official Dimensions badge uses the paper DOI. Only a details link appears when the widget is unavailable. The content security policy allows the badge script only on these pages.
+The homepage, publications list and paper pages share a citation row. Named badges link to the relevant records. Scholar shows the last observed count and its date on hover or keyboard focus. Without a verified count, the arrow links to the record or a title search. The local script `assets/js/dimensions.js` requests [Dimensions metrics](https://platform.digital-science.com/api-reference/dimensions-metrics) by DOI as papers approach the viewport. It queues at most one request per second per page, links to Dimensions for attribution and keeps the link when no count is available. See the [terms for personal, non-commercial display of the author’s work](https://www.dimensions.ai/policies-terms-metrics/).
 
 The **Build and publish** workflow runs every Sunday at 08:17 in Europe/Berlin. It also runs on pushes and can be launched manually from Actions. Production builds on `main` read the published snapshot from `gh-pages`, then request the public Google Scholar author profile once. No external account or API key is required. Local builds and pull requests skip the lookups.
 
@@ -53,7 +55,7 @@ node --check _site/assets/js/search-data.js
 python3 -m http.server 4000 --bind 127.0.0.1 --directory _site
 ```
 
-With the server running, run `node tests/site.mjs` in a second terminal. The test blocks third-party requests to exercise the core site without external badges. To update dependencies, refresh the matching lockfile and test the complete output before merging. Do not edit the generated branch by hand.
+With the server running, run `node tests/site.mjs` in a second terminal. The test blocks third-party requests to exercise the core site with and without simulated citation responses. To update dependencies, refresh the matching lockfile and test the complete output before merging. Do not edit the generated branch by hand.
 
 ## Publishing
 
