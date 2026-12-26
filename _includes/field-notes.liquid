@@ -6,9 +6,11 @@
 
 {% if current_page == 1 %}
   {% assign notes = site.notes | sort: 'index_order' %}
+  {% assign field_notes = notes | where: 'section', 'Field notes' %}
   {% assign categories = 'All,Research notes,Field notes,Academic life' | split: ',' %}
   <div class="blog-tabs" role="group" aria-label="Filter journal entries" hidden>
     {% for category in categories %}
+      {% if category == 'Field notes' and field_notes.size == 0 %}{% continue %}{% endif %}
       <button type="button" data-category="{{ category }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ category }} <small></small></button>
     {% endfor %}
   </div>
