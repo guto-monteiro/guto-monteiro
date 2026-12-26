@@ -1,0 +1,63 @@
+---
+layout: default
+---
+{% assign minutes = content | strip_html | number_of_words | divided_by: 185.0 | round | at_least: 1 %}
+<article class="post newsitem">
+  <header class="post-header">
+    <div class="micro"><a href="{{ '/blog/' | relative_url }}">blog</a> &nbsp; / &nbsp; Field note · {{ minutes }} min read</div>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+
+  {% assign cover = page.cover %}
+  {% if cover.src %}
+    <figure class="hero{% if page.cover_style %} {{ page.cover_style | escape }}{% endif %}">
+      <img src="{{ cover.src | relative_url }}" alt="{{ cover.alt | escape }}">
+      {% if cover.caption or cover.credit %}
+        <figcaption>
+          {{ cover.caption | escape }}
+          {% if cover.credit %}
+            <a href="{{ cover.source | escape }}">{{ cover.credit | escape }}</a>
+            {% if cover.license_url %}
+              · <a href="{{ cover.license_url | escape }}" rel="license">{{ cover.license | escape }}</a>
+            {% endif %}
+          {% endif %}
+        </figcaption>
+      {% endif %}
+    </figure>
+  {% endif %}
+
+  <div id="markdown-content">{{ content }}</div>
+
+  {% if page.sources %}
+    <section class="storyrefs">
+      <h2>Further reading</h2>
+      <ul>
+        {% for source in page.sources %}
+          <li>
+            <a href="{{ source.url | escape }}">{{ source.title | escape }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  <aside class="nextread">
+    <h2>Related reading</h2>
+    {% for key in page.related_papers %}
+      {% assign paper = site.papers | where: 'slug', key | first %}
+      {% if paper %}
+        <a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a>
+      {% endif %}
+    {% endfor %}
+    {% for key in page.projects %}
+      {% assign project = site.projects | where: 'slug', key | first %}
+      {% if project %}
+        <a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a>
+      {% endif %}
+    {% endfor %}
+    {% assign related_note = site.notes | where: 'slug', page.related_note | first %}
+    {% if related_note %}
+      <a href="{{ related_note.url | relative_url }}">{{ related_note.title | escape }}</a>
+    {% endif %}
+  </aside>
+</article>

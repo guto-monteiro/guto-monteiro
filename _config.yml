@@ -2,19 +2,19 @@
 # Site settings
 # -----------------------------------------------------------------------------
 
-title: "Gabriel M." # the website title (if blank, full name will be used instead)
+title: "Gabriel G. Monteiro"
 first_name: Gabriel
 middle_name: G.
 last_name: Monteiro
 contact_note: > #
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Gabriel Monteiro studies soil microbial ecology, dissolved organic matter and carbon cycling in Amazonian forests and agroforestry systems.
+  Gabriel G. Monteiro works on biogeochemistry and complex environmental integration, tracing carbon and nutrients through Amazonian soils, water and microbial communities.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a>.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-keywords: Microbial ecology, Bioinformatics, Metabolomics, Amazon Rainforest # add your own keywords or leave empty
+keywords: Biogeochemistry, complex environmental integration, soil microbial ecology, dissolved organic matter, Amazon rainforest
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: cena.ico # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
+icon: monteiro.svg
 
 url: https://guto-monteiro.com # the base hostname & protocol for your site
 baseurl: "" # the subpath of your site, e.g. /blog/. Leave blank for root
@@ -63,8 +63,8 @@ max_width: 930px
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
 serve_og_meta: true # Include Open Graph meta tags in the HTML head
-serve_schema_org: false # Include Schema.org in the HTML head
-og_image: https://guto-monteiro.com/assets/img/prof_pic-800.webp # The site-wide (default for all links) Open Graph preview image
+serve_schema_org: true
+og_image: https://guto-monteiro.com/assets/share/profile.jpg
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -85,8 +85,8 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # Blog
 # -----------------------------------------------------------------------------
 
-blog_name: Gabriel M. # blog_name will be displayed in your blog page
-blog_description: Academic space for microbial ecology
+blog_name: Field notes
+blog_description: From the field and the laboratory
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
 
@@ -135,6 +135,12 @@ newsletter:
 # -----------------------------------------------------------------------------
 
 collections:
+  papers:
+    output: true
+    permalink: /publications/:title/
+  notes:
+    output: true
+    permalink: /blog/:title/
   news:
     defaults:
       layout: post
@@ -253,7 +259,7 @@ jekyll-archives:
     tag: "/blog/tag/:name/"
     category: "/blog/category/:name/"
 
-display_tags: ["Microbial Ecology", "Amazon Rainforest", "Metagenomics", "Metabolomics", "Bioinformatics"] # these tags will be displayed on the front page of your blog
+display_tags: ["Biogeochemistry", "Microbial Ecology", "Amazon Rainforest", "Metabolomics", "Metagenomics"]
 # display_categories: ["external-services"] # these categories will be displayed on the front page of your blog
 
 # -----------------------------------------------------------------------------

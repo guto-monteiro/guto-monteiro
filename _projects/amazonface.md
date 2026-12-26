@@ -11,13 +11,11 @@ place: ZF-2, Amazonas
 keywords: Free-Air CO₂ Enrichment, ZF-2, Amazonas, CO2, CO₂, soil water, nutrients, dissolved organic matter, isotopes,
   INPA, UNICAMP
 cover:
-  src: /assets/projects/amazonface.jpg
-  alt: Two cranes rise above rings of AmazonFACE towers in the rainforest canopy.
-  caption: The experimental rings at AmazonFACE.
-  credit: Audiovisual G20 / G20 Brasil
-  source: https://www.gov.br/g20/pt-br/noticias/amazonface-o-experimento-que-transporta-a-amazonia-para-o-futuro
-  license: CC BY-ND 3.0
-  license_url: https://creativecommons.org/licenses/by-nd/3.0/
+  src: /assets/projects/amazonface-rosa.webp
+  alt: Two tower cranes and the AmazonFACE rings rise through the morning haze above the rainforest canopy.
+  caption: The AmazonFACE experiment at the ZF-2 research station near Manaus.
+  credit: João M. Rosa/AmazonFACE
+  source: https://amazonface.unicamp.br/fotos/
 questions:
 - How does the balance of dissolved carbon and nutrients change with soil depth and rainfall?
 - How much do the experimental plots differ before CO₂ enrichment?

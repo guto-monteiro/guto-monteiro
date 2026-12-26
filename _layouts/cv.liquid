@@ -1,76 +1,69 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">Curriculum vitae</h1>
-    <button id="print-cv" type="button" class="btn btn-sm btn-outline-secondary d-print-none ms-0" hidden>
-      <i class="fa-solid fa-print" aria-hidden="true"></i> Print or save as PDF
-    </button>
-  </header>
-
-  <article>
-    <div class="cv">
-      {% unless site.data.resume %}
-        {% for entry in site.data.cv %}
-          <div class="card mt-3 p-3">
-            <h2 class="h3 card-title" id="{{ entry.title | slugify }}">{{ entry.title }}</h2>
-            <div>
-              {% if entry.type == 'list' %}
-                {% include cv/list.liquid %}
-              {% elsif entry.type == 'map' %}
-                {% include cv/map.liquid %}
-              {% elsif entry.type == 'nested_list' %}
-                {% include cv/nested_list.liquid %}
-              {% elsif entry.type == 'time_table' %}
-                {% include cv/time_table.liquid %}
-              {% elsif entry.type == 'list_groups' %}
-                {% include cv/list_groups.liquid %}
-              {% else %}
-                {{ entry.contents }}
-              {% endif %}
-            </div>
-          </div>
-        {% endfor %}
-      {% else %}
-        {% for data in site.data.resume %}
-          {% if site.jsonresume and site.jsonresume.size > 0 %}
-            {% unless site.jsonresume contains data[0] %}
-              {% continue %}
-            {% endunless %}
-          {% endif %}
-          {% if data[0] == 'meta' or data[0] == 'references' or data[1].size == 0 %} {% continue %} {% endif %}
-          <div class="card mt-3 p-3">
-            <h2 class="h3 card-title" id="{{ data[0] }}">{{ data[0] | capitalize }}</h2>
-            <div>
-              {% case data[0] %}
-                {% when 'basics' %}
-                  {% include resume/basics.liquid %}
-                {% when 'education' %}
-                  {% include resume/education.liquid %}
-                {% when 'work' %}
-                  {% include resume/work.liquid %}
-                {% when 'volunteer' %}
-                  {% include resume/volunteer.liquid %}
-                {% when 'projects' %}
-                  {% include resume/projects.liquid %}
-                {% when 'awards' %}
-                  {% include resume/awards.liquid %}
-                {% when 'skills' %}
-                  {% include resume/skills.liquid %}
-                {% when 'publications' %}
-                  {% include resume/publications.liquid %}
-                {% when 'languages' %}
-                  {% include resume/languages.liquid %}
-                {% when 'interests' %}
-                  {% include resume/interests.liquid %}
-                {% when 'certificates' %}
-                  {% include resume/certificates.liquid %}
-              {% endcase %}
-            </div>
-          </div>
-        {% endfor %}
-      {% endunless %}
+{% assign career = site.data.career %}
+<div class="cv">
+  <header class="cvtitle">
+    <h1>curriculum vitae</h1>
+    <div class="act d-print-none">
+      <a class="dl main-action" href="{{ '/assets/pdf/Gabriel-Monteiro-CV.pdf' | relative_url }}" download>Academic CV · 6 pages</a>
+      <a class="dl" href="{{ '/assets/pdf/Gabriel-Monteiro-Resume.pdf' | relative_url }}" download>Résumé · 2 pages</a>
+      <button id="print-cv" type="button" class="d-print-none" hidden>Print this CV</button>
     </div>
-  </article>
+  </header>
+  <div class="cvintro" id="basics">
+    <h2>{{ career.name | escape }}</h2>
+    <p class="job">{{ career.identity | escape }}</p>
+    {% include profiles.liquid %}
+  </div>
+
+  <nav class="cvnav d-print-none" aria-label="CV sections">
+    {% for section in career.sections %}
+      <a href="#cv-{{ section.key }}">{{ section.title | escape }}</a>
+    {% endfor %}
+  </nav>
+
+  {% for section in career.sections %}
+    {% assign heading_id = section.anchor | default: section.key %}
+    <section class="cvg" id="cv-{{ section.key }}" aria-labelledby="{{ heading_id }}" tabindex="-1">
+      <h2 id="{{ heading_id }}">{{ section.title | escape }}</h2>
+      {% if section.key == 'publications' %}
+        {% assign papers = site.papers | sort: 'released' | reverse %}
+        <ol class="cvpub">
+          {% for paper in papers %}
+            <li>
+              <a href="{{ paper.url | relative_url | escape }}">{{ paper.title | escape }}</a>
+              {% include byline.liquid paper=paper %}
+              {% include citation-line.liquid paper=paper %}
+            </li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        {% if section.key == 'projects' %}
+          {% assign rows = site.projects | sort: 'importance' %}
+        {% else %}
+          {% assign rows = section.entries %}
+        {% endif %}
+        {% for row in rows %}
+          {% assign dateline = row.role | default: row.date %}
+          {% assign organization = row.org | default: row.place %}
+          {% assign detail = row.detail | default: row.description | strip_html %}
+          <article{% unless dateline %} class="nodate"{% endunless %}>
+            {% if dateline %}<span class="dateline">{{ dateline | escape }}</span>{% endif %}
+            <div>
+              <h3>
+                {% if row.url %}
+                  <a href="{{ row.url | relative_url | escape }}">{{ row.title | escape }}</a>
+                {% else %}
+                  {{ row.title | escape }}
+                {% endif %}
+              </h3>
+              {% if organization %}<p class="quiet">{{ organization | escape }}</p>{% endif %}
+              {% if detail != blank %}<p>{{ detail | escape }}</p>{% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      {% endif %}
+    </section>
+  {% endfor %}
 </div>

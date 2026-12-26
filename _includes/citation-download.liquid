@@ -1,0 +1,5 @@
+<pre>{{ include.paper.bibtex | strip | escape }}</pre>
+<div class="act">
+  <a href="{{ include.paper.slug | prepend: '/assets/bib/' | append: '.bib' | relative_url }}" download>Download .bib</a>
+  <button type="button" class="clip">Copy BibTeX</button>
+</div>

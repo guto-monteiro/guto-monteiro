@@ -1,0 +1,38 @@
+---
+layout: default
+---
+<header class="page-head">
+  <h1>publications</h1>
+  <p>Journal articles, book chapters and my master’s thesis. Select a title to see the study, its citation and related research.</p>
+</header>
+{% assign works = site.papers | sort: 'released' | reverse %}
+{% assign years = works | group_by: 'year' %}
+<form class="dir-filters" role="search" aria-label="Filter publications">
+  <input id="bibsearch" type="search" placeholder="Search title, author, journal or topic" aria-label="Search publications">
+  <select id="kind" aria-label="Publication type">
+    <option value="">All types</option>
+    <option value="article">Journal article</option>
+    <option value="chapter">Book chapter</option>
+    <option value="mastersthesis">Master’s thesis</option>
+  </select>
+  <select id="year" aria-label="Publication year">
+    <option value="">All years</option>
+    {% for year in years %}<option>{{ year.name }}</option>{% endfor %}
+  </select>
+</form>
+<div class="resultbar">
+  <span><span id="count" aria-live="polite">{{ works.size }} works</span> &nbsp;<button type="button" class="textbutton" id="reset" hidden>Clear</button></span>
+  <a href="{{ '/assets/bib/Monteiro-publications.bib' | relative_url }}" download>Download all BibTeX</a>
+</div>
+<div id="publication-list">
+  {% for year in years %}
+    <section class="yeargroup">
+      <h2 class="yearhead">{{ year.name }}</h2>
+      <ol class="bibliography">
+        {% for paper in year.items %}
+          <li>{% include publication-row.liquid paper=paper %}</li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endfor %}
+</div>

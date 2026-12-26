@@ -1,80 +1,64 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
-
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.alt
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
-
-    <div class="clearfix">{{ content }}</div>
-
-    <!-- News -->
-    {% if page.news and site.announcements and site.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if site.latest_posts and site.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
-    {% endif %}
-
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% include newsletter.liquid center=true %}
-    {% endif %}
-  </article>
-</div>
+<section class="idblock">
+  <img class="portrait" src="{{ '/assets/img/prof_pic-800.webp' | relative_url }}" alt="Gabriel G. Monteiro above the forest canopy in the Amazon" width="225" height="225">
+  <div>
+    <h1>{{ site.title | escape }}</h1>
+    <div class="identity">Biogeochemistry and complex environmental integration</div>
+    {{ content }}
+  </div>
+</section>
+{% include profiles.liquid %}
+{% assign tool = site.papers | where: 'slug', 'pgpg-finder' | first %}
+<section class="spotlight" aria-labelledby="spotlight-title">
+  <div class="spot-copy">
+    <h2 id="spotlight-title"><span>Spotlight</span> <a href="{{ tool.url | relative_url }}">PGPg_finder</a></h2>
+    <p>Which microbial genes could help plants acquire nutrients or cope with stress? We developed PGPg_finder to identify these genes in bacterial genomes and metagenomes, then compared their distribution in Amazonian forest and pasture soils.</p>
+    <div class="spot-links">
+      <a href="{{ tool.url | relative_url }}">Read the paper</a>
+      <a href="{{ tool.code_link }}">Source code</a>
+      <a href="{{ tool.code_link }}/blob/main/Tutorial.md">Tutorial</a>
+    </div>
+  </div>
+  <img class="spot-art" src="{{ tool.art | relative_url }}" alt="PGPg_finder identifies plant growth-promoting genes in microbial DNA." width="204" height="108">
+</section>
+<section class="home-band">
+  <div class="sectionline"><h2>current research</h2><a href="{{ '/projects/' | relative_url }}">All projects →</a></div>
+  <div class="featured">
+    {% assign projects = site.projects | sort: 'importance' %}
+    {% for project in projects limit:2 %}
+      {% assign photo = project.cover %}
+      <article>
+        <a href="{{ project.url | relative_url }}">
+          <img src="{{ photo.src | relative_url }}" alt="{{ photo.alt | escape }}" decoding="async">
+          <h3>{{ project.title | escape }}</h3>
+        </a>
+        <p>{{ project.description }}</p>
+        <small class="photo-credit"><a href="{{ photo.source | escape }}">{{ photo.credit | escape }}</a>{% if photo.license %} · <a href="{{ photo.license_url }}">{{ photo.license }}</a>{% endif %}</small>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+<section class="home-band rule">
+  <div class="sectionline"><h2>news</h2><a href="{{ '/news/' | relative_url }}">All news →</a></div>
+  <ul class="timed">
+    <li><span class="dateline">24 Feb 2026</span><div>Our study of <a href="{{ '/publications/phosphorus-amazonian-soils/' | relative_url }}">phosphorus cycling in Amazonian soils</a> appeared in <em>ISME Communications</em>.</div></li>
+    <li><span class="dateline">Sep 2025</span><div>I joined the Max Planck Institute for Biogeochemistry as a doctoral researcher working on <a href="{{ '/projects/atto/' | relative_url }}">ATTO</a>.</div></li>
+    <li><span class="dateline">31 Jul 2025</span><div>I defended my <a href="{{ '/publications/amazonian-agroforestry/' | relative_url }}">master’s thesis on Amazonian agroforestry</a> at the University of São Paulo.</div></li>
+  </ul>
+</section>
+<section class="home-band rule">
+  <div class="sectionline"><h2>field notes</h2><a href="{{ '/blog/' | relative_url }}">All posts →</a></div>
+  <ul class="timed">
+    {% assign notes = site.notes | sort: 'position' %}
+    {% for note in notes limit:3 %}
+      <li><span class="dateline">{{ note.projects | first | replace: 'amazonface', 'AmazonFACE' | replace: 'atto', 'ATTO' }}</span><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+<section class="home-band rule">
+  <div class="sectionline"><h2>selected publications</h2><a href="{{ '/publications/' | relative_url }}">All publications →</a></div>
+  {% assign featured = site.papers | where: 'selected', true | sort: 'released' | reverse %}
+  {% for paper in featured %}{% include publication-row.liquid paper=paper %}{% endfor %}
+</section>

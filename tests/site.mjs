@@ -41,6 +41,15 @@ async function visit(path) {
 }
 try {
   await visit("/");
+  const background = () => page.locator("body").evaluate((body) => getComputedStyle(body).backgroundColor);
+  const checkLogo = page.locator('link[rel="icon"]');
+  assert.match(await checkLogo.getAttribute("href"), /monteiro\.svg/);
+  assert.equal(await background(), "rgb(248, 243, 231)");
+  assert.equal(await page.locator(".spotlight h2 a").getAttribute("href"), "/publications/pgpg-finder/");
+  assert.match(await page.locator(".spotlight").innerText(), /PGPg_finder/);
+  assert.match(await page.locator(".featured").innerText(), /João M\. Rosa/);
+  await page.locator('img[src*="amazonface-rosa.webp"]').evaluate((img) => img.decode());
+  assert.equal(await page.locator(".idblock h1").innerText(), "Gabriel G. Monteiro");
   const destinations = await page.evaluate(() => window.siteSearchItems.map((item) => item.url));
   for (const url of destinations.filter((item) => item.startsWith("/"))) {
     assert.equal(new URL(url, origin).origin, origin);
@@ -58,10 +67,16 @@ try {
   await page.waitForURL("**/publications/");
   const articles = page.locator("#publication-list ol.bibliography > li:visible");
   const count = await articles.count();
-  assert(count > 1);
+  assert(count >= 19);
+  await page.locator("#kind").selectOption("mastersthesis");
+  assert.equal(await articles.count(), 1);
+  await page.locator("#reset").click();
+  await page.locator("#year").selectOption("2024");
+  assert((await articles.count()) >= 7);
+  await page.locator("#reset").click();
   const authors = page.locator("details.more-authors").first();
   await authors.locator("summary").press("Enter");
-  await authors.locator("span").waitFor();
+  await authors.locator(".allnames").waitFor();
   await authors.locator("summary").press("Enter");
   await page.locator("#bibsearch").fill("Land-use intensification");
   assert.equal(await articles.count(), 1);
@@ -73,16 +88,36 @@ try {
   await page.keyboard.press("Escape");
   await page.locator("#site-search").waitFor({ state: "hidden" });
   await page.locator("#light-toggle").click();
-  assert.equal(await page.locator("html").getAttribute("data-theme-setting"), "light");
+  assert.equal(await page.locator("html").getAttribute("data-theme-setting"), "dark");
+  assert.equal(await background(), "rgb(25, 29, 27)");
+  await visit("/publications/pgpg-finder/");
+  assert.equal(await background(), "rgb(25, 29, 27)");
+  assert.equal(await page.locator('meta[name="citation_doi"]').getAttribute("content"), "10.1016/j.rhisph.2024.100905");
+  assert.equal(JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent())["@type"], "ScholarlyArticle");
+  const bib = await page.request.get("/assets/bib/pgpg-finder.bib");
+  assert.match(await bib.text(), /@article\{pellegrinetti2024pgpg_finder/);
+  await page.locator("#light-toggle").click();
+  assert.equal(await background(), "rgb(248, 243, 231)");
   await page.locator("#light-toggle").click();
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 850 });
-    for (const path of ["/", "/blog/", "/blog/page/2/", "/publications/", "/projects/", "/cv/"]) {
+    for (const path of [
+      "/",
+      "/blog/",
+      "/blog/page/2/",
+      "/publications/",
+      "/projects/",
+      "/publications/pgpg-finder/",
+      "/blog/amazonface-belowground/",
+      "/cv/",
+    ]) {
       await visit(path);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), "Overflow at " + width + " on " + path);
     }
     await page.locator("#print-cv").waitFor();
+    assert.equal(await page.locator(".cvtitle a[download]").count(), 2);
+    assert(await page.locator("#light-toggle").isVisible());
     assert((await page.locator(".cv h2").count()) >= 4);
     await visit("/blog/2024/blog-post-6/");
     const intro = page.locator("#markdown-content > p").first();

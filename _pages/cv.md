@@ -4,7 +4,6 @@ permalink: /cv/
 title: cv
 nav: true
 nav_order: 5
-description: Gabriel Monteiro’s academic experience, education, publications and research projects.
-toc:
-  sidebar: left
+description: Gabriel G. Monteiro’s academic CV, research projects, publications and experience in biogeochemistry and complex environmental integration.
+keywords: cv, curriculum vitae, résumé, resume, education, grants, scholarships, awards
 ---
