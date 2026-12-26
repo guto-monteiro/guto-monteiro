@@ -25,7 +25,7 @@ async function visit(path) {
     const heading = document.querySelector("h1");
     return {
       family: firstFamily(document.body),
-      loaded: Array.from(document.fonts).some((font) => font.family === "Advent Pro" && font.status === "loaded"),
+      loaded: Array.from(document.fonts).some((font) => font.family === "Roboto" && font.status === "loaded"),
       weight: body.fontWeight,
       size: body.fontSize,
       line: body.lineHeight,
@@ -34,17 +34,17 @@ async function visit(path) {
       paperTitles: Array.from(document.querySelectorAll(".pubrow h3, .article-link"), firstFamily),
     };
   });
-  assert.equal(typography.family, "Advent Pro", path);
-  assert(typography.loaded, "Advent Pro did not load at " + path);
-  assert.equal(typography.weight, "410", path);
-  assert.equal(typography.size, "18px", path);
-  assert.equal(typography.line, "27.36px", path);
+  assert.equal(typography.family, "Roboto", path);
+  assert(typography.loaded, "Roboto did not load at " + path);
+  assert.equal(typography.weight, "300", path);
+  assert.equal(typography.size, "16px", path);
+  assert.equal(typography.line, "24px", path);
   if (typography.title) {
     assert.equal(typography.title, "355", path);
     assert.equal(typography.headingFamily, "Oswald", path);
   }
   assert(
-    typography.paperTitles.every((font) => font === "Advent Pro"),
+    typography.paperTitles.every((font) => font === "Roboto"),
     path
   );
   console.log("Loaded", path);
@@ -292,6 +292,24 @@ try {
     ]) {
       await visit(path);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), "Overflow at " + width + " on " + path);
+      if (path === "/" || path === "/cv/") {
+        const profiles = page.locator(".profiles a");
+        assert.deepEqual(await profiles.allInnerTexts(), ["Email", "ORCID", "Google Scholar", "Lattes", "GitHub", "Bluesky"]);
+        assert.equal(await profiles.locator('i[aria-hidden="true"]:visible').count(), 6);
+        assert(
+          await profiles.evaluateAll((links) =>
+            links.every((link) => {
+              const label = document.createRange();
+              label.selectNodeContents(link.lastChild);
+              return (
+                getComputedStyle(link).fontFamily.startsWith("Roboto") &&
+                link.scrollWidth <= link.clientWidth + 1 &&
+                label.getClientRects().length === 1
+              );
+            })
+          )
+        );
+      }
     }
     await page.locator("#print-cv").waitFor();
     assert.equal(await page.locator(".cvtitle a[download]").count(), 2);
@@ -302,7 +320,7 @@ try {
     assert(!(await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content")).includes(metricsHost));
     const intro = page.locator("#markdown-content > p").first();
     assert.match(await intro.innerText(), /Jena, Germany/);
-    assert.match(await intro.evaluate((p) => getComputedStyle(p).fontFamily), /^"?Advent Pro"?,/);
+    assert.match(await intro.evaluate((p) => getComputedStyle(p).fontFamily), /^"?Roboto"?,/);
     assert.equal(await page.locator("#markdown-content table").count(), 0);
     assert.equal(await page.locator(".post-title").evaluate((h) => getComputedStyle(h).fontSize), "40px");
     if (width === 390) {
@@ -316,6 +334,8 @@ try {
   assert(await page.locator("#print-cv").isHidden());
   assert(await page.locator("#navbar").isHidden());
   assert(await page.locator(".cv #publications").isVisible());
+  assert.equal(await page.locator(".profiles i:visible").count(), 0);
+  assert.equal(await page.locator(".profiles a:visible").count(), 6);
   const pdf = await page.pdf({ format: "A4" });
   assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
   await page.emulateMedia({ media: "screen" });

@@ -1,72 +1,3 @@
-/* Advent Pro variable fonts, Latin, extended Latin and Greek (SIL OFL 1.1). */
-
-/* greek */
-@font-face {
-  font-family: "Advent Pro";
-  font-style: italic;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url(../fonts/advent-italic-greek.woff2) format("woff2");
-  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-}
-
-/* latin-ext */
-@font-face {
-  font-family: "Advent Pro";
-  font-style: italic;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url(../fonts/advent-italic-latin-ext.woff2) format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
-    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-/* latin */
-@font-face {
-  font-family: "Advent Pro";
-  font-style: italic;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url(../fonts/advent-italic-latin.woff2) format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-/* greek */
-@font-face {
-  font-family: "Advent Pro";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url(../fonts/advent-normal-greek.woff2) format("woff2");
-  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-}
-
-/* latin-ext */
-@font-face {
-  font-family: "Advent Pro";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url(../fonts/advent-normal-latin-ext.woff2) format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
-    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-/* latin */
-@font-face {
-  font-family: "Advent Pro";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url(../fonts/advent-normal-latin.woff2) format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
-}
 /* latin-ext */
 @font-face {
   font-family: "Oswald";
@@ -128,8 +59,8 @@
   grid-row: 2;
   align-self: start;
   margin-top: 20px;
-  font-size: 1.2rem;
-  line-height: 1.51;
+  font-size: 1.065rem;
+  line-height: 1.56;
 }
 .research-home .bio p {
   margin: 0 0 11px;
@@ -148,7 +79,6 @@
 }
 .research-home .profiles {
   margin-top: 22px;
-  gap: 6px 21px;
 }
 .research-home .home-band {
   margin-top: 43px;
@@ -244,7 +174,7 @@
 }
 .research-home .featured h3 span {
   color: var(--accent);
-  font-family: var(--bs-body-font-family);
+  font-family: Roboto, sans-serif;
 }
 .research-home .spotlight {
   grid-template-columns: minmax(0, 1fr) 31%;
@@ -360,7 +290,9 @@
   margin-top: 24px;
 }
 .blog-tabs button {
-  font: inherit;
+  font:
+    360 1rem/1.6 Roboto,
+    sans-serif;
   padding: 8px 0;
   background: none;
   border: 0;
@@ -469,10 +401,6 @@
     grid-row: 1;
     grid-column: 2;
     aspect-ratio: 0.92;
-  }
-  .research-home .profiles {
-    gap: 8px 15px;
-    font-size: 0.88rem;
   }
   .research-home h2 {
     font-size: 1.5rem;
@@ -589,17 +517,17 @@
   }
 }
 
-/* Oswald for the page hierarchy, Advent Pro for paper lists and prose. */
+/* Use Oswald for the page hierarchy. Paper lists and prose stay in Roboto. */
 #main-content h1,
 #main-content .post-title {
-  font-family: Oswald, var(--bs-body-font-family);
+  font-family: Oswald, Roboto, sans-serif;
   font-weight: 355;
   letter-spacing: 0;
   line-height: 1.22;
 }
 #main-content h2,
 #main-content .sectionline h2 {
-  font-family: Oswald, var(--bs-body-font-family);
+  font-family: Oswald, Roboto, sans-serif;
   font-weight: 380;
   letter-spacing: 0;
   line-height: 1.26;
@@ -607,7 +535,7 @@
 #main-content .theme-grid h3,
 #main-content .featured h3,
 #main-content .dashboard .minih h2 {
-  font-family: Oswald, var(--bs-body-font-family);
+  font-family: Oswald, Roboto, sans-serif;
   font-weight: 420;
   letter-spacing: 0;
   line-height: 1.34;
@@ -619,46 +547,8 @@
 #main-content .article-link,
 #main-content .cvpub,
 #main-content .rank {
-  font-family: var(--bs-body-font-family);
+  font-family: Roboto, sans-serif;
 }
 #main-content .pubrow h3 {
-  font-size: 1.21rem;
-  line-height: 1.35;
-  font-weight: 570;
-}
-#main-content .pubrow h3 a {
-  font-weight: inherit;
-}
-
-/* Give the narrower body face room at small sizes. */
-#main-content .theme-grid p,
-#main-content .spotlight p {
-  font-size: 1.1rem;
-  line-height: 1.48;
-}
-#main-content
-  :is(.theme-links, .micro, .auth, .citation-line, .profiles, .blog-tabs button, .rank, .sectionline > a, .spot-links, .blog-entry > div > a) {
-  font-size: 1.035rem;
-  line-height: 1.4;
-  font-weight: 440;
-}
-#main-content :is(.newsitem #markdown-content p, .post-content #markdown-content p, .paperpage .concept p) {
-  font-size: 1.2rem;
-  font-weight: 415;
-  line-height: 1.61;
-}
-#main-content .home-pair li a {
-  font-weight: 445;
-}
-#main-content :is(.metric small, .metric span, .minih small, .chart-note, .photo-credit, .spotlight figcaption, .blog-entry figcaption) {
-  font-size: 0.92rem;
-  font-weight: 440;
-}
-@media (max-width: 600px) {
-  .research-home .idblock .bio {
-    font-size: 1.14rem;
-  }
-  #main-content .sectionline > a {
-    font-size: 0.94rem;
-  }
+  font-weight: 480;
 }
