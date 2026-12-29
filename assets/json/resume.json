@@ -1,7 +1,7 @@
 {
   "basics": {
     "name": "Gabriel Gustavo Tavares Nunes Monteiro",
-    "label": "Molecular biogeochemistry",
+    "label": "Molecular biogeochemistry & ecology",
     "email": "gtavares@bgc-jena.mpg.de",
     "url": "https://guto-monteiro.com/",
     "summary": "I study how water moves carbon and nutrients through Amazonian soils. I combine measurements of dissolved organic matter, microbial communities and gas fluxes to understand changes across seasons, soil depths and land uses.",
@@ -561,7 +561,7 @@
   ],
   "interests": [
     {
-      "name": "Molecular biogeochemistry",
+      "name": "Molecular biogeochemistry & ecology",
       "keywords": [
         "Carbon and nutrient cycling",
         "Dissolved organic matter",

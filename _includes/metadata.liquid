@@ -42,7 +42,7 @@
 <meta name="author" content="{{ author_name }}">
 <meta name="description" content="{{ page.description | default: site.description | strip_html | strip_newlines | escape }}">
 {% if page.keywords or site.keywords %}
-  <meta name="keywords" content="{% if page.keywords %}{{ page.keywords | escape }}{% else %}{{ site.keywords }}{% endif %}">
+  <meta name="keywords" content="{% if page.keywords %}{{ page.keywords | escape }}{% else %}{{ site.keywords | escape }}{% endif %}">
 {% endif %}
 
 {% assign page_path = page.url | remove: 'index.html' %}

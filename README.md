@@ -1,6 +1,6 @@
 # Gabriel Monteiro
 
-[Personal academic website](https://guto-monteiro.com/) about molecular biogeochemistry in the Amazon. Built with Jekyll and adapted from [al-folio](https://github.com/alshedivat/al-folio).
+[Personal academic website](https://guto-monteiro.com/) about molecular biogeochemistry & ecology in the Amazon. Built with Jekyll and adapted from [al-folio](https://github.com/alshedivat/al-folio).
 
 ## Edit the site
 
