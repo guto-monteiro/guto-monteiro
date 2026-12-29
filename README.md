@@ -1,6 +1,6 @@
 # Gabriel Monteiro
 
-[Personal academic website](https://guto-monteiro.com/) about biogeochemistry and complex environmental integration in the Amazon. Built with Jekyll and adapted from [al-folio](https://github.com/alshedivat/al-folio).
+[Personal academic website](https://guto-monteiro.com/) about molecular biogeochemistry in the Amazon. Built with Jekyll and adapted from [al-folio](https://github.com/alshedivat/al-folio).
 
 ## Edit the site
 
@@ -22,7 +22,7 @@ Each record in `_papers/` supplies the web CV, publications index, search and in
 
 The locally hosted Oswald variable font sets page and section headings. Roboto sets body copy and the paper lists. Font licenses are under `assets/fonts/`. Light mode uses warm paper and dark mode follows the system on first visit. Use the header button to switch and Shift-click to restore the system setting. The circular genome map uses a simplified favicon (`icon`) and a detailed navigation image (`header_icon`). Both filenames in `_config.yml` resolve under `assets/img/`.
 
-Link previews are 1200 × 630 JPEGs. After changing the header icon or a title, build the site locally, install the optional renderer with `npm install --no-save --package-lock=false sharp@0.35.6` and run `node bin/render_share_cards.cjs`. Review the changed files in `assets/share/` and commit them with the source change. The next build gives each updated image a new URL based on its contents. Pages without a card in `_data/share.yml` use the profile card.
+Link previews are 1200 × 630 JPEGs. The custom homepage artwork in `assets/share/profile.jpg` is maintained separately. Update it when changing the tagline in `_data/career.yml`. The card renderer skips this image. After changing the header icon or a title, build the site locally, install the optional renderer with `npm install --no-save --package-lock=false sharp@0.35.6` and run `node bin/render_share_cards.cjs`. Review the changed files in `assets/share/` and commit them with the source change. The next build gives each updated image a new URL based on its contents. Pages without a card in `_data/share.yml` use the profile card.
 
 For a new note, set `section` to Research notes, Field notes or Academic life. Use a unique `position` for publication links and `index_order` for the blog. Set `published: false` to hold a draft. The blog lists all current entries, while the older archive URLs continue to work.
 

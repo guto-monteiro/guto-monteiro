@@ -57,7 +57,7 @@
 {% if page.url == '/' %}{% assign page_name = site.title %}{% endif %}
 {% assign share_alt = page_name %}
 {% if share_image contains '/assets/share/profile.jpg' %}
-  {% assign share_alt = site.title | append: ' · Circular genome map · Biogeochemistry and complex environmental integration' %}
+  {% assign share_alt = site.title | append: ' · ' | append: site.data.career.identity | append: ' · Amazonian forest and river inside a circular genome map' %}
 {% endif %}
 {% assign card_type = 'website' %}
 {% assign schema_type = 'WebPage' %}
@@ -148,7 +148,7 @@
         "url":"{{ site.url }}/",
         "jobTitle":"Doctoral researcher in biogeochemistry",
         "affiliation":{"@type":"ResearchOrganization","name":"Max Planck Institute for Biogeochemistry","url":"https://www.bgc-jena.mpg.de/"},
-        "knowsAbout":["Biogeochemistry","Complex environmental integration","Dissolved organic matter","Microbial ecology","Amazonian soils"],
+        "knowsAbout":[{{ site.data.career.identity | jsonify }},"Dissolved organic matter","Microbial ecology","Amazonian soils"],
         "sameAs":["https://orcid.org/0000-0003-0572-1731","https://scholar.google.com/citations?user=bzC-S7MAAAAJ","https://lattes.cnpq.br/0588248847415219","https://github.com/guto-monteiro","https://bsky.app/profile/guto-monteiro.bsky.social"]
       }
     {% endif %}
