@@ -6,8 +6,8 @@ layout: default
   <header class="cvtitle">
     <h1>curriculum vitae</h1>
     <div class="act d-print-none">
-      <a class="dl main-action" href="{{ '/assets/pdf/Gabriel-Monteiro-CV.pdf' | relative_url }}" download>Academic CV · 6 pages</a>
-      <a class="dl" href="{{ '/assets/pdf/Gabriel-Monteiro-Resume.pdf' | relative_url }}" download>Résumé · 2 pages</a>
+      <a class="dl main-action" href="{{ '/assets/pdf/Gabriel-Monteiro-CV.pdf' | relative_url | bust_file_cache }}" download>Academic CV · 6 pages</a>
+      <a class="dl" href="{{ '/assets/pdf/Gabriel-Monteiro-Resume.pdf' | relative_url | bust_file_cache }}" download>Résumé · 2 pages</a>
       <button id="print-cv" type="button" class="d-print-none" hidden>Print this CV</button>
     </div>
   </header>

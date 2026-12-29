@@ -5,7 +5,7 @@ layout: default
   <section class="idblock">
     <div class="nameplate">
       <h1>{{ site.title | escape }}</h1>
-      <div class="identity">Biogeochemistry and complex environmental integration</div>
+      <div class="identity">{{ site.data.career.identity | escape }}</div>
     </div>
     <img class="portrait" src="{{ '/assets/img/prof_pic-800.webp' | relative_url }}" alt="Gabriel G. Monteiro above the forest canopy in the Amazon" fetchpriority="high">
     <div class="bio">
@@ -39,7 +39,7 @@ layout: default
       </article>
       <article>
         <span class="theme-number">03.</span>
-        <h3>Environmental integration</h3>
+        <h3>Water and nutrient cycling</h3>
         <p>How do water, nutrients and microbial activity change together across a landscape?</p>
         <div class="theme-links">
           <a href="{{ '/projects/amazonface/' | relative_url }}">AmazonFACE</a>

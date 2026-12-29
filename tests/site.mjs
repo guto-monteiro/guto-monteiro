@@ -97,6 +97,9 @@ async function checkMetrics(expected) {
 
 try {
   await visit("/");
+  const identity = (await (await page.request.get("/assets/json/resume.json")).json()).basics.label;
+  assert.equal(await page.locator(".nameplate .identity").innerText(), identity);
+  assert((await page.locator('meta[property="og:image:alt"]').getAttribute("content")).includes(identity));
   const navigation = page.locator("#navbarNav a");
   assert.deepEqual(await navigation.allTextContents(), ["Research", "Publications", "Journal", "CV"]);
   assert.deepEqual(await navigation.evaluateAll((links) => links.map((a) => a.getAttribute("href"))), [
@@ -372,6 +375,7 @@ try {
     }
   }
   await visit("/cv/");
+  assert.equal(await page.locator("#basics .job").innerText(), identity);
   assert.equal(await page.locator(".cvnav a").first().getAttribute("href"), "#cv-education");
   assert.match(await page.locator("#mpi-stay h3").innerText(), /Guest researcher at the Max Planck Institute/);
   assert.match(await page.locator("#nioo h3").innerText(), /Student exchange/);
