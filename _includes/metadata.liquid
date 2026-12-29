@@ -46,10 +46,19 @@
 {% endif %}
 
 {% assign page_path = page.url | remove: 'index.html' %}
-{% assign share_image = site.data.share[page_path] | default: page.og_image | default: site.og_image | absolute_url %}
+{% assign share_image = site.data.share[page_path] | default: page.og_image | default: site.og_image %}
+{% assign share_prefix = share_image | slice: 0, 14 %}
+{% if share_prefix == '/assets/share/' %}
+  {% assign share_image = share_image | bust_file_cache %}
+{% endif %}
+{% assign share_image = share_image | absolute_url %}
 {% assign snippet = page.description | default: site.description | strip_html | strip_newlines | strip %}
 {% assign page_name = page.title | default: site.title | strip_html %}
 {% if page.url == '/' %}{% assign page_name = site.title %}{% endif %}
+{% assign share_alt = page_name %}
+{% if share_image contains '/assets/share/profile.jpg' %}
+  {% assign share_alt = site.title | append: ' · Circular genome map · Biogeochemistry and complex environmental integration' %}
+{% endif %}
 {% assign card_type = 'website' %}
 {% assign schema_type = 'WebPage' %}
 {% if page.collection == 'posts' or page.collection == 'notes' %}
@@ -70,11 +79,17 @@
   <meta property="og:url" content="{{ page_path | absolute_url | escape }}">
   <meta property="og:description" content="{{ snippet | escape }}">
   <meta property="og:image" content="{{ share_image | escape }}">
-  <meta property="og:image:alt" content="{{ page_name | escape }}">
+  {% if share_prefix == '/assets/share/' %}
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+  {% endif %}
+  <meta property="og:image:alt" content="{{ share_alt | escape }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ page_name | escape }}">
   <meta name="twitter:description" content="{{ snippet | escape }}">
   <meta name="twitter:image" content="{{ share_image | escape }}">
+  <meta name="twitter:image:alt" content="{{ share_alt | escape }}">
 {% endif %}
 
 {% if page.collection == 'papers' %}

@@ -8,6 +8,7 @@ Checks the site's own HTML pages, not third-party demos under assets/.
 """
 from collections import Counter, defaultdict
 from datetime import date
+from hashlib import sha256
 import json
 from html.parser import HTMLParser
 from pathlib import Path
@@ -23,6 +24,7 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.refs = []
         self.canonicals = []
+        self.cards = defaultdict(list)
         self.images_without_alt = 0
         self.ids = Counter()
         self.targets = set()
@@ -36,6 +38,10 @@ class Page(HTMLParser):
             self.targets.add(values['name'])
         if tag == 'link' and 'canonical' in values.get('rel', '').lower().split():
             self.canonicals.append(values.get('href', ''))
+        if tag == 'meta':
+            kind = values.get('property') or values.get('name')
+            if kind in ('og:image', 'twitter:image'):
+                self.cards[kind].append(values.get('content', ''))
         if tag == 'img' and 'alt' not in values:
             self.images_without_alt += 1
         for key in ('href', 'src', 'srcset', 'poster', 'action', 'data-src', 'data-srcset'):
@@ -75,6 +81,19 @@ def check(root, host):
     missing = Counter()
     for path, doc in pages.items():
         page = route(path)
+        images = doc.cards['og:image']
+        if len(images) != 1 or images != doc.cards['twitter:image']:
+            fail['Missing or inconsistent social preview'].append(page)
+        else:
+            image = urlsplit(images[0])
+            if image.scheme != 'https' or not image.netloc:
+                fail['Social preview needs an absolute HTTPS URL'].append(page)
+            if image.hostname == host and image.path.startswith('/assets/share/'):
+                asset = image.path.lstrip('/')
+                if asset not in files:
+                    fail['Missing social preview'].append(page)
+                elif image.query != 'v=' + sha256((root / asset).read_bytes()).hexdigest()[:16]:
+                    fail['Outdated social preview URL'].append(page)
         # One canonical URL, same origin and path. Ignore the final slash.
         if len(doc.canonicals) != 1:
             fail['Expected one canonical URL'].append(page)
