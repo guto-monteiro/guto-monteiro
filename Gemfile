@@ -22,7 +22,7 @@ group :jekyll_plugins do
 end
 
 # Keep transitive dependencies on patched releases when regenerating the lock.
-gem 'activesupport', '~> 8.0.5', '>= 8.0.5.2'
+gem 'activesupport', '~> 8.1.4'
 gem 'addressable', '~> 2.10'
 gem 'concurrent-ruby', '~> 1.3', '>= 1.3.7'
 gem 'json', '~> 2.21', '>= 2.21.2'
