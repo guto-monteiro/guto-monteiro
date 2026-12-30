@@ -25,7 +25,7 @@ end
 gem 'activesupport', '~> 8.0.5', '>= 8.0.5.2'
 gem 'addressable', '~> 2.10'
 gem 'concurrent-ruby', '~> 1.3', '>= 1.3.7'
-gem 'json', '~> 2.21', '>= 2.21.2'
+gem 'json', '~> 3.3'
 gem 'nokogiri', '~> 1.19', '>= 1.19.5'
 gem 'rexml', '~> 3.4', '>= 3.4.2'
 gem 'uri', '~> 1.0', '>= 1.0.4'
